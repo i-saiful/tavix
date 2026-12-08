@@ -1,5 +1,3 @@
-# Accordion
-
 A compound expandable content component for organizing related information into collapsible sections.
 
 ## Import Accordion
@@ -22,26 +20,25 @@ import { Accordion } from "tavix";
 
 ### Accordion props
 
-- `children`: Accordion items rendered inside the component.
-- `className`: Additional classes applied to the accordion. Defaults to `""`.
+- `children` (`ReactNode`): `Accordion.Item` elements rendered inside the accordion.
+- `className` (`string`, default `""`): Extra classes added to the accordion wrapper.
 
 ### Accordion.Item props
 
-- `title`: Text displayed in the item trigger.
-- `children`: Content displayed when the item is expanded.
-- `className`: Additional classes applied to the item. Defaults to `""`.
-- `defaultOpen`: Opens the item initially. Defaults to `false`.
+- `title` (`ReactNode`): Label shown in the item trigger button.
+- `children` (`ReactNode`): Content shown when the item is expanded.
+- `className` (`string`, default `""`): Extra classes added to the item.
+- `defaultOpen` (`boolean`, default `false`): Starts the item expanded.
 
 ## Behavior
 
-- Each item manages its own open state internally.
-- Items are closed by default unless `defaultOpen` is `true`.
-- Clicking an item trigger toggles its expanded state.
+- Each item keeps its own open state.
+- Items start closed unless `defaultOpen` is `true`.
+- Clicking the trigger toggles the item.
 - Multiple items can be open at the same time.
-- Item triggers render as native buttons.
-- Expanded triggers expose `aria-expanded` and `aria-controls`.
-- Expanded content uses `role="region"` and is associated with its trigger.
-- The component does not expose a controlled open-state callback.
+- Content is mounted only while the item is open.
+- The chevron icon rotates with the open state (`is-open` class).
+- There is no controlled `open` prop or `onToggle` callback.
 
 ## Examples
 
@@ -49,7 +46,7 @@ import { Accordion } from "tavix";
 
 ```jsx
 <Accordion>
-  <Accordion.Item title="Shipping" defaultOpen>
+  <Accordion.Item title="Shipping">
     Ships within two business days.
   </Accordion.Item>
   <Accordion.Item title="Returns">
@@ -71,22 +68,6 @@ import { Accordion } from "tavix";
 </Accordion>
 ```
 
-### Multiple sections
-
-```jsx
-<Accordion className="faq-sections">
-  <Accordion.Item title="What payment methods are supported?">
-    Cards and bank transfers are supported.
-  </Accordion.Item>
-  <Accordion.Item title="When will my order ship?">
-    Orders usually ship within two business days.
-  </Accordion.Item>
-  <Accordion.Item title="How do I contact support?">
-    Contact the support team through the help center.
-  </Accordion.Item>
-</Accordion>
-```
-
 ### Rich content
 
 ```jsx
@@ -103,17 +84,13 @@ import { Accordion } from "tavix";
 
 ## Accessibility
 
-- Item triggers use native buttons and can be activated with a pointer or keyboard.
-- `aria-expanded` communicates whether an item is open or closed.
-- `aria-controls` connects each trigger to its expandable content.
-- Expanded content uses `role="region"`.
-- Use concise, descriptive titles so users can understand each section before opening it.
-- Keep interactive controls inside expanded content fully labeled and keyboard accessible.
+- Triggers are native `<button>` elements, usable with pointer and keyboard.
+- `aria-expanded` shows whether an item is open.
+- `aria-controls` links the trigger to its content.
+- Expanded content uses `role="region"` labelled by its trigger.
+- Use short, descriptive titles.
 
 ## Notes
 
-- Accordion items manage their own state.
-- Use `defaultOpen` when an item should start expanded.
-- Multiple items may remain open simultaneously.
-- The component does not provide a controlled `open` prop or `onToggle` callback.
+- State is managed per item; it is not shared across the accordion.
 - Use `className` to customize the accordion or an individual item.

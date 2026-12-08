@@ -1,10 +1,6 @@
-# Table
-
-A data table for displaying structured rows and columns with sorting, pagination, loading skeletons, sticky headers, truncation, and custom cell rendering.
+A data table with sorting, pagination, loading skeletons, sticky header, row actions, and custom cell rendering.
 
 ## Import Table
-
-Import `Table` from Tavix:
 
 ```jsx
 import { Table } from "tavix";
@@ -14,231 +10,100 @@ import { Table } from "tavix";
 
 ```jsx
 <Table
-  columns={[]}
-  data={[]}
-  pagination={false}
+  columns={columns}
+  data={rows}
+  pagination
   pageSize={10}
-  pageSizeOptions={[5, 10, 20, 50]}
-  loading={false}
-  stickyHeader={false}
-  defaultSortKey={null}
-  defaultSortDirection="asc"
-  sortKey
-  sortDirection
-  onSortChange
-  getRowClassName
-  className=""
+  actions={[{ key: "edit", label: "Edit", icon: "edit" }]}
+  onAction={(action, row, index) => {}}
 />
 ```
 
 ### Props
 
-- `columns`: Column definitions used to render headers and cells.
-- `data`: Row data displayed in the table.
-- `pagination`: Enables pagination. A boolean enables client-side slicing; an object can provide server-side pagination totals.
-- `pageSize`: Number of rows displayed per page. Defaults to `10`.
-- `pageSizeOptions`: Available page sizes. Defaults to `[5, 10, 20, 50]`.
-- `loading`: Displays loading skeletons instead of row content. Defaults to `false`.
-- `stickyHeader`: Keeps the table header visible while scrolling. Defaults to `false`.
-- `defaultSortKey`: Initial sort column for uncontrolled sorting.
-- `defaultSortDirection`: Initial sort direction, either `asc` or `desc`. Defaults to `asc`.
-- `sortKey`: Controlled sort column.
-- `sortDirection`: Controlled sort direction.
-- `onSortChange`: Callback called when sorting changes.
-- `getRowClassName`: Callback for applying classes to rows.
-- `className`: Additional classes applied to the table.
+- `columns` (`Column[]`, default `[]`): Column definitions.
+- `data` (`object[]`, default `[]`): Row objects. Use a unique `id` per row when possible. Renders nothing when empty and not loading.
+- `className` (`string`, default `""`): Extra classes added to the table container.
+- `pagination` (`boolean | object`, default `false`): `true` enables client-side paging. An object enables server-side paging with `currentPage` (or `page`), `pageSize`, `totalItems` (or `total`), and `totalPages`.
+- `pageSize` (`number`, default `10`): Rows per page.
+- `pageSizeOptions` (`number[]`, default `[5, 10, 20, 50]`): Page size choices.
+- `onPageChange` (`(page: number) => void`): Called on page change with server-side pagination.
+- `onPageSizeChange` (`(size: number) => void`): Called on page size change with server-side pagination.
+- `loading` (`boolean`, default `false`): Shows skeleton rows.
+- `loadingRows` (`number`): Number of skeleton rows. Defaults to the page size, up to 10.
+- `stickyHeader` (`boolean`, default `false`): Keeps the header visible while scrolling. Use with `maxHeight`.
+- `maxHeight` (`number | string`): Maximum height of the scroll area.
+- `defaultSortKey` (`string | null`, default `null`): Initial sort column.
+- `defaultSortDirection` (`"asc" | "desc"`, default `"asc"`): Initial sort direction.
+- `sortKey` (`string`): Controlled sort column.
+- `sortDirection` (`"asc" | "desc"`): Controlled sort direction.
+- `onSortChange` (`({ key, direction }) => void`): Called when sorting changes.
+- `getRowClassName` (`(row, index) => string`): Returns extra classes for a row.
+- `actions` (`Action[]`, default `[]`): Adds an Actions column with icon buttons.
+- `onAction` (`(action, row, index) => void`): Called when an action button is clicked.
 
 ### Column shape
 
-```js
-{
-  key: "name",
-  label: "Name",
-  width: "200px",
-  skeletonWidth: "120px",
-  className: "",
-  align: "left",
-  maxWidth: "240px",
-  sortable: true,
-  truncate: true,
-  wrap: false,
-  render: (value, row, index) => value,
-  sorter: (firstRow, secondRow) => 0,
-  sortValue: (row) => row.name,
-}
-```
+- `key` (`string`, required): Row field to display.
+- `label` (`ReactNode`): Header text.
+- `width` (`number | string`): Column width. If every column has a width, a fixed layout is used.
+- `align` (`"left" | "center" | "right"`): Text alignment.
+- `sortable` (`boolean`): Must be `true` to allow sorting.
+- `sorter` (`(a, b) => number`): Custom comparison.
+- `sortValue` (`(row) => any`): Value used for sorting.
+- `render` (`(value, row, index) => ReactNode`): Custom cell content.
+- `truncate` (`boolean`): Set `false` to show overflowing content.
+- `wrap` (`boolean`): Allows text to wrap.
+- `maxWidth` (`number | string`): Maximum cell content width.
+- `skeletonWidth` (`number | string`): Skeleton width while loading. Defaults to `"70%"`.
+- `className` (`string`): Extra classes for the column cells.
 
-Column properties:
+### Action shape
 
-- `key`: Property used to read the cell value.
-- `label`: Header text displayed for the column.
-- `width`: Column width.
-- `skeletonWidth`: Width used by loading skeletons.
-- `className`: Additional classes applied to the column.
-- `align`: Cell alignment, such as `left`, `center`, or `right`.
-- `maxWidth`: Maximum column width.
-- `sortable`: Enables sorting for the column.
-- `truncate`: Truncates overflowing cell content.
-- `wrap`: Allows cell content to wrap.
-- `render`: Custom cell renderer receiving `(value, row, index)`.
-- `sorter`: Custom comparator receiving two rows.
-- `sortValue`: Value accessor used for sorting.
+- `key` (`string`): Unique key. Falls back to `label`.
+- `label` (`string`): Tooltip and accessible label.
+- `icon` (`string`): Icon name.
+- `danger` (`boolean`): Uses the danger style.
+- `disabled` (`boolean`): Disables the button.
 
 ## Behavior
 
-- Renders column headers and data rows from `columns` and `data`.
-- Supports client-side sorting through `defaultSortKey` or controlled sorting props.
-- Calls `onSortChange` when the active sort key or direction changes.
-- Supports client-side pagination when `pagination` is `true`.
-- Supports server-side pagination when `pagination` is configured with an object value.
-- Displays loading skeletons when `loading` is `true`.
-- Keeps headers visible while scrolling when `stickyHeader` is `true`.
-- Truncates or wraps cell content according to the column configuration.
-- Uses custom `render` functions for formatted or interactive cell content.
-- Applies row classes returned by `getRowClassName`.
-- Renders nothing for an empty table that is not loading.
-- Uses `scope="col"` and `aria-sort` for sortable headers.
-- Makes sorting controls keyboard accessible.
+- Sorting is client-side unless `sortKey` is provided; then sort state is yours to manage.
+- With object `pagination`, you must slice the data yourself.
+- Click and drag on a cell scrolls the table horizontally.
+- The sort button cycles between ascending and descending.
 
 ## Examples
 
-### Basic table
+### Basic
 
 ```jsx
-<Table
-  columns={[
-    { key: "name", label: "Name", sortable: true },
-    {
-      key: "status",
-      label: "Status",
-      render: (value) => <strong>{value}</strong>,
-    },
-  ]}
-  data={rows}
-  pagination
-  pageSize={10}
-/>
+const columns = [
+  { key: "name", label: "Name", sortable: true },
+  { key: "role", label: "Role" },
+];
+
+<Table columns={columns} data={[{ id: 1, name: "Jane", role: "Admin" }]} />
 ```
 
-### Controlled sorting
+### Pagination
 
 ```jsx
-const [sort, setSort] = useState({
-  key: "name",
-  direction: "asc",
-});
-
-<Table
-  columns={columns}
-  data={rows}
-  sortKey={sort.key}
-  sortDirection={sort.direction}
-  onSortChange={(key, direction) => {
-    setSort({ key, direction });
-  }}
-/>;
+<Table columns={columns} data={rows} pagination pageSize={5} />
 ```
 
-### Client-side pagination
+### Custom cell
 
 ```jsx
-<Table
-  columns={columns}
-  data={rows}
-  pagination
-  pageSize={20}
-  pageSizeOptions={[10, 20, 50]}
-/>;
+{ key: "status", label: "Status", render: (value) => <Badge>{value}</Badge> }
 ```
-
-Boolean pagination slices the supplied data on the client.
-
-### Custom cell rendering
-
-```jsx
-<Table
-  columns={[
-    { key: "name", label: "Name" },
-    {
-      key: "status",
-      label: "Status",
-      render: (value) => <strong>{value}</strong>,
-    },
-    {
-      key: "amount",
-      label: "Amount",
-      align: "right",
-      render: (value) => `$${value.toFixed(2)}`,
-    },
-  ]}
-  data={rows}
-/>;
-```
-
-### Loading and sticky header
-
-```jsx
-<Table
-  columns={columns}
-  data={rows}
-  loading
-  stickyHeader
-/>;
-```
-
-### Truncation and wrapping
-
-```jsx
-<Table
-  columns={[
-    {
-      key: "description",
-      label: "Description",
-      maxWidth: "240px",
-      truncate: true,
-    },
-    {
-      key: "notes",
-      label: "Notes",
-      wrap: true,
-    },
-  ]}
-  data={rows}
-/>;
-```
-
-## Sorting
-
-Use `defaultSortKey` and `defaultSortDirection` for uncontrolled sorting:
-
-```jsx
-<Table
-  columns={[
-    { key: "name", label: "Name", sortable: true },
-    { key: "createdAt", label: "Created", sortable: true },
-  ]}
-  data={rows}
-  defaultSortKey="createdAt"
-  defaultSortDirection="desc"
-/>;
-```
-
-For controlled sorting, pass `sortKey`, `sortDirection`, and `onSortChange` together.
 
 ## Accessibility
 
-- Column headers use `scope="col"`.
-- Sortable headers expose the current state through `aria-sort`.
-- Sorting controls can be operated with the keyboard.
-- Use descriptive column labels so row values have clear context.
-- Preserve accessible names when rendering interactive content through `render`.
-- Keep loading and empty states understandable to users of assistive technology.
+- Headers use `scope="col"` and `aria-sort` on the sorted column.
+- The table sets `aria-busy` while loading.
+- Action buttons have labels like "Edit row 1".
 
 ## Notes
 
-- Use `defaultSortKey` for uncontrolled sorting or `sortKey` and `sortDirection` for controlled sorting.
-- Boolean `pagination` enables client-side slicing.
-- An object pagination value supports server-side totals.
-- Empty non-loading tables render nothing.
-- `render` receives the cell value, row, and row index.
-- `sortValue` can provide a normalized value for sorting.
+- A column with `key: "actions"` can be used to customize the generated Actions column.

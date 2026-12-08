@@ -26,7 +26,7 @@ export default async function ExampleTabs({ componentName }) {
 
   return (
     <Tabs
-      className="px-5 py-3"
+      className="px-5 pt-3"
       defaultValue="preview"
       items={[
         {

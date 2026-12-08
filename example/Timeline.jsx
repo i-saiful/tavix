@@ -1,12 +1,10 @@
 "use client";
 
-import { Timeline} from "tavix";
+import { Timeline } from "tavix";
 
 export default function TimelineComponent() {
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="h1 text-2xl font-bold mb-2">Timeline Component</h1>
-
       <Timeline>
         <Timeline.Item
           title="Order placed"
@@ -15,19 +13,9 @@ export default function TimelineComponent() {
           status="success"
         />
 
-        <Timeline.Item
-          title="Processing"
-          description="Your order is being prepared."
-          time="10:00 AM"
-          status="brand"
-        />
+        <Timeline.Item title="Processing" description="Your order is being prepared." time="10:00 AM" status="brand" />
 
-        <Timeline.Item
-          title="Shipped"
-          description="Your order has been shipped."
-          time="02:30 PM"
-          status="brand"
-        />
+        <Timeline.Item title="Shipped" description="Your order has been shipped." time="02:30 PM" status="brand" />
 
         <Timeline.Item
           title="Delivered"
@@ -36,7 +24,7 @@ export default function TimelineComponent() {
           status="default"
         />
       </Timeline>
-
+      
       <Timeline orientation="vertical">
         <Timeline.Item
           title="Order placed"

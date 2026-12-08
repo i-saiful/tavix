@@ -41,7 +41,7 @@ async function DocsContent({ params }) {
   const content = await readDoc(page.file);
 
   return (
-    <article className="docs-content">
+    <article>
       {page.component ? <ExampleTabs componentName={page.component} /> : null}
       <Markdown content={content} />
     </article>

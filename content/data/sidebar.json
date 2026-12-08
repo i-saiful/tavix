@@ -418,6 +418,15 @@
       "component": "CopyButton"
     },
     {
+      "id": "table",
+      "title": "Table",
+      "icon": "file",
+      "type": "link",
+      "url": "/table",
+      "file": "table.md",
+      "component": "Table"
+    },
+    {
       "id": "selectable-table",
       "title": "Selectable Table",
       "icon": "file",
@@ -427,13 +436,13 @@
       "component": "SelectableTable"
     },
     {
-      "id": "table",
-      "title": "Table",
+      "id": "input-table",
+      "title": "Input Table",
       "icon": "file",
       "type": "link",
-      "url": "/table",
-      "file": "table.md",
-      "component": "Table"
+      "url": "/input-table",
+      "file": "input-table.md",
+      "component": "InputTable"
     },
     {
       "id": "timeline",
