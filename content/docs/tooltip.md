@@ -1,10 +1,6 @@
-# Tooltip
-
-A short contextual description shown when users hover over or focus an associated element.
+A small text popup that appears when an element is hovered or focused.
 
 ## Import Tooltip
-
-Import `Tooltip` from Tavix:
 
 ```jsx
 import { Tooltip } from "tavix";
@@ -13,119 +9,58 @@ import { Tooltip } from "tavix";
 ## Component API
 
 ```jsx
-<Tooltip
-  content="Edit item"
-  position="top"
-  disabled={false}
-  width="max-content"
->
-  <button type="button">Edit</button>
+<Tooltip content="Copy to clipboard" position="top" width="max-content" disabled={false}>
+  <button className="btn">Copy</button>
 </Tooltip>
 ```
 
 ### Props
 
-- `children`: Element or content that triggers the tooltip.
-- `content`: Text or content displayed inside the tooltip.
-- `position`: Placement: `top`, `bottom`, `left`, or `right`. Defaults to `top`.
-- `disabled`: Prevents the tooltip from being shown. Defaults to `false`.
-- `width`: Tooltip width. Defaults to `max-content`.
+- `children` (`ReactNode`): The element that triggers the tooltip.
+- `content` (`ReactNode`): Tooltip text. Nothing is shown when empty.
+- `position` (`"top" | "bottom" | "left" | "right"`, default `"top"`): Where the tooltip appears relative to the trigger.
+- `disabled` (`boolean`, default `false`): Prevents the tooltip from showing.
+- `width` (`string`, default `"max-content"`): Tooltip width as a CSS value, for example `"200px"`. Set a width for long text so it wraps.
 
 ## Behavior
 
-- Shows the tooltip when the child is hovered.
-- Shows the tooltip when the child receives focus.
-- Hides the tooltip when the pointer leaves the child.
-- Hides the tooltip when the child loses focus.
-- Renders content only while the tooltip is visible.
-- Uses `role="tooltip"` for the visible tooltip content.
-- Applies the selected `position` placement.
-- Applies the configured `width` through the tooltip width style.
-- Does not show the tooltip when `disabled` is `true`.
+- Shows on mouse enter and on focus, and hides on mouse leave and on blur.
+- Renders a wrapping `<span>` around `children`.
+- Text wraps and is justified when it reaches the given `width`.
 
 ## Examples
 
-### Button tooltip
+### Positions
 
 ```jsx
-<Tooltip content="Edit item" position="right">
-  <button type="button">Edit</button>
-</Tooltip>
+<Tooltip content="Top" position="top"><button className="btn">Top</button></Tooltip>
+<Tooltip content="Bottom" position="bottom"><button className="btn">Bottom</button></Tooltip>
+<Tooltip content="Left" position="left"><button className="btn">Left</button></Tooltip>
+<Tooltip content="Right" position="right"><button className="btn">Right</button></Tooltip>
+```
 
-<Tooltip content="Unavailable" disabled>
-  <button type="button" disabled>
-    Delete
-  </button>
+### Fixed width
+
+```jsx
+<Tooltip content="A longer explanation that wraps onto several lines." width="220px">
+  <button className="btn">Help</button>
 </Tooltip>
 ```
 
-### Placement
+### Disabled
 
 ```jsx
-<Tooltip content="Shown above" position="top">
-  <button type="button">Top</button>
-</Tooltip>
-
-<Tooltip content="Shown below" position="bottom">
-  <button type="button">Bottom</button>
-</Tooltip>
-
-<Tooltip content="Shown to the left" position="left">
-  <button type="button">Left</button>
-</Tooltip>
-
-<Tooltip content="Shown to the right" position="right">
-  <button type="button">Right</button>
-</Tooltip>
-```
-
-### Custom width
-
-```jsx
-<Tooltip
-  content="This tooltip has room for a longer explanation."
-  width="240px"
->
-  <button type="button">More details</button>
-</Tooltip>
-```
-
-### Icon control
-
-Use a focusable control and an accessible name when the trigger is an icon-only button:
-
-```jsx
-<Tooltip content="Delete item">
-  <button type="button" aria-label="Delete item">
-    <Icon name="trash" aria-hidden="true" />
-  </button>
-</Tooltip>
-```
-
-### Disabled tooltip
-
-```jsx
-<Tooltip content="Unavailable" disabled>
-  <button type="button" disabled>
-    Delete
-  </button>
+<Tooltip content="Hidden" disabled>
+  <button className="btn">No tooltip</button>
 </Tooltip>
 ```
 
 ## Accessibility
 
-- Tooltip content uses `role="tooltip"` while visible.
-- Use a focusable child so keyboard users can trigger the tooltip.
-- Give icon-only triggers an accessible `aria-label`.
-- Keep tooltip text concise and supplementary.
-- Do not place essential instructions or status information only in a tooltip.
-- Do not rely on hover alone for content that keyboard or touch users must access.
+- The tooltip has `role="tooltip"` and also opens on keyboard focus.
+- The trigger is not linked with `aria-describedby`, so keep an accessible name (for example `aria-label`) on icon-only triggers.
+- Do not put essential information only in a tooltip.
 
 ## Notes
 
-- Visibility is controlled by mouse enter/leave and focus/blur.
-- Content is rendered only while visible.
-- The default position is `top`.
-- The default width is `max-content`.
-- `disabled` prevents the tooltip from showing but does not disable the child.
-- Use a Button or another accessible control as the child when the trigger performs an action.
+- Tooltips cannot contain interactive content because they close when the pointer leaves the trigger.

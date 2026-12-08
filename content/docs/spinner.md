@@ -1,10 +1,6 @@
-# Spinner
-
-A compact animated loading indicator for operations that are in progress.
+A circular loading indicator.
 
 ## Import Spinner
-
-Import `Spinner` from Tavix:
 
 ```jsx
 import { Spinner } from "tavix";
@@ -13,85 +9,55 @@ import { Spinner } from "tavix";
 ## Component API
 
 ```jsx
-<Spinner
-  size="md"
-  variant="brand"
-  className=""
-  label="Loading"
-/>
+<Spinner size="md" variant="brand" label="Loading" className="" />
 ```
 
-- `size`: Spinner size: `sm`, `md`, `lg`, `xl`, or `xxl`. Defaults to `md`.
-- `variant`: Color treatment: `brand`, `primary`, `secondary`, `success`, `warning`, `error`, `info`, or `inverse`. Defaults to `brand`.
-- `className`: Additional classes applied to the spinner. Defaults to `""`.
-- `label`: Accessible loading label. Defaults to `Loading`.
+### Props
+
+- `size` (`"sm" | "md" | "lg" | "xl" | "xxl"`, default `"md"`): Spinner size.
+  - `sm`: 16px
+  - `md`: 24px
+  - `lg`: 32px
+  - `xl`: 48px
+  - `xxl`: 64px
+- `variant` (`"brand" | "secondary" | "success" | "warning" | "error" | "info" | "inverse"`, default `"brand"`): Color. Use `inverse` on dark or colored backgrounds.
+- `label` (`string`, default `"Loading"`): Accessible label.
+- `className` (`string`, default `""`): Extra classes added to the spinner.
 
 ## Behavior
 
-- Renders an animated loading indicator.
-- Applies the selected `size` and `variant` styling.
-- Exposes `role="status"` for assistive technology.
-- Uses `aria-label={label}` to describe the current loading operation.
-- Slows the animation when the user prefers reduced motion.
-- Does not manage the operation being represented or its completion state.
+- Renders a `<span>` with `role="status"` and `aria-label`.
+- The spinner is only the indicator; it does not hide or disable anything.
 
 ## Examples
 
-### Basic spinner
+### Sizes
 
 ```jsx
-<Spinner />
+<Spinner size="sm" />
+<Spinner size="md" />
+<Spinner size="lg" />
+<Spinner size="xl" />
+<Spinner size="xxl" />
 ```
 
-### Size and variant
+### Variants
 
 ```jsx
-<Spinner size="lg" variant="success" label="Saving" />
-<Spinner size="sm" variant="inverse" label="Loading" />
-<Spinner size="xl" variant="warning" label="Preparing upload" />
+<Spinner variant="success" />
+<Spinner variant="error" />
 ```
 
-### Button loading state
+### Custom label
 
 ```jsx
-<Button loading loadingText="Saving">
-  Save changes
-</Button>
-```
-
-Use Spinner directly when the loading indicator needs to be placed in a layout. Use Button's loading state when the operation belongs to a button.
-
-### Inline loading state
-
-```jsx
-<div className="loading-row">
-  <Spinner size="sm" label="Loading results" />
-  <span>Loading results...</span>
-</div>
-```
-
-### Full-page loading state
-
-```jsx
-<Main aria-label="Loading dashboard">
-  <Spinner size="xl" label="Loading dashboard" />
-</Main>
+<Spinner label="Saving changes" />
 ```
 
 ## Accessibility
 
-- Spinner uses `role="status"` to identify the loading indicator.
-- `label` is exposed through `aria-label`.
-- Use a specific label such as `Saving changes` or `Loading results` when context matters.
-- Do not rely on the animation or color alone to communicate what is loading.
-- Respect reduced-motion preferences; the component slows its animation accordingly.
-- Remove or replace the spinner when the associated operation completes.
+- Use a specific `label` when the default "Loading" is not clear.
 
 ## Notes
 
-- The default size is `md`.
-- The default variant is `brand`.
-- Supported sizes are `sm`, `md`, `lg`, `xl`, and `xxl`.
-- Supported variants are `brand`, `primary`, `secondary`, `success`, `warning`, `error`, `info`, and `inverse`.
-- Spinner does not manage loading state or asynchronous operations.
-- Use `className` for custom positioning and layout styles.
+- Sizes and variants are applied as `spinner--{size}` and `spinner--{variant}` classes.

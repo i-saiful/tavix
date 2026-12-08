@@ -391,6 +391,15 @@
       "component": "Tooltip"
     },
     {
+      "id": "toast",
+      "title": "Toast",
+      "icon": "file",
+      "type": "link",
+      "url": "/toast",
+      "file": "toast.md",
+      "component": "Toast"
+    },
+    {
       "id": "avatar",
       "title": "Avatar",
       "icon": "file",

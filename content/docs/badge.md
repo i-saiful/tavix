@@ -1,10 +1,6 @@
-# Badge
-
-A compact presentational label for displaying status, category, count, or other short contextual information.
+A compact label for status, category, count, or other short information.
 
 ## Import Badge
-
-Import `Badge` from Tavix:
 
 ```jsx
 import { Badge } from "tavix";
@@ -13,52 +9,31 @@ import { Badge } from "tavix";
 ## Component API
 
 ```jsx
-<Badge
-  variant="neutral"
-  size="md"
-  appearance="soft"
-  icon
-  className=""
-  {...props}
->
-  Status
+<Badge variant="success" size="md" appearance="soft" icon="check-circle" className="">
+  Active
 </Badge>
 ```
 
-- `variant`: Color treatment: `neutral`, `brand`, `success`, `warning`, `error`, or `info`. Defaults to `neutral`.
-- `size`: Badge size: `sm` or `md`. Defaults to `md`.
-- `appearance`: Visual appearance: `soft` or `solid`. Defaults to `soft`.
-- `icon`: Registered Tavix icon name displayed before the content.
-- `children`: Content displayed inside the badge.
-- `className`: Additional classes applied to the badge.
-- `...props`: Additional props forwarded to the root `<span>`.
+### Props
+
+- `children` (`ReactNode`): Badge content.
+- `variant` (`"neutral" | "brand" | "success" | "warning" | "error" | "info"`, default `"neutral"`): Color treatment. Unknown values fall back to `neutral`.
+- `size` (`"sm" | "md"`, default `"md"`): Badge size. Unknown values fall back to `md`.
+- `appearance` (`"soft" | "solid"`, default `"soft"`): `soft` is a light tinted background; `solid` is a filled background. Unknown values fall back to `soft`.
+- `radius` (`"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`, default `"full"`): Corner radius: `none` 0, `xs` 2px, `sm` 4px, `md` 8px, `lg` 12px, `xl` 16px, `full` pill shape. Unknown values fall back to `full`.
+- `icon` (`string`): Registered icon name shown before the content.
+- `className` (`string`, default `""`): Extra classes added to the badge.
+- `...props`: Other props are passed to the root `<span>`.
 
 ## Behavior
 
-- Renders a compact, presentational label.
-- Applies the selected `variant` color treatment.
-- Supports `soft` and `solid` appearances.
-- Supports `sm` and `md` sizes.
-- Renders an icon before the content when `icon` is provided.
-- Marks icons as decorative and hides them from assistive technology.
-- Forwards additional props to the root `<span>`.
-- Does not provide click, focus, or selection behavior.
+- Renders a non-interactive `<span>`.
+- Long content is clipped inside the badge.
+- The icon is hidden from assistive technology.
 
 ## Examples
 
-### Status badges
-
-```jsx
-<Badge variant="success" appearance="solid" icon="check-circle">
-  Active
-</Badge>
-
-<Badge variant="warning" size="sm">
-  Pending
-</Badge>
-```
-
-### Badge variants
+### Variants
 
 ```jsx
 <Badge variant="neutral">Draft</Badge>
@@ -69,46 +44,33 @@ import { Badge } from "tavix";
 <Badge variant="info">Info</Badge>
 ```
 
-### Soft and solid appearances
+### Appearance and size
 
 ```jsx
-<Badge variant="brand" appearance="soft">
-  Soft badge
-</Badge>
-
-<Badge variant="brand" appearance="solid">
-  Solid badge
-</Badge>
+<Badge appearance="soft" size="sm">Soft</Badge>
+<Badge appearance="solid" size="md">Solid</Badge>
 ```
 
-### Sizes
+### Radius
 
 ```jsx
-<Badge size="sm">Small</Badge>
-<Badge size="md">Medium</Badge>
+<Badge radius="none">None</Badge>
+<Badge radius="sm">Small</Badge>
+<Badge radius="full">Full</Badge>
 ```
 
-### Count badge
+### With icon
 
 ```jsx
-<Badge variant="error" aria-label="3 unread notifications">
-  3
-</Badge>
+<Badge variant="success" icon="check-circle">Verified</Badge>
 ```
 
 ## Accessibility
 
-- Badge content should be concise and understandable in its surrounding context.
 - Do not rely on color alone to communicate status.
-- Icons are decorative and hidden from assistive technology.
-- Use `aria-label` when a short or visual badge needs additional context.
-- Badge is non-interactive; use a Button or link when users need to take action.
+- Use `aria-label` when a short badge, such as a count, needs more context.
+- Badge is not interactive; use a button or link for actions.
 
 ## Notes
 
-- Badge renders a `<span>` element.
-- Supported variants are `neutral`, `brand`, `success`, `warning`, `error`, and `info`.
-- Supported sizes are `sm` and `md`.
-- Supported appearances are `soft` and `solid`.
-- The component does not manage state or user interaction.
-- Additional props are forwarded to the root element.
+- Additional props such as `aria-label` or `title` go to the root `<span>`.
