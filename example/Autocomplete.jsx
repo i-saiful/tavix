@@ -14,17 +14,14 @@ export default function AutocompleteComponent() {
   const [country, setCountry] = useState("");
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Autocomplete Components</h1>
-      <Autocomplete
-        label="Country"
-        placeholder="Search country..."
-        options={countries}
-        value={country}
-        onChange={setCountry}
-        noOptionsText="No option found"
-        helperText="Search and select your country"
-      />
-    </section>
+    <Autocomplete
+      label="Country"
+      placeholder="Search country..."
+      options={countries}
+      value={country}
+      onChange={setCountry}
+      noOptionsText="No option found"
+      helperText="Search and select your country"
+    />
   );
 }

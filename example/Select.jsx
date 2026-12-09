@@ -13,36 +13,16 @@ const countries = [
 export default function SelectComponent() {
   const [country, setCountry] = useState("");
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1 mb-4">Select Components</h1>
-
+    <section className="flex gap-4">
       <Select
         label="Country with state"
         name="country"
         placeholder="Select country"
+        leadingIcon="globe"
         value={country}
         onChange={(event) => setCountry(event.target.value)}
         options={countries}
-      />
-
-      <Select
-        label="Country"
-        placeholder="Select country"
-        options={[
-          { value: "bd", label: "Bangladesh" },
-          { value: "us", label: "United States" },
-          { value: "uk", label: "United Kingdom" },
-        ]}
-      />
-
-      <Select
-        label="Country"
-        placeholder="Select country"
-        leadingIcon="globe"
-        options={[
-          { value: "bd", label: "Bangladesh" },
-          { value: "us", label: "United States" },
-        ]}
+        required
       />
 
       <Select
@@ -52,17 +32,6 @@ export default function SelectComponent() {
         options={[
           { value: "bd", label: "Bangladesh" },
           { value: "us", label: "United States" },
-        ]}
-      />
-
-      <Select
-        label="Role"
-        name="role"
-        defaultValue="user"
-        required
-        options={[
-          { value: "user", label: "User" },
-          { value: "admin", label: "Admin" },
         ]}
       />
     </section>

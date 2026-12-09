@@ -1,10 +1,6 @@
-# Input
-
-Use the `Input` component for labeled form fields with helper text, validation feedback, icons, and password visibility controls.
+A single-line text field with label, helper/error message, icons and a built-in password toggle.
 
 ## Import Input
-
-Import `Input` from Tavix:
 
 ```jsx
 import { Input } from "tavix";
@@ -14,186 +10,66 @@ import { Input } from "tavix";
 
 ```jsx
 <Input
-  label
-  type="text"
-  error
-  helperText
-  leadingIcon
-  trailingIcon
-  onTrailingIconClick
-  required={false}
-  ...props
+  label="Email"
+  type="email"
+  placeholder="you@example.com"
+  leadingIcon="mail"
+  helperText="We never share your email."
+  error=""
+  required
 />
 ```
 
 ### Props
 
-- `label`: Visible label associated with the input.
-- `type`: Native input type. Defaults to `text`.
-- `error`: Validation message. Takes precedence over `helperText`.
-- `helperText`: Supporting text shown below the input when there is no `error`.
-- `leadingIcon`: Tavix icon name rendered inside the left side of the input.
-- `trailingIcon`: Tavix icon name rendered inside the right side of the input.
-- `onTrailingIconClick`: Callback invoked when the trailing icon is clicked.
-- `required`: Marks the input as required and displays an asterisk. Defaults to `false`.
-- `...props`: Additional native input props, such as `id`, `name`, `value`, `placeholder`, `disabled`, `readOnly`, and event handlers.
+- `label` (`ReactNode`): Label shown above the field and linked with `htmlFor`.
+- `type` (`string`, default `"text"`): Native input type, for example `"text"`, `"email"`, `"password"`, `"number"`, `"tel"`, `"url"`, `"search"`, `"date"`. `"password"` adds a show/hide button.
+- `error` (`ReactNode`): Error message. Turns the field red, shows an alert icon, and replaces `helperText`.
+- `helperText` (`ReactNode`): Hint shown below the field when there is no `error`.
+- `leadingIcon` (`string`): Icon name shown inside the field on the left.
+- `trailingIcon` (`string`): Icon name shown inside the field on the right. Ignored for `type="password"` and while `error` is set.
+- `onTrailingIconClick` (`() => void`): Makes the trailing icon clickable.
+- `required` (`boolean`, default `false`): Adds a `*` to the label and sets `required` / `aria-required`.
+- `id` (`string`): Custom id. A unique id is generated when omitted.
+- `className` (`string`): Extra classes added to the `<input>` element.
+- `...props`: Any other native `<input>` attribute, such as `value`, `defaultValue`, `onChange`, `name`, `placeholder`, `disabled`, `readOnly`, `maxLength`, `min`, `max`.
 
 ## Behavior
 
-- Generates an accessible id with React `useId` when no `id` is provided.
-- Associates the label with the input through `htmlFor` and `id`.
-- Adds `aria-required` when `required` is `true`.
-- Adds `aria-invalid` when `error` is provided.
-- Links helper or error text through `aria-describedby`.
-- Gives error text an `alert` role.
-- Displays an error icon when `error` is provided and the input is not a password input.
-- Password inputs render a visibility toggle that switches between `password` and `text`.
-- Password inputs give the toggle an accessible label and pressed state.
-- When both `error` and `helperText` are provided, only the error message is displayed.
+- Works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
+- For `type="password"` the toggle button switches the input between `password` and `text`.
+- `error` takes priority over `helperText`; only one message is shown.
 
 ## Examples
 
-### Basic fields
+### With icons
 
 ```jsx
-<Input label="Name" placeholder="Enter your name" />
-
-<Input
-  label="Email"
-  type="email"
-  placeholder="Enter your email"
-/>
-
-<Input
-  label="Phone"
-  type="tel"
-  placeholder="Enter phone number"
-/>
+<Input label="Search" leadingIcon="search" placeholder="Search..." />
+<Input label="Website" trailingIcon="link" onTrailingIconClick={openLink} />
 ```
 
-### Required and helper text
+### Password
 
 ```jsx
-<Input
-  label="Username"
-  placeholder="Enter username"
-  required
-/>
-
-<Input
-  label="Username"
-  placeholder="Enter username"
-  helperText="Username must be at least 6 characters."
-/>
+<Input label="Password" type="password" />
 ```
 
-### Icons
+### Error and helper text
 
 ```jsx
-<Input
-  label="Search"
-  placeholder="Search..."
-  leadingIcon="search"
-/>
-
-<Input
-  label="Email"
-  type="email"
-  placeholder="Enter email"
-  trailingIcon="mail"
-/>
-
-<Input
-  label="Search"
-  placeholder="Search..."
-  leadingIcon="search"
-  trailingIcon="x"
-/>
+<Input label="Username" helperText="At least 3 characters" />
+<Input label="Username" error="Username is already taken" />
 ```
 
-### Interactive trailing icon
+### Disabled
 
 ```jsx
-<Input
-  label="Search"
-  placeholder="Search..."
-  trailingIcon="search"
-  onTrailingIconClick={() => {
-    console.log("Search clicked");
-  }}
-/>
+<Input label="Name" value="Locked" disabled />
 ```
 
-### Password field
+## Accessibility
 
-```jsx
-<Input
-  label="Password"
-  type="password"
-  placeholder="Enter password"
-/>
-
-<Input
-  label="Password"
-  type="password"
-  placeholder="Enter password"
-  leadingIcon="lock"
-/>
-```
-
-The visibility button is rendered automatically for `type="password"`.
-
-### Error, disabled, and read-only states
-
-```jsx
-<Input
-  label="Email"
-  type="email"
-  placeholder="Enter email"
-  error="Please enter a valid email address."
-/>
-
-<Input
-  label="Disabled"
-  placeholder="Disabled input"
-  disabled
-/>
-
-<Input
-  label="Read Only"
-  value="Read only value"
-  readOnly
-/>
-```
-
-## Supported types
-
-Use any native input type supported by the browser. Common examples include:
-
-- `text`
-- `email`
-- `tel`
-- `password`
-- `search`
-- `url`
-- `number`
-
-Additional native attributes and event handlers can be passed through `...props`.
-
-## Behavior
-
-- Generates an accessible `id` with React `useId` when no `id` is provided.
-- Associates the label with the input through `htmlFor` and `id`.
-- Adds `aria-required` when `required` is `true`.
-- Adds `aria-invalid` when `error` is provided.
-- Links helper or error text through `aria-describedby`.
-- Gives error text an `alert` role.
-- Displays an error icon when `error` is provided and the input is not a password input.
-- Renders a visibility toggle for password inputs.
-- Displays only the error message when both `error` and `helperText` are provided.
-
-## Notes
-
-- The component renders a native `input` element and preserves standard browser form behavior.
-- Icon names must be registered in the Tavix icon registry.
-- Styling uses Tavix semantic colors, spacing, typography, and form tokens.
+- The message is linked with `aria-describedby`; errors use `role="alert"` and `aria-invalid`.
+- The password toggle has a label ("Show password" / "Hide password") and `aria-pressed`.
+- Decorative icons are `aria-hidden`.

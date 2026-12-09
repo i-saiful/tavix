@@ -1,187 +1,78 @@
-# DatePicker
-
-A controlled date field with a read-only display and calendar toggle. Use it when users should choose a date from a calendar instead of typing a date manually.
+A read-only date field that opens a calendar popup. Confirm to apply the date.
 
 ## Import DatePicker
 
-Import `DatePicker` from Tavix:
-
 ```jsx
-import { DatePicker, DatePicker2 } from "tavix";
+import { DatePicker } from "tavix";
 ```
 
 ## Component API
 
 ```jsx
 <DatePicker
-  label
-  value=""
-  onChange
-  minDate
-  maxDate
-  disabledDates={[]}
-  minYear
-  maxYear
-  weekStartsOn={0}
-  showOutsideDays={true}
-  placeholder="YYYY-MM-DD"
-  format="YYYY-MM-DD"
-  required={false}
-  disabled={false}
-  error=""
-  helperText=""
-  className=""
+  label="Birth date"
+  value={date}
+  onChange={setDate}
+  format="DD MMM YYYY"
+  minDate="1990-01-01"
+  maxDate="2030-12-31"
+  disabledDates={["2026-12-25"]}
+  weekStartsOn={1}
+  calendarPlacement="bottom"
+  helperText="Pick a date"
+  required
 />
 ```
 
 ### Props
 
-- `label`: Visible label associated with the date field.
-- `value`: Selected date in `YYYY-MM-DD` format.
-- `onChange`: Callback called with the selected date in `YYYY-MM-DD` format.
-- `minDate`: Earliest selectable date in `YYYY-MM-DD` format.
-- `maxDate`: Latest selectable date in `YYYY-MM-DD` format.
-- `disabledDates`: Dates that cannot be selected, provided as `YYYY-MM-DD` strings.
-- `minYear`: Earliest year available in the calendar year selector. Defaults to `1900`.
-- `maxYear`: Latest year available in the calendar year selector. Defaults to `2100`.
-- `weekStartsOn`: First day of the week, where `0` is Sunday and `1` is Monday. Defaults to `0`.
-- `showOutsideDays`: Displays days from adjacent months in the calendar. Defaults to `true`.
-- `placeholder`: Text displayed when no date is selected. Defaults to `YYYY-MM-DD`.
-- `format`: Format used to display the selected date. Defaults to `YYYY-MM-DD`.
-- `required`: Marks the field as required. Defaults to `false`.
-- `disabled`: Prevents opening the calendar and changing the value. Defaults to `false`.
-- `error`: Validation message displayed below the field.
-- `helperText`: Supporting text displayed when there is no `error`.
-- `className`: Additional classes applied to the date picker.
+- `label` (`ReactNode`): Label shown above the field.
+- `value` (`string | Date`, default `""`): Selected date. Use `"YYYY-MM-DD"` or any value `new Date()` can parse. Always controlled; keep it in state.
+- `onChange` (`(value: string) => void`): Called with the confirmed date as `"YYYY-MM-DD"`, regardless of `format`.
+- `format` (`string`, default `"YYYY-MM-DD"`): How the date is shown in the field. See [Display formats](#display-formats).
+- `placeholder` (`string`, default `"YYYY-MM-DD"`): Text shown when empty.
+- `minDate` (`string | Date`): Earliest selectable date. Earlier days are disabled.
+- `maxDate` (`string | Date`): Latest selectable date. Later days are disabled.
+- `disabledDates` (`Array<string | Date>`, default `[]`): Specific dates that cannot be selected.
+- `minYear` (`number`, default `1900`): First year in the year dropdown.
+- `maxYear` (`number`, default `2100`): Last year in the year dropdown.
+- `weekStartsOn` (`0 | 1 | 2 | 3 | 4 | 5 | 6`, default `0`): First weekday column. `0` Sunday, `1` Monday, … `6` Saturday.
+- `showOutsideDays` (`boolean`, default `true`): Shows days from the previous and next month. When `false` those cells are empty.
+- `calendarPlacement` (`"bottom" | "top"`, default `"bottom"`): Where the calendar opens.
+- `error` (`ReactNode`, default `""`): Error message. Turns the field red and replaces `helperText`.
+- `helperText` (`ReactNode`, default `""`): Hint shown below the field when there is no `error`.
+- `required` (`boolean`, default `false`): Adds a `*` to the label.
+- `disabled` (`boolean`, default `false`): Disables the field and the calendar button.
+- `className` (`string`, default `""`): Extra classes added to the wrapper.
+
+### Display formats
+
+`"YYYY-MM-DD"`, `"DD/MM/YYYY"`, `"MM/DD/YYYY"`, `"DD-MM-YYYY"`, `"MM-DD-YYYY"`, `"YYYY/MM/DD"`, `"YYYY.MM.DD"`, `"DD.MM.YYYY"`, `"MMM DD, YYYY"`, `"MMMM DD, YYYY"`, `"DD MMM YYYY"`, `"DD MMMM YYYY"`.
+
+Tokens: `YYYY` year, `MMMM` full month name, `MMM` short month name, `MM` month number, `DD` day number.
 
 ## Behavior
 
-- Displays the selected date as a read-only field.
-- Opens the Calendar when the date field is activated.
-- Calls `onChange` with a `YYYY-MM-DD` value after a date is selected.
-- Closes the calendar after a date is selected.
-- Closes the calendar when the user clicks outside the component.
-- Uses `minDate`, `maxDate`, and `disabledDates` to constrain selectable dates.
-- Passes `minYear`, `maxYear`, `weekStartsOn`, and `showOutsideDays` to the calendar.
-- Uses `format` for display formatting without changing the emitted value format.
-- Displays `error` instead of `helperText` when both are provided.
-- Does not provide a `defaultValue` prop; control the selected date with `value`.
+- The input is read-only; dates are chosen from the calendar only.
+- Clicking a day only previews it. `onChange` fires when the user presses Confirm, and the popup then closes.
+- Cancel or an outside click closes the popup without changing the value.
+- The year list is limited by both `minYear`/`maxYear` and the years of `minDate`/`maxDate`.
 
 ## Examples
 
-### Basic date picker
+### Limited range
 
 ```jsx
-<DatePicker
-  label="Birthday"
-  value={date}
-  onChange={setDate}
-  placeholder="YYYY-MM-DD"
-  required
-/>
+<DatePicker label="Check-in" value={d} onChange={setD} minDate="2026-01-01" maxDate="2026-12-31" />
 ```
 
-### Controlled date picker
+### Monday start, no outside days
 
 ```jsx
-const [date, setDate] = useState("");
-
-<DatePicker
-  label="Appointment date"
-  value={date}
-  onChange={(nextDate) => {
-    setDate(nextDate);
-  }}
-  placeholder="Select a date"
-/>;
+<DatePicker value={d} onChange={setD} weekStartsOn={1} showOutsideDays={false} />
 ```
-
-### Date bounds and disabled dates
-
-```jsx
-<DatePicker
-  label="Travel date"
-  value={date}
-  onChange={setDate}
-  minDate="2026-06-01"
-  maxDate="2026-09-30"
-  disabledDates={["2026-07-04", "2026-09-07"]}
-/>;
-```
-
-### Custom display format
-
-The value remains `YYYY-MM-DD` while `format` controls how the selected date is displayed:
-
-```jsx
-<DatePicker
-  label="Birthday"
-  value="2026-09-15"
-  onChange={setDate}
-  format="MMM D, YYYY"
-/>;
-```
-
-### Helper and error text
-
-```jsx
-<DatePicker
-  label="Start date"
-  value={date}
-  onChange={setDate}
-  helperText="Choose a date within the current quarter."
-/>;
-
-<DatePicker
-  label="Start date"
-  value={date}
-  onChange={setDate}
-  error="Please choose a valid start date."
-/>;
-```
-
-### Disabled date picker
-
-```jsx
-<DatePicker
-  label="Closed date"
-  value="2026-09-15"
-  onChange={setDate}
-  disabled
-/>;
-```
-
-## Date format
-
-DatePicker values, date bounds, and disabled dates use the `YYYY-MM-DD` format:
-
-```jsx
-<DatePicker
-  label="Due date"
-  value="2026-09-15"
-  minDate="2026-01-01"
-  maxDate="2026-12-31"
-  onChange={(date) => {
-    console.log(date); // "2026-09-15"
-  }}
-/>;
-```
-
-The `format` prop changes the displayed date only. It does not change the value passed to `onChange`.
 
 ## Accessibility
 
-- Provide a clear `label` so the date field has an accessible name.
-- Use `required` to communicate that a date must be selected.
-- Use `error` to communicate validation feedback.
-- Keep the date field read-only so users choose dates through the calendar controls.
-- Keep date bounds and disabled dates consistent with the surrounding form validation.
-
-## Notes
-
-- DatePicker uses Calendar internally for date selection and navigation.
-- The calendar closes after selection and when the user clicks outside the component.
-- DatePicker is controlled through `value` and `onChange`.
-- Dates are emitted as strings rather than JavaScript `Date` objects.
-- The default year range is `1900` through `2100`, further constrained by date bounds.
-- Date strings should use zero-padded months and days, such as `2026-09-05`.
+- The calendar button is labelled "Open calendar" / "Close calendar" and has `aria-expanded`; the field has `aria-invalid`.
+- The label is not linked to the input with `htmlFor`, so keep the label text descriptive.

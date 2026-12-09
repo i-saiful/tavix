@@ -1,10 +1,6 @@
-# Select
-
-A custom accessible combobox for choosing one option from a list. It supports controlled and uncontrolled selection, disabled options, validation states, and keyboard navigation.
+A custom dropdown for choosing one option from a list.
 
 ## Import Select
-
-Import `Select` from Tavix:
 
 ```jsx
 import { Select } from "tavix";
@@ -14,191 +10,68 @@ import { Select } from "tavix";
 
 ```jsx
 <Select
-  label
-  options={[]}
-  error
-  helperText
-  leadingIcon
-  required={false}
+  label="Country"
+  name="country"
+  options={[
+    { value: "bd", label: "Bangladesh" },
+    { value: "us", label: "United States" },
+    { value: "xx", label: "Unavailable", disabled: true },
+  ]}
+  value={country}
+  onChange={(e) => setCountry(e.target.value)}
   placeholder="Select an option"
-  disabled={false}
-  value
-  defaultValue=""
-  onChange
-  {...props}
+  menuPlacement="bottom"
+  helperText="Pick your country"
+  required
 />
 ```
 
 ### Props
 
-- `label`: Visible label associated with the combobox.
-- `options`: Options available for selection. Each option uses `{ value, label, disabled? }`.
-- `value`: Controlled selected option value.
-- `defaultValue`: Initial selected option value for uncontrolled usage. Defaults to an empty string.
-- `onChange`: Callback called after selection. Receives `{ target: { name, value } }`.
-- `error`: Validation message displayed below the combobox.
-- `helperText`: Supporting text displayed when there is no `error`.
-- `leadingIcon`: Tavix icon name rendered inside the control.
-- `required`: Marks the field as required. Defaults to `false`.
-- `placeholder`: Text displayed when no option is selected. Defaults to `Select an option`.
-- `disabled`: Prevents opening and selection when `true`. Defaults to `false`.
-- `...props`: Additional native-style attributes, including `id`, `name`, and event handlers.
-
-### Option shape
-
-Each option must include a `value` and `label`. Set `disabled` to `true` to prevent an option from being selected:
-
-```jsx
-const options = [
-  { value: "us", label: "United States" },
-  { value: "ca", label: "Canada" },
-  { value: "xx", label: "Unavailable", disabled: true },
-];
-```
+- `label` (`ReactNode`): Label shown above the field.
+- `options` (`Array<{ value, label, disabled? }>`, default `[]`): Choices. `value` must be unique and is compared with `===`. `label` is the shown text. `disabled: true` makes one option unselectable.
+- `value` (`any`): Selected value for controlled use.
+- `defaultValue` (`any`, default `""`): Initial value for uncontrolled use.
+- `onChange` (`(event) => void`): Called with `{ target: { name, value } }` when an option is chosen.
+- `placeholder` (`string`, default `"Select an option"`): Text shown when nothing is selected.
+- `leadingIcon` (`string`): Icon name shown inside the field on the left.
+- `menuPlacement` (`"bottom" | "top"`, default `"bottom"`): Where the menu opens relative to the field.
+- `error` (`ReactNode`): Error message. Turns the field red and replaces `helperText`.
+- `helperText` (`ReactNode`): Hint shown below the field when there is no `error`.
+- `required` (`boolean`, default `false`): Adds a `*` to the label and sets `aria-required`.
+- `disabled` (`boolean`, default `false`): Disables the field and prevents opening.
+- `id` (`string`): Custom id. A unique id is generated when omitted.
+- `name` (`string`): Passed back in `onChange` as `event.target.name`.
+- `className` (`string`): Extra classes added to the trigger.
 
 ## Behavior
 
-- Renders a custom combobox rather than a native `<select>` element.
-- Displays the selected option label in the control.
-- Calls `onChange` with `{ target: { name, value } }` after an option is selected.
-- Does not allow disabled options to be selected.
-- Opens the option list when the control is clicked.
-- Supports Enter and Space to open the option list.
-- Supports Arrow Up and Arrow Down to move through available options.
-- Pressing Enter selects the highlighted option.
-- Pressing Escape closes the option list without changing the selection.
-- Pressing Tab closes the option list and preserves normal keyboard navigation.
-- Closes the option list when the user clicks outside the component.
-- Displays `error` instead of `helperText` when both are provided.
-- Prevents opening and selection when `disabled` is `true`.
+- Opens on click, Enter or Space. Closes on selection, outside click, Escape or Tab.
+- Arrow Up/Down move the highlight and wrap around. Enter selects the highlighted option.
+- This is not a native `<select>`, so it is not submitted with a `<form>`. Use `onChange` to store the value.
+- The menu scrolls when there are many options.
 
 ## Examples
 
-### Basic select
+### Uncontrolled
 
 ```jsx
-<Select
-  label="Country"
-  name="country"
-  options={[
-    { value: "us", label: "United States" },
-    { value: "ca", label: "Canada" },
-    { value: "xx", label: "Unavailable", disabled: true },
-  ]}
-  onChange={(event) => setCountry(event.target.value)}
-/>
+<Select label="Size" options={sizes} defaultValue="md" />
 ```
 
-### Controlled select
+### Open upwards
 
 ```jsx
-const [country, setCountry] = useState("");
-
-<Select
-  label="Country"
-  name="country"
-  value={country}
-  options={[
-    { value: "us", label: "United States" },
-    { value: "ca", label: "Canada" },
-    { value: "de", label: "Germany" },
-  ]}
-  onChange={(event) => {
-    setCountry(event.target.value);
-  }}
-/>;
+<Select label="Role" options={roles} menuPlacement="top" />
 ```
 
-### Uncontrolled select
-
-Use `defaultValue` when the component should manage its own selection after an initial value:
+### Error
 
 ```jsx
-<Select
-  label="Language"
-  name="language"
-  defaultValue="en"
-  options={[
-    { value: "en", label: "English" },
-    { value: "fr", label: "French" },
-    { value: "es", label: "Spanish" },
-  ]}
-  onChange={(event) => {
-    console.log(event.target.value);
-  }}
-/>;
-```
-
-### Required and helper text
-
-```jsx
-<Select
-  label="Team"
-  name="team"
-  options={[
-    { value: "design", label: "Design" },
-    { value: "engineering", label: "Engineering" },
-  ]}
-  required
-  helperText="Choose the team responsible for this request."
-  onChange={handleChange}
-/>;
-```
-
-### Error and disabled states
-
-```jsx
-<Select
-  label="Priority"
-  options={[
-    { value: "low", label: "Low" },
-    { value: "high", label: "High" },
-  ]}
-  error="Please choose a priority."
-  onChange={handleChange}
-/>;
-
-<Select
-  label="Archived project"
-  value="legacy"
-  options={[{ value: "legacy", label: "Legacy project" }]}
-  disabled
-  onChange={handleChange}
-/>;
-```
-
-## Change events
-
-The change event follows a native-style shape and includes the field name and selected value:
-
-```jsx
-<Select
-  name="country"
-  options={[
-    { value: "us", label: "United States" },
-    { value: "ca", label: "Canada" },
-  ]}
-  onChange={(event) => {
-    console.log(event.target.name); // "country"
-    console.log(event.target.value); // "ca"
-  }}
-/>;
+<Select label="Country" options={countries} error="Country is required" />
 ```
 
 ## Accessibility
 
-- Use a clear `label` so the combobox has an accessible name.
-- The control exposes combobox and listbox ARIA attributes.
-- Use `required` and `error` to communicate validation state.
-- Keep option labels concise and descriptive for keyboard and assistive technology users.
-- Disabled options remain visible but cannot be selected.
-- Use `disabled` when the field cannot currently be changed.
-
-## Notes
-
-- Select renders a custom control rather than a native `<select>` element.
-- Use `value` with `onChange` for controlled usage.
-- Use `defaultValue` for uncontrolled usage with an initial selection.
-- Option values should be stable and unique within the `options` array.
-- The `name` prop is included in the object passed to `onChange`.
-- Additional native-style attributes such as `id` and `name` can be passed through `...props`.
+- The trigger has `role="combobox"`, `aria-expanded`, `aria-haspopup="listbox"`, and options use `role="option"` with `aria-selected`.
+- Errors use `role="alert"` and `aria-invalid`.
