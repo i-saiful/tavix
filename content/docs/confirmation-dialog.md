@@ -1,10 +1,6 @@
-# Confirmation Dialog
+A small centered dialog that asks "Are you sure?" with an icon and two buttons.
 
-Use the `ConfirmationDialog` component for straightforward yes/no decision prompts with a clear confirmation action.
-
-## Import Confirmation Dialog
-
-Import `ConfirmationDialog` from Tavix:
+## Import ConfirmationDialog
 
 ```jsx
 import { ConfirmationDialog } from "tavix";
@@ -14,81 +10,62 @@ import { ConfirmationDialog } from "tavix";
 
 ```jsx
 <ConfirmationDialog
-  open={false}
-  onClose
-  onConfirm
+  open={open}
+  onClose={() => setOpen(false)}
+  onConfirm={handleConfirm}
   title="Are you sure?"
-  description
-  confirmText="Confirm"
+  description="This action cannot be undone."
+  confirmText="Yes, continue"
   cancelText="Cancel"
   variant="primary"
-  icon
+  icon="circle-question-mark"
   loading={false}
   loadingText="Processing..."
   showClose={false}
-  closeOnOverlay={true}
-  closeOnEscape={true}
+  closeOnOverlay
+  closeOnEscape
 />
 ```
 
 ### Props
 
-- `open`: Controls whether the dialog is visible.
-- `onClose`: Called when the user dismisses the dialog.
-- `onConfirm`: Called when the confirmation button is clicked.
-- `title`: Title shown at the top of the confirmation prompt.
-- `description`: Additional explanatory copy below the title.
-- `confirmText`: Text for the confirm action button.
-- `cancelText`: Text for the cancel action button.
-- `variant`: Visual variant of the dialog, such as `primary` or `danger`.
-- `icon`: Custom icon override.
-- `loading`: Disables button actions and shows loading state while set to `true`.
-- `loadingText`: Text displayed while loading is active.
-- `showClose`: Displays a close button when enabled.
-- `closeOnOverlay`: Closes the dialog when the backdrop is clicked.
-- `closeOnEscape`: Closes the dialog when Escape is pressed.
+- `open` (`boolean`, default `false`): Shows the dialog.
+- `onClose` (`() => void`): Called on Cancel, the close button, overlay click or Escape.
+- `onConfirm` (`() => void | Promise<void>`): Called when the confirm button is clicked. It can be async. The dialog does not close itself.
+- `title` (`ReactNode`, default `"Are you sure?"`): Heading text.
+- `description` (`ReactNode`): Text below the title.
+- `confirmText` (`string`, default `"Confirm"`): Text of the confirm button.
+- `cancelText` (`string`, default `"Cancel"`): Text of the cancel button.
+- `variant` (`"primary" | "danger"`, default `"primary"`): `primary` uses a question icon and a primary confirm button. `danger` uses an alert icon and a red confirm button.
+- `icon` (`string`): Icon name that replaces the default icon.
+- `loading` (`boolean`, default `false`): Shows a spinner in the confirm button and blocks closing.
+- `loadingText` (`string`, default `"Processing..."`): Confirm button text while `loading`.
+- `showClose` (`boolean`, default `false`): Shows a close (x) button in the corner. It is disabled while `loading`.
+- `closeOnOverlay` (`boolean`, default `true`): Closes when the backdrop is clicked. Ignored while `loading`.
+- `closeOnEscape` (`boolean`, default `true`): Closes on Escape. Ignored while `loading`.
 
 ## Behavior
 
-- Renders only when `open` is `true`.
-- Prevents the page from scrolling while the dialog is open.
-- Uses `role="dialog"` and `aria-modal="true"` for accessibility.
-- Moves the user through a standard confirm/cancel pattern.
-- Disables the confirm flow while `loading` is active.
-- Uses the default `Button` component for action buttons.
+- The component is controlled. Close it in `onClose` and after your action finishes.
+- Page scrolling is locked while open.
+- The content is centered and the two buttons share the width equally.
+- It is similar to [AlertDialog](alert-dialog.md), but centered, with `primary` / `danger` variants and a customizable loading text.
 
 ## Examples
 
-### Basic confirmation
+### Danger
 
 ```jsx
 <ConfirmationDialog
-  open={confirmOpen}
-  onClose={() => setConfirmOpen(false)}
-  onConfirm={handleDelete}
-  title="Delete project"
-  description="This will remove the project and all associated files."
-  confirmText="Delete"
-  cancelText="Keep"
+  open={open}
   variant="danger"
+  title="Delete this item?"
+  confirmText="Delete"
+  onClose={() => setOpen(false)}
+  onConfirm={remove}
 />
 ```
 
-### Loading confirmation
+## Accessibility
 
-```jsx
-<ConfirmationDialog
-  open={savingOpen}
-  onClose={closeDialog}
-  onConfirm={saveChanges}
-  title="Save changes"
-  description="Your edits will be published immediately."
-  loading={isSaving}
-  loadingText="Saving..."
-/>
-```
-
-## Notes
-
-- Use this component when the user needs to confirm a non-critical but important action.
-- For warning-level actions with a more alerting tone, `AlertDialog` may be more appropriate.
+Has `role="dialog"`, `aria-modal="true"`, and is linked to its title and description. It does not trap focus.

@@ -1,10 +1,6 @@
-# CommandPalette
-
-Use the `CommandPalette` component to provide searchable command shortcuts in a keyboard-first interface.
+A searchable list of commands in a dialog, controlled by the keyboard.
 
 ## Import CommandPalette
-
-Import `CommandPalette` from Tavix:
 
 ```jsx
 import { CommandPalette } from "tavix";
@@ -14,78 +10,80 @@ import { CommandPalette } from "tavix";
 
 ```jsx
 <CommandPalette
-  open={false}
-  onClose
-  commands={[]}
+  open={open}
+  onClose={() => setOpen(false)}
   placeholder="Search commands..."
+  commands={[
+    {
+      id: "navigation",
+      label: "Navigation",
+      items: [
+        {
+          id: "home",
+          label: "Go to Home",
+          description: "Open the home page",
+          icon: "home",
+          keywords: ["start", "main"],
+          onSelect: () => navigate("/"),
+        },
+      ],
+    },
+  ]}
 />
 ```
 
 ### Props
 
-- `open`: Controls whether the command palette is visible.
-- `onClose`: Callback fired when the palette is closed.
-- `commands`: Array of command groups. Each group may contain `id`, `label`, and an array of command items.
-- `placeholder`: Placeholder text shown in the search input.
+- `open` (`boolean`, default `false`): Shows the palette.
+- `onClose` (`() => void`): Called on Escape, on a click on the backdrop, and after a command runs.
+- `commands` (`CommandGroup[]`, default `[]`): Groups of commands.
+- `placeholder` (`string`, default `"Search commands..."`): Placeholder of the search input.
+
+### CommandGroup
+
+- `id` (`string`): Unique id of the group.
+- `label` (`string`): Heading shown above the group.
+- `items` (`Command[]`): Commands in the group. `commands` is also accepted as the field name.
+
+### Command
+
+- `id` (`string`): Unique id.
+- `label` (`string`): Command text.
+- `description` (`string`): Small text under the label.
+- `icon` (`string`): Icon name shown before the label.
+- `keywords` (`string[]`): Extra words used for searching.
+- `onSelect` (`(command) => void`): Called when the command is chosen.
+- `disabled` (`boolean`): Shows the command but it cannot be chosen.
+- `hidden` (`boolean`): Removes the command from the list.
+- `closeOnSelect` (`boolean`, default `true`): Set to `false` to keep the palette open after the command runs.
 
 ## Behavior
 
-- Opens a full-screen overlay with a search input and grouped result list.
-- Filters commands based on label, description, and keywords.
-- Supports keyboard navigation with arrow keys, `Enter`, and `Escape`.
-- Keeps the input focused when opened.
-- Prevents background scrolling while the palette is open.
-- Calls `onClose` when a command is selected and `closeOnSelect` is not disabled.
+- The component is controlled. It does not open itself, so add your own shortcut (for example Ctrl+K) that sets `open`.
+- Search matches the label, description and keywords, ignoring case.
+- Groups with no matching commands are hidden. "No commands found" is shown when nothing matches.
+- Keyboard: Arrow Up and Down move the highlight and wrap around, Enter runs the highlighted command, Escape closes. The mouse pointer also sets the highlight.
+- The search is cleared and focused each time the palette opens.
+- Page scrolling is locked while open.
 
 ## Examples
 
-### Basic command palette
+### Open with Ctrl+K
 
 ```jsx
-const commands = [
-  {
-    id: "navigation",
-    label: "Navigation",
-    items: [
-      { id: "home", label: "Go to home", onSelect: () => console.log("Home") },
-      { id: "settings", label: "Open settings", onSelect: () => console.log("Settings") },
-    ],
-  },
-];
+useEffect(() => {
+  const onKeyDown = (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      setOpen(true);
+    }
+  };
 
-<CommandPalette
-  open={open}
-  onClose={() => setOpen(false)}
-  commands={commands}
-/>
+  document.addEventListener("keydown", onKeyDown);
+  return () => document.removeEventListener("keydown", onKeyDown);
+}, []);
 ```
 
-### Searchable commands with descriptions
+## Accessibility
 
-```jsx
-<CommandPalette
-  open={open}
-  onClose={closePalette}
-  commands={[
-    {
-      id: "actions",
-      label: "Actions",
-      items: [
-        {
-          id: "new-project",
-          label: "New project",
-          description: "Create a new project from scratch",
-          keywords: ["create", "project"],
-          onSelect: () => console.log("New project"),
-        },
-      ],
-    },
-  ]}
-  placeholder="Search actions..."
-/>
-```
-
-## Notes
-
-- `CommandPalette` is ideal for developer tools, admin dashboards, and keyboard-centric workflows.
-- It is most useful when a large number of commands need to be searched and invoked quickly.
+Has `role="dialog"`, `aria-modal="true"` and the label "Command palette". The input has the label "Search commands".

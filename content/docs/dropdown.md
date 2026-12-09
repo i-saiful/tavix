@@ -1,10 +1,6 @@
-# Dropdown
-
-Use the `Dropdown` component to show a menu of actions or selectable options triggered by a button.
+A button that opens a menu of items. Use it for choosing a value or running actions.
 
 ## Import Dropdown
-
-Import `Dropdown` from Tavix:
 
 ```jsx
 import { Dropdown } from "tavix";
@@ -14,10 +10,15 @@ import { Dropdown } from "tavix";
 
 ```jsx
 <Dropdown
-  trigger
-  items={[]}
-  value
-  onChange
+  trigger="Sort by"
+  items={[
+    { id: "newest", label: "Newest", icon: "clock" },
+    { id: "oldest", label: "Oldest", value: "oldest" },
+    { id: "sep", type: "separator" },
+    { id: "export", label: "Export", type: "action", onClick: exportData },
+  ]}
+  value={sort}
+  onChange={setSort}
   placement="bottom-start"
   disabled={false}
   textWeight="normal"
@@ -26,55 +27,57 @@ import { Dropdown } from "tavix";
 
 ### Props
 
-- `trigger`: Content displayed in the dropdown trigger button.
-- `items`: Array of menu items. Each item may include `id`, `label`, `value`, `icon`, `disabled`, `type`, and `onClick`.
-- `value`: Current selected value used for highlighting the active item.
-- `onChange`: Callback fired when an item is selected.
-- `placement`: Placement relative to the trigger button. Defaults to `bottom-start`.
-- `disabled`: Disables the trigger button and prevents opening the menu.
-- `textWeight`: Controls the menu text weight. Common values include `normal` and `bold`.
+- `trigger` (`ReactNode`): Content of the button. A chevron icon is added after it.
+- `items` (`DropdownItem[]`, default `[]`): The menu entries.
+- `value` (`any`): The selected value. The matching item shows a check mark and a selected style.
+- `onChange` (`(value) => void`): Called with `item.value` (or `item.id`) when a non-action item is clicked.
+- `placement` (`"bottom-start" | "bottom-end" | "bottom" | "top-start" | "top-end" | "top"`, default `"bottom-start"`): Where the menu opens and how it aligns with the button. `start` aligns to the left edge, `end` to the right edge, and no suffix centers.
+- `disabled` (`boolean`, default `false`): Disables the button.
+- `textWeight` (`"normal" | "bold"`, default `"normal"`): Font weight of the button text.
+
+### DropdownItem
+
+- `id` (`string`): Unique id. Used as the key, and as the value when `value` is missing.
+- `label` (`ReactNode`): Item text.
+- `icon` (`string`): Icon name shown before the label.
+- `value` (`any`): Value sent to `onChange`. Defaults to `id`.
+- `type` (`"item" | "action" | "separator"`): `separator` draws a divider line. `action` runs `onClick` but does not call `onChange`. Anything else is a normal item.
+- `onClick` (`() => void`): Called when the item is clicked.
+- `disabled` (`boolean`): Disables the item.
 
 ## Behavior
 
-- Renders a trigger button with `aria-expanded` and `aria-haspopup="menu"` support.
-- Toggles the menu open and closed when the trigger is clicked.
-- Closes when the user clicks outside or presses Escape.
-- Supports item separators via `item.type === "separator"`.
-- Highlights the selected item when `value` matches the item value or id.
-- Calls `item.onClick` and then closes the menu after a selection.
+- Clicking an item closes the menu.
+- The menu also closes on Escape and on a click outside.
+- The button does not show the selected value by itself. Put it in `trigger` if you want that.
+- There is no keyboard arrow navigation inside the menu.
 
 ## Examples
 
-### Basic dropdown
+### Selected value in the button
 
 ```jsx
 <Dropdown
-  trigger="Sort by"
-  items={[
-    { id: "newest", label: "Newest" },
-    { id: "oldest", label: "Oldest" },
-    { id: "popular", label: "Popular" },
-  ]}
-  onChange={(value) => console.log(value)}
+  trigger={options.find((o) => o.id === value)?.label}
+  items={options}
+  value={value}
+  onChange={setValue}
 />
 ```
 
-### Dropdown with icons and selected item
+### Actions
 
 ```jsx
 <Dropdown
   trigger="Actions"
-  value="edit"
+  placement="bottom-end"
   items={[
-    { id: "edit", label: "Edit", icon: "pencil" },
-    { id: "duplicate", label: "Duplicate", icon: "copy" },
-    { type: "separator", id: "divider" },
-    { id: "delete", label: "Delete", icon: "trash", danger: true },
+    { id: "edit", label: "Edit", type: "action", onClick: edit },
+    { id: "delete", label: "Delete", type: "action", onClick: remove },
   ]}
 />
 ```
 
-## Notes
+## Accessibility
 
-- Use `Dropdown` for compact selection menus and quick action lists.
-- It is lighter-weight than a full popover and better suited to direct user choices.
+The button has `aria-haspopup="menu"` and `aria-expanded`. The menu uses `role="menu"` and items use `role="menuitem"`.

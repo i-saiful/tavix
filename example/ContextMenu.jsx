@@ -76,11 +76,9 @@ export default function ContextMenuComponent() {
   ];
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Context Menu Component</h1>
-
+    <section className="flex flex-col gap-2">
       <ContextMenu items={items}>
-        <div className="p-6 border rounded-lg flex items-center gap-3">
+        <div className="px-4 py-3 border rounded flex items-center gap-3">
           <Icon name="file-text" size={24} className="icon-brand" />
           <div>
             <strong className="text-title">Q3 roadmap.pdf</strong>

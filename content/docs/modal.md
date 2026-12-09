@@ -1,10 +1,6 @@
-# Modal
-
-Use the `Modal` component for focused overlays that require the user to review content or complete a task without leaving the current screen.
+A blank modal window for any content. You provide the layout inside it.
 
 ## Import Modal
-
-Import `Modal` from Tavix:
 
 ```jsx
 import { Modal } from "tavix";
@@ -14,69 +10,47 @@ import { Modal } from "tavix";
 
 ```jsx
 <Modal
-  open={false}
-  onClose
-  children
+  open={open}
+  onClose={() => setOpen(false)}
   size="md"
   position="center"
-  closeOnOverlay={true}
-  closeOnEscape={true}
-  showClose={true}
-/>
-```
-
-### Props
-
-- `open`: Controls whether the modal is visible.
-- `onClose`: Callback fired when the modal closes.
-- `children`: Content rendered inside the modal body.
-- `size`: Modal size variant. Defaults to `md`.
-- `position`: Modal alignment. Defaults to `center`.
-- `closeOnOverlay`: Closes the modal when the backdrop is clicked.
-- `closeOnEscape`: Closes the modal when the Escape key is pressed.
-- `showClose`: Shows the close button in the upper-right corner.
-
-## Behavior
-
-- Renders only when `open` is `true`.
-- Adds a fullscreen overlay behind the modal.
-- Prevents background scrolling while the modal is open.
-- Calls `onClose` when the backdrop is clicked and `closeOnOverlay` is enabled.
-- Calls `onClose` when the Escape key is pressed and `closeOnEscape` is enabled.
-- Uses `role="dialog"` and `aria-modal="true"` for accessibility.
-- Stops propagation to avoid closing the modal when interacting with the content area.
-
-## Examples
-
-### Basic modal
-
-```jsx
-const [open, setOpen] = useState(false);
-
-<>
-  <button type="button" onClick={() => setOpen(true)}>Open modal</button>
-
-  <Modal open={open} onClose={() => setOpen(false)}>
-    <div>
-      <h2>Profile</h2>
-      <p>Update your details and save changes.</p>
-    </div>
-  </Modal>
-</>
-```
-
-### Modal with custom size
-
-```jsx
-<Modal open={open} onClose={handleClose} size="lg" position="center">
-  <div>
-    <h2>Subscription settings</h2>
-    <p>Choose your plan and billing preferences.</p>
+  closeOnOverlay
+  closeOnEscape
+  showClose>
+  <div className="p-6">
+    <h2>Edit profile</h2>
   </div>
 </Modal>
 ```
 
-## Notes
+### Props
 
-- Use `Modal` for general-purpose overlays and content windows.
-- For action-confirmation flows, consider `Dialog` or `AlertDialog` instead of a generic modal.
+- `open` (`boolean`, default `false`): Shows the modal.
+- `onClose` (`() => void`): Called on the close button, overlay click or Escape.
+- `children` (`ReactNode`): Content of the modal.
+- `size` (`"sm" | "md" | "lg" | "xl"`, default `"md"`): Width of the modal.
+- `position` (`"center" | "top" | "bottom"`, default `"center"`): Vertical position on the screen.
+- `closeOnOverlay` (`boolean`, default `true`): Closes when the backdrop is clicked.
+- `closeOnEscape` (`boolean`, default `true`): Closes on Escape.
+- `showClose` (`boolean`, default `true`): Shows the close (x) button in the corner.
+
+## Behavior
+
+- The component is controlled. Keep `open` in your own state.
+- Page scrolling is locked while open.
+- It has no title, padding or buttons. Add your own inside `children`.
+- Compared to [Dialog](dialog.md), it has no header or footer, and it does not call anything on confirm.
+
+## Examples
+
+### Top position
+
+```jsx
+<Modal open={open} onClose={close} position="top" size="lg">
+  Content
+</Modal>
+```
+
+## Accessibility
+
+Has `role="dialog"` and `aria-modal="true"`. Add a heading inside and an `aria-label` through your content. It does not trap focus.

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, CommandPalette} from "tavix";
+import { Button, CommandPalette } from "tavix";
 import { useKeyboardShortcut } from "tavix/hooks";
 import { useState } from "react";
 
@@ -73,15 +73,11 @@ export default function CommandPaletteComponent() {
   });
 
   return (
-   <section className="flex flex-col gap-4">
-      <h1 className="h1">Command Palette Component</h1>
-
-      <Button onClick={() => setOpen(true)} className="btn-outline">Open Command Palette</Button>
-      <CommandPalette
-        open={open}
-        onClose={() => setOpen(false)}
-        commands={commands}
-      />
+    <section>
+      <Button onClick={() => setOpen(true)} className="btn-outline w-full">
+        Open Command Palette
+      </Button>
+      <CommandPalette open={open} onClose={() => setOpen(false)} commands={commands} />
 
       <p className="text-body">{lastAction}</p>
     </section>

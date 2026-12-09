@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Icon, Popover} from "tavix";
+import { Button, Icon, Popover } from "tavix";
 import { useState } from "react";
 
 export default function PopoverComponent() {
@@ -21,9 +21,7 @@ export default function PopoverComponent() {
   ];
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Popover Component</h1>
-
+    <section className="flex flex-col gap-2">
       <div className="flex items-center gap-4">
         <Popover trigger="Account" placement="bottom-start">
           <div className="flex flex-col gap-3">
@@ -46,8 +44,7 @@ export default function PopoverComponent() {
         <Popover
           trigger={<Icon name="ellipsis-vertical" size={20} />}
           triggerClassName="popover-icon-trigger"
-          placement="right"
-        >
+          placement="right">
           <div className="flex flex-col gap-1">
             <button type="button" className="btn btn-sm btn-secondary">
               Edit project
@@ -60,9 +57,19 @@ export default function PopoverComponent() {
             </button>
           </div>
         </Popover>
+
+        <Popover open={open} onOpenChange={setOpen} trigger="Open popover">
+          <div className="flex flex-col gap-3">
+            <strong className="text-title">Invite sent</strong>
+            <p className="text-body">The workspace invitation is ready to share.</p>
+            <Button className="btn-sm btn-primary" onClick={() => setOpen(false)}>
+              Done
+            </Button>
+          </div>
+        </Popover>
       </div>
 
-      <div className="flex flex-wrap gap-4 py-8">
+      <div className="flex flex-wrap gap-4">
         {placements.map((placement) => (
           <Popover key={placement} trigger={placement} placement={placement}>
             <div className="flex flex-col gap-2">
@@ -72,18 +79,6 @@ export default function PopoverComponent() {
           </Popover>
         ))}
       </div>
-
-      <Popover open={open} onOpenChange={setOpen} trigger="Open popover">
-        <div className="flex flex-col gap-3">
-          <strong className="text-title">Invite sent</strong>
-          <p className="text-body">
-            The workspace invitation is ready to share.
-          </p>
-          <Button className="btn-sm btn-primary" onClick={() => setOpen(false)}>
-            Done
-          </Button>
-        </div>
-      </Popover>
     </section>
   );
 }

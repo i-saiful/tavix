@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, AlertDialog} from "tavix";
+import { Button, AlertDialog } from "tavix";
 import { useState } from "react";
 
 export default function AlertDialogComponent() {
@@ -17,21 +17,18 @@ export default function AlertDialogComponent() {
   };
 
   return (
-   <section className="flex flex-col gap-4">
-      <h1 className="h1">Alert Dialog Component</h1>
-      <div className="flex flex-wrap gap-3">
-        <Button className="btn-danger" onClick={() => setDeleteOpen(true)}>
-          Delete product
-        </Button>
+    <section className="flex flex-wrap gap-3">
+      <Button className="btn-danger" onClick={() => setDeleteOpen(true)}>
+        Delete product
+      </Button>
 
-        <Button className="btn-secondary" onClick={() => setLeaveOpen(true)}>
-          Leave page
-        </Button>
+      <Button className="btn-secondary" onClick={() => setLeaveOpen(true)}>
+        Leave page
+      </Button>
 
-        <Button className="btn-primary" onClick={() => setInfoOpen(true)}>
-          Publish changes
-        </Button>
-      </div>
+      <Button className="btn-primary" onClick={() => setInfoOpen(true)}>
+        Publish changes
+      </Button>
 
       <AlertDialog
         open={deleteOpen}

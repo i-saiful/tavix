@@ -1,10 +1,6 @@
-# Drawer
-
-Use the `Drawer` component to present a side panel that slides in from the edge of the viewport.
+A panel that slides in from the edge of the screen.
 
 ## Import Drawer
-
-Import `Drawer` from Tavix:
 
 ```jsx
 import { Drawer } from "tavix";
@@ -14,71 +10,52 @@ import { Drawer } from "tavix";
 
 ```jsx
 <Drawer
-  open={false}
-  onClose
-  children
+  open={open}
+  onClose={() => setOpen(false)}
   side="right"
   size="md"
-  closeOnOverlay={true}
-  closeOnEscape={true}
-  showClose={true}
-/>
+  closeOnOverlay
+  closeOnEscape
+  showClose>
+  <div className="p-6">Filters</div>
+</Drawer>
 ```
 
 ### Props
 
-- `open`: Controls whether the drawer is visible.
-- `onClose`: Callback fired when the drawer closes.
-- `children`: Content rendered inside the drawer panel.
-- `side`: Side the drawer slides from. Common values include `left`, `right`, `top`, and `bottom`.
-- `size`: Drawer size variant. Defaults to `md`.
-- `closeOnOverlay`: Closes the drawer when the backdrop is clicked.
-- `closeOnEscape`: Closes the drawer when the Escape key is pressed.
-- `showClose`: Shows the close button in the drawer.
+- `open` (`boolean`, default `false`): Shows the drawer.
+- `onClose` (`() => void`): Called on the close button, overlay click or Escape.
+- `children` (`ReactNode`): Content of the drawer.
+- `side` (`"left" | "right" | "top" | "bottom"`, default `"right"`): Edge the drawer opens from.
+- `size` (`"sm" | "md" | "lg" | "xl"`, default `"md"`): Width for `left` and `right`, height for `top` and `bottom`.
+- `closeOnOverlay` (`boolean`, default `true`): Closes when the backdrop is clicked.
+- `closeOnEscape` (`boolean`, default `true`): Closes on Escape.
+- `showClose` (`boolean`, default `true`): Shows the close (x) button.
 
 ## Behavior
 
-- Renders a backdrop and an anchored side panel when open.
-- Prevents background page scrolling while the drawer is visible.
-- Closes on backdrop click and Escape when those options are enabled.
-- Uses `role="dialog"` and `aria-modal="true"` for accessibility.
-- Stops overlay interaction from bubbling out of the panel.
+- The component is controlled. Keep `open` in your own state.
+- Page scrolling is locked while open, and the drawer scrolls when its content is long.
+- It has no padding or header. Add your own inside `children`.
 
 ## Examples
 
-### Right-aligned drawer
+### Left menu
 
 ```jsx
-const [open, setOpen] = useState(false);
-
-<>
-  <button type="button" onClick={() => setOpen(true)}>Open filters</button>
-
-  <Drawer open={open} onClose={() => setOpen(false)} side="right" size="md">
-    <div>
-      <h2>Filters</h2>
-      <p>Refine the results by category and date.</p>
-    </div>
-  </Drawer>
-</>
-```
-
-### Left drawer
-
-```jsx
-<Drawer open={open} onClose={handleClose} side="left" size="lg">
-  <div>
-    <h2>Navigation</h2>
-    <ul>
-      <li>Dashboard</li>
-      <li>Orders</li>
-      <li>Settings</li>
-    </ul>
-  </div>
+<Drawer open={open} onClose={close} side="left" size="sm">
+  <nav>Menu</nav>
 </Drawer>
 ```
 
-## Notes
+### Bottom sheet
 
-- Drawers are ideal for contextual side panels that should not interrupt the full page flow as much as a modal does.
-- Use `side` and `size` to match your layout needs without creating a custom overlay.
+```jsx
+<Drawer open={open} onClose={close} side="bottom">
+  Options
+</Drawer>
+```
+
+## Accessibility
+
+Has `role="dialog"` and `aria-modal="true"`. The close button is labelled "Close drawer". It does not trap focus.

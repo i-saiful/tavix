@@ -1,10 +1,6 @@
-# Alert Dialog
+An urgent dialog that asks the user to confirm or cancel, with a status icon.
 
-Use the `AlertDialog` component for confirmation dialogs that communicate critical information and require explicit user action.
-
-## Import Alert Dialog
-
-Import `AlertDialog` from Tavix:
+## Import AlertDialog
 
 ```jsx
 import { AlertDialog } from "tavix";
@@ -14,77 +10,64 @@ import { AlertDialog } from "tavix";
 
 ```jsx
 <AlertDialog
-  open={false}
-  onClose
-  onConfirm
-  title
-  description
-  confirmText="Confirm"
-  cancelText="Cancel"
-  variant="default"
-  icon
+  open={open}
+  onClose={() => setOpen(false)}
+  onConfirm={handleDelete}
+  title="Delete account?"
+  description="This cannot be undone."
+  confirmText="Delete"
+  cancelText="Keep"
+  variant="danger"
+  icon="trash"
   loading={false}
   showClose={false}
-  closeOnOverlay={true}
-  closeOnEscape={true}
+  closeOnOverlay
+  closeOnEscape
 />
 ```
 
 ### Props
 
-- `open`: Controls whether the alert dialog is visible.
-- `onClose`: Called when the alert is dismissed.
-- `onConfirm`: Called when the confirmation button is clicked.
-- `title`: Title shown at the top of the dialog.
-- `description`: Supporting content shown below the title.
-- `confirmText`: Label for the primary confirmation button.
-- `cancelText`: Label for the cancel button.
-- `variant`: Visual variant of the alert. Supported values include `default`, `warning`, and `danger`.
-- `icon`: Custom icon override.
-- `loading`: Disables the action and shows processing state while `true`.
-- `showClose`: Shows the close button when enabled.
-- `closeOnOverlay`: Closes the dialog when the backdrop is clicked.
-- `closeOnEscape`: Closes the dialog when Escape is pressed.
+- `open` (`boolean`, default `false`): Shows the dialog.
+- `onClose` (`() => void`): Called on Cancel, the close button, overlay click or Escape.
+- `onConfirm` (`() => void | Promise<void>`): Called when the confirm button is clicked. It can be async. The dialog does not close itself.
+- `title` (`ReactNode`): Heading text.
+- `description` (`ReactNode`): Text below the title.
+- `confirmText` (`string`, default `"Confirm"`): Text of the confirm button.
+- `cancelText` (`string`, default `"Cancel"`): Text of the cancel button.
+- `variant` (`"default" | "warning" | "danger"`, default `"default"`): Icon color and default icon. `danger` also makes the confirm button red.
+- `icon` (`string`): Icon name that replaces the default icon. Defaults: `default` is an info icon, `warning` is a triangle alert, `danger` is a circle alert.
+- `loading` (`boolean`, default `false`): Shows a spinner in the confirm button and blocks all closing.
+- `showClose` (`boolean`, default `false`): Shows a close (x) button. It is hidden while `loading`.
+- `closeOnOverlay` (`boolean`, default `true`): Closes when the backdrop is clicked. Ignored while `loading`.
+- `closeOnEscape` (`boolean`, default `true`): Closes on Escape. Ignored while `loading`.
 
 ## Behavior
 
-- Renders only when `open` is `true`.
-- Uses `role="alertdialog"` and sets proper label/description wiring for accessibility.
-- Prevents background scrolling while it is visible.
-- Uses a built-in icon based on the dialog variant when none is provided.
-- Disables interaction during loading and shows a processing state.
-- Calls `onClose` when the user cancels or closes the dialog.
+- The component is controlled. Close it in `onClose` and after your action finishes.
+- Page scrolling is locked while open.
+- While `loading`, Cancel is disabled and the confirm button shows "Processing...".
 
 ## Examples
 
-### Default alert
+### Async confirm
 
 ```jsx
 <AlertDialog
-  open={alertOpen}
-  onClose={() => setAlertOpen(false)}
-  onConfirm={() => console.log("Confirmed")}
-  title="Changes saved"
-  description="Your updates were successfully applied."
-  confirmText="Continue"
-/>
-```
-
-### Danger alert
-
-```jsx
-<AlertDialog
-  open={dangerOpen}
-  onClose={() => setDangerOpen(false)}
-  onConfirm={deleteAccount}
-  title="Delete account"
-  description="This action is permanent and cannot be undone."
+  open={open}
+  loading={saving}
   variant="danger"
-  confirmText="Delete"
+  title="Delete project?"
+  onClose={() => setOpen(false)}
+  onConfirm={async () => {
+    setSaving(true);
+    await remove();
+    setSaving(false);
+    setOpen(false);
+  }}
 />
 ```
 
-## Notes
+## Accessibility
 
-- Use `AlertDialog` for high-priority situations where attention and explicit confirmation are necessary.
-- If you need a more neutral confirmation flow, prefer `ConfirmationDialog`.
+Has `role="alertdialog"`, `aria-modal="true"`, and is linked to its title and description. It does not trap focus.

@@ -7,10 +7,8 @@ export default function DrawerComponent() {
   const [open, setOpen] = useState(false);
 
   return (
-   <section className="flex flex-col gap-4">
-      <h1 className="h1">Drawer Component</h1>
-
-      <Button className="btn-primary" onClick={() => setOpen(true)}>
+   <section>
+      <Button className="btn-primary w-full" onClick={() => setOpen(true)}>
         Open drawer
       </Button>
 

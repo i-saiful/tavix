@@ -1,10 +1,6 @@
-# Popover
-
-Use the `Popover` component for lightweight contextual overlays anchored to a trigger element.
+A button that opens a floating panel with any content.
 
 ## Import Popover
-
-Import `Popover` from Tavix:
 
 ```jsx
 import { Popover } from "tavix";
@@ -14,67 +10,57 @@ import { Popover } from "tavix";
 
 ```jsx
 <Popover
-  trigger
-  children
+  trigger="Share"
   placement="bottom-start"
-  open
+  open={open}
   defaultOpen={false}
-  onOpenChange
-  closeOnOutside={true}
-  closeOnEscape={true}
-  triggerClassName
-/>
+  onOpenChange={setOpen}
+  closeOnOutside
+  closeOnEscape
+  triggerClassName="btn-outline">
+  <p>Share this page with your team.</p>
+</Popover>
 ```
 
 ### Props
 
-- `trigger`: Trigger content rendered in the button that opens the popover.
-- `children`: Content displayed inside the popover panel.
-- `placement`: Placement relative to the trigger. Defaults to `bottom-start`.
-- `open`: Controlled open state.
-- `defaultOpen`: Initial open state for uncontrolled usage.
-- `onOpenChange`: Callback fired with the next open state.
-- `closeOnOutside`: Closes the popover when a click occurs outside the container.
-- `closeOnEscape`: Closes the popover when the Escape key is pressed.
-- `triggerClassName`: Additional class names for the trigger button.
+- `trigger` (`ReactNode`): Content of the button that opens the popover.
+- `children` (`ReactNode`): Content of the floating panel.
+- `placement` (`"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left-start" | "left" | "left-end" | "right-start" | "right" | "right-end"`, default `"bottom-start"`): Where the panel opens. The first word is the side of the button. `start` aligns to the first edge, `end` to the last edge, and no suffix centers.
+- `open` (`boolean`): Open state for controlled use.
+- `defaultOpen` (`boolean`, default `false`): Initial open state for uncontrolled use.
+- `onOpenChange` (`(open: boolean) => void`): Called when the popover wants to open or close.
+- `closeOnOutside` (`boolean`, default `true`): Closes on a click outside.
+- `closeOnEscape` (`boolean`, default `true`): Closes on Escape.
+- `triggerClassName` (`string`, default `""`): Extra classes added to the trigger button, such as `btn-primary`.
 
 ## Behavior
 
-- Provides a trigger button with `aria-expanded`, `aria-haspopup="dialog"`, and `aria-controls` support.
-- Supports controlled or uncontrolled open state.
-- Closes when the user clicks outside and `closeOnOutside` is enabled.
-- Closes when Escape is pressed and `closeOnEscape` is enabled.
-- Renders the popover content only while open.
+- Works controlled (`open` + `onOpenChange`) or uncontrolled (`defaultOpen`).
+- Clicking the button toggles the popover.
+- The panel has padding, a surface background and a shadow. It does not close when you click inside it.
+- For a list of menu items, use [Dropdown](dropdown.md).
 
 ## Examples
 
-### Basic popover
-
-```jsx
-<Popover trigger="More actions">
-  <div>
-    <button type="button">Edit</button>
-    <button type="button">Duplicate</button>
-    <button type="button">Delete</button>
-  </div>
-</Popover>
-```
-
-### Controlled popover
+### Controlled
 
 ```jsx
 const [open, setOpen] = useState(false);
 
-<Popover
-  trigger="Open menu"
-  open={open}
-  onOpenChange={setOpen}
->
-  <div>Custom contextual content</div>
+<Popover trigger="Info" open={open} onOpenChange={setOpen}>
+  <Button onClick={() => setOpen(false)}>Close</Button>
 </Popover>
 ```
 
-## Notes
+### Open to the right
 
-- `Popover` is best for brief contextual content attached to a trigger, such as help text or small actions.
-- For larger dialogs and full-screen overlays, prefer `Modal` or `Dialog`.
+```jsx
+<Popover trigger="Details" placement="right">
+  More details
+</Popover>
+```
+
+## Accessibility
+
+The button has `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`. The panel has `role="dialog"`. It does not trap focus.

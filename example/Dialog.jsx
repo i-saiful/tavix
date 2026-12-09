@@ -9,7 +9,6 @@ export default function DialogComponent() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="h1">Dialog Component</h1>
       <div className="flex gap-4">
         <Button className="btn-outline" onClick={() => setOpen(true)}>
           Open Dialog (Medium)

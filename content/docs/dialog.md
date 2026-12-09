@@ -1,10 +1,6 @@
-# Dialog
-
-Use the `Dialog` component for confirmation-style overlays with a title, body, and action buttons.
+A centered dialog with a title, content and Cancel / Confirm buttons.
 
 ## Import Dialog
-
-Import `Dialog` from Tavix:
 
 ```jsx
 import { Dialog } from "tavix";
@@ -14,86 +10,54 @@ import { Dialog } from "tavix";
 
 ```jsx
 <Dialog
-  open={false}
-  onClose
-  onConfirm
-  title
-  children
+  open={open}
+  onClose={() => setOpen(false)}
+  onConfirm={handleDelete}
+  title="Delete file"
   size="md"
-  closeOnOverlay={true}
-  closeOnEscape={true}
-  showClose={true}
-  showActions={true}
+  closeOnOverlay
+  closeOnEscape
+  showClose
+  showActions
   cancelLabel="Cancel"
-  confirmLabel="Confirm"
-/>
+  confirmLabel="Delete">
+  This file will be removed.
+</Dialog>
 ```
 
 ### Props
 
-- `open`: Controls whether the dialog is visible.
-- `onClose`: Callback fired when the dialog is dismissed.
-- `onConfirm`: Callback fired when the confirm button is clicked.
-- `title`: Optional title rendered in the dialog header.
-- `children`: Body content rendered inside the dialog.
-- `size`: Dialog size variant. Defaults to `md`.
-- `closeOnOverlay`: Closes the dialog when the backdrop is clicked.
-- `closeOnEscape`: Closes the dialog when the Escape key is pressed.
-- `showClose`: Shows the close button in the header.
-- `showActions`: Shows the cancel and confirm action row.
-- `cancelLabel`: Label for the cancel button.
-- `confirmLabel`: Label for the confirm button.
+- `open` (`boolean`, default `false`): Shows the dialog. Nothing is rendered when `false`.
+- `onClose` (`() => void`): Called when the dialog should close: Cancel button, close (x) button, overlay click or Escape.
+- `onConfirm` (`() => void`): Called when the Confirm button is clicked. It does not close the dialog, so close it yourself.
+- `title` (`ReactNode`): Heading at the top.
+- `children` (`ReactNode`): Content of the dialog body.
+- `size` (`"sm" | "md" | "lg" | "xl"`, default `"md"`): Width of the dialog.
+- `closeOnOverlay` (`boolean`, default `true`): Closes when the dark backdrop is clicked.
+- `closeOnEscape` (`boolean`, default `true`): Closes when Escape is pressed.
+- `showClose` (`boolean`, default `true`): Shows the close (x) button in the header.
+- `showActions` (`boolean`, default `true`): Shows the Cancel and Confirm buttons.
+- `cancelLabel` (`string`, default `"Cancel"`): Text of the cancel button.
+- `confirmLabel` (`string`, default `"Confirm"`): Text of the confirm button.
 
 ## Behavior
 
-- Renders only when `open` is `true`.
-- Uses `role="dialog"` and `aria-modal="true"` for accessibility.
-- Uses built-in `Button` actions for the footer actions.
-- Calls `onClose` when the cancel action or close button is triggered.
-- Calls `onConfirm` when the confirm action is clicked.
-- Closes on overlay or Escape by default when enabled.
+- The component is controlled. Keep `open` in your own state.
+- The confirm button uses the danger style.
+- The header is shown when there is a `title` or `showClose` is on.
+- Page scrolling is not locked while the dialog is open.
+- For a simple yes/no question with an icon, use [ConfirmationDialog](confirmation-dialog.md). For free-form content without buttons, use [Modal](modal.md).
 
 ## Examples
 
-### Basic dialog
+### Without buttons
 
 ```jsx
-const [open, setOpen] = useState(false);
-
-<>
-  <button type="button" onClick={() => setOpen(true)}>Delete item</button>
-
-  <Dialog
-    open={open}
-    onClose={() => setOpen(false)}
-    onConfirm={() => {
-      console.log("Confirmed");
-      setOpen(false);
-    }}
-    title="Delete item"
-    confirmLabel="Delete"
-  >
-    <p>This action cannot be undone.</p>
-  </Dialog>
-</>
-```
-
-### Non-default action labels
-
-```jsx
-<Dialog
-  open={open}
-  onClose={handleClose}
-  onConfirm={handleConfirm}
-  title="Save changes"
-  cancelLabel="Discard"
-  confirmLabel="Save"
->
-  <p>Do you want to save your changes before continuing?</p>
+<Dialog open={open} onClose={close} title="Terms" showActions={false} size="lg">
+  Long text here.
 </Dialog>
 ```
 
-## Notes
+## Accessibility
 
-- This is a good default choice for a simple confirmation or destructive action flow.
-- It keeps the API small while providing a clear cancel/confirm pattern.
+Has `role="dialog"` and `aria-modal="true"`. It is not linked to its title with `aria-labelledby`, and it does not trap focus.

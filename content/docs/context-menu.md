@@ -1,10 +1,6 @@
-# Context Menu
+A menu that opens at the pointer when the user right-clicks an area.
 
-Use the `ContextMenu` component to show a menu anchored to a right-click or context interaction.
-
-## Import Context Menu
-
-Import `ContextMenu` from Tavix:
+## Import ContextMenu
 
 ```jsx
 import { ContextMenu } from "tavix";
@@ -14,44 +10,51 @@ import { ContextMenu } from "tavix";
 
 ```jsx
 <ContextMenu
-  children
-  items={[]}
   disabled={false}
-/>
+  items={[
+    { id: "copy", label: "Copy", icon: "copy", shortcut: "Ctrl+C", onClick: copy },
+    { id: "sep", type: "separator" },
+    { id: "delete", label: "Delete", icon: "trash", danger: true, onClick: remove },
+  ]}>
+  <div className="p-8">Right-click here</div>
+</ContextMenu>
 ```
 
 ### Props
 
-- `children`: Content that triggers the context menu when right-clicked.
-- `items`: Array of menu items. Each item may include `id`, `label`, `icon`, `shortcut`, `disabled`, `danger`, and `onClick`.
-- `disabled`: Disables the context-menu trigger when `true`.
+- `children` (`ReactNode`): The area that opens the menu on right-click.
+- `items` (`ContextMenuItem[]`, default `[]`): The menu entries.
+- `disabled` (`boolean`, default `false`): Turns the menu off. The browser's own menu is still blocked.
+
+### ContextMenuItem
+
+- `id` (`string`): Unique id. Used as the key.
+- `label` (`ReactNode`): Item text.
+- `icon` (`string`): Icon name shown before the label.
+- `shortcut` (`string`): Shortcut text shown at the end. It is only a label and does not add the shortcut.
+- `onClick` (`() => void`): Called when the item is clicked.
+- `danger` (`boolean`): Uses the danger style.
+- `disabled` (`boolean`): Disables the item.
+- `type` (`"item" | "separator"`): `separator` draws a divider line.
 
 ## Behavior
 
-- Opens the menu when the user right-clicks on the trigger content.
-- Anchors the menu near the click location, clamped to the viewport bounds.
-- Closes when the user clicks outside the menu, presses Escape, or scrolls the page.
-- Renders separators through `item.type === "separator"`.
-- Supports keyboard-friendly menu items with clickable actions and optional shortcuts.
+- The browser's default right-click menu is replaced in the wrapped area.
+- The menu opens at the pointer and is moved to stay inside the window.
+- It closes after an item is clicked, on Escape, on a click outside, and on scroll.
+- The wrapper takes the full width and height of its parent.
+- Touch devices have no right-click, so provide another way to reach these actions.
 
 ## Examples
 
-### Basic context menu
+### Image card
 
 ```jsx
-<ContextMenu
-  items={[
-    { id: "open", label: "Open", onClick: () => console.log("Open") },
-    { id: "rename", label: "Rename", onClick: () => console.log("Rename") },
-    { type: "separator", id: "divider" },
-    { id: "delete", label: "Delete", danger: true, onClick: () => console.log("Delete") },
-  ]}
->
-  <div className="context-surface">Right click here</div>
+<ContextMenu items={items}>
+  <img src="/photo.jpg" alt="Photo" />
 </ContextMenu>
 ```
 
-## Notes
+## Accessibility
 
-- Context menus are intended for desktop-style contextual actions and quick-launch patterns.
-- Because they are triggered by a right-click, they are especially useful for file lists, canvas views, or data grids.
+The menu uses `role="menu"` and items use `role="menuitem"`. There is no keyboard way to open it or move between items.

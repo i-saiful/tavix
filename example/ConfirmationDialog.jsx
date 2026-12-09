@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ConfirmationDialog} from "tavix";
+import { Button, ConfirmationDialog } from "tavix";
 import { useState } from "react";
 
 export default function ConfirmationDialogComponent() {
@@ -16,18 +16,14 @@ export default function ConfirmationDialogComponent() {
   };
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Confirmation Dialog Component</h1>
+    <section className="flex flex-equal gap-4">
+      <Button className="btn-primary" onClick={() => setSubmitOpen(true)}>
+        Submit application
+      </Button>
 
-      <div className="flex flex-wrap gap-3">
-        <Button className="btn-primary" onClick={() => setSubmitOpen(true)}>
-          Submit application
-        </Button>
-
-        <Button className="btn-danger" onClick={() => setDeleteOpen(true)}>
-          Delete account
-        </Button>
-      </div>
+      <Button className="btn-danger" onClick={() => setDeleteOpen(true)}>
+        Delete account
+      </Button>
 
       <ConfirmationDialog
         open={submitOpen}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Dropdown, Icon} from "tavix";
+import { Dropdown, Icon } from "tavix";
 import { useState } from "react";
 
 const statusItems = [
@@ -51,29 +51,23 @@ export default function DropdownComponent() {
   ];
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Dropdown Component</h1>
+    <section className="flex items-center gap-4">
+      <Dropdown
+        trigger={`Status: ${selectedStatus.label}`}
+        // value={status}
+        items={statusItems}
+        onChange={setStatus}
+        textWeight="normal"
+      />
 
-      <div className="flex items-center gap-4">
-        <Dropdown
-          trigger={`Status: ${selectedStatus.label}`}
-          // value={status}
-          items={statusItems}
-          onChange={setStatus}
-          textWeight="normal"
-        />
+      <Dropdown
+        trigger={<Icon name="ellipsis-vertical" size={20} />}
+        placement="bottom-end"
+        items={projectActions}
+        textWeight="bold"
+      />
 
-        <Dropdown
-          trigger={<Icon name="ellipsis-vertical" size={20} />}
-          placement="bottom-end"
-          items={projectActions}
-          textWeight="bold"
-        />
-      </div>
-
-      <p className="text-body">
-        Showing {selectedStatus.label.toLowerCase()} projects.
-      </p>
+      <p className="text-body">Showing {selectedStatus.label.toLowerCase()} projects.</p>
     </section>
   );
 }
