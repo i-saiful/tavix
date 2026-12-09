@@ -48,23 +48,19 @@ const files = [
 export default function FilePreviewComponent() {
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="h1">File Preview Component</h1>
-
-      <div className="flex flex-col gap-4">
-        <FilePreview
-          files={files}
-          onRemove={(file) => {
-            console.log(file);
-          }}
-        />
-        <FilePreview
-          files={files}
-          groupByStatus
-          onRemove={(file) => {
-            console.log(file);
-          }}
-        />
-      </div>
+      <FilePreview
+        files={files}
+        onRemove={(file) => {
+          console.log(file);
+        }}
+      />
+      <FilePreview
+        files={files}
+        groupByStatus
+        onRemove={(file) => {
+          console.log(file);
+        }}
+      />
     </section>
   );
 }

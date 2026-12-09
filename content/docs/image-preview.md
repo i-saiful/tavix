@@ -1,10 +1,6 @@
-# Image Preview
+Wraps an image (or any content) in a button that opens it in a full-screen overlay.
 
-Use the `ImagePreview` component when you want a thumbnail or image block that opens in a larger dialog overlay.
-
-## Import Image Preview
-
-Import `ImagePreview` from Tavix:
+## Import ImagePreview
 
 ```jsx
 import { ImagePreview } from "tavix";
@@ -13,45 +9,40 @@ import { ImagePreview } from "tavix";
 ## Component API
 
 ```jsx
-<ImagePreview className>
-  <img src="/images/demo.jpg" alt="Demo" />
+<ImagePreview className="rounded">
+  <img src="/photos/lake.jpg" alt="Lake at sunrise" />
 </ImagePreview>
 ```
 
 ### Props
 
-- `children`: The image or content shown in the preview trigger and the full-size overlay.
-- `className`: Additional class names applied to the trigger element.
+- `children` (`ReactNode`): The content to show and to enlarge, usually an `<img>`. Nothing is rendered when empty.
+- `className` (`string`, default `""`): Extra classes added to the trigger button.
 
 ## Behavior
 
-- Renders a button trigger around the provided content.
-- Opens a dialog overlay when the trigger is clicked.
-- Closes when the user clicks the backdrop or presses the Escape key.
-- Locks page scroll while the preview dialog is open.
-- Restores scroll after closing.
-- Uses `role="dialog"` and `aria-modal="true"` for accessibility.
-- Provides a close button with an accessible label.
+- The content is shown inside a button. Clicking it opens an overlay with the same content.
+- The overlay closes on Escape, on a click on the dark backdrop, or with the close (x) button.
+- While open, page scrolling is locked.
+- The same `children` are rendered twice (thumbnail and overlay), so do not use `id` on them.
+- It has no `src` prop and no zoom, caption or navigation.
 
 ## Examples
 
-### Basic preview
+### Thumbnail
 
 ```jsx
 <ImagePreview>
-  <img src="/images/gallery-1.jpg" alt="Sunset landscape" />
+  <img src="/photos/lake.jpg" alt="Lake" width={160} />
 </ImagePreview>
 ```
 
-### With custom styling
+### Several images
 
-```jsx
-<ImagePreview className="feature-image-preview">
-  <img src="/images/team-photo.jpg" alt="Team photo" />
-</ImagePreview>
-```
+Use [ImageGallery](image-gallery.md) to lay out many previews.
 
-## Notes
+## Accessibility
 
-- The child content should be a valid image or HTML element that can be displayed in a larger modal view.
-- The component is ideal for thumbnails, product images, and gallery entries where a lightweight preview is useful.
+- The trigger has `aria-label="Preview image"`. The close button has `aria-label="Close image preview"`.
+- The overlay has `role="dialog"` and `aria-modal="true"`.
+- Give the image an `alt` text. It does not trap focus inside the overlay.

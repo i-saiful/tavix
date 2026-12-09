@@ -1,10 +1,6 @@
-# File Preview
+A row that shows a file's icon or thumbnail, name, type, size and actions. It can also render a list of files with upload status.
 
-Use the `FilePreview` component to show uploaded files, preview media when available, and expose quick actions such as preview, download, and remove.
-
-## Import File Preview
-
-Import `FilePreview` from Tavix:
+## Import FilePreview
 
 ```jsx
 import { FilePreview } from "tavix";
@@ -12,144 +8,104 @@ import { FilePreview } from "tavix";
 
 ## Component API
 
+Single file:
+
 ```jsx
 <FilePreview
-  file
-  files
-  groupByStatus={false}
-  showGroupLabels={true}
-  statusOrder={['uploading', 'error', 'success', 'default']}
-  statusLabels
-  showGroupCount={true}
-  emptyMessage
-  listClassName
-  className
-  showSize={true}
-  showType={true}
-  showDownload={true}
-  showRemove={true}
-  onPreview
-  onDownload
-  onRemove
-  progress={0}
-  status="default"
+  file={{ name: "report.pdf", type: "application/pdf", size: 204800, url: "/files/report.pdf" }}
+  status="success"
+  onDownload={(file) => {}}
+  onRemove={(file) => {}}
+/>
+```
+
+List of files:
+
+```jsx
+<FilePreview
+  files={files}
+  groupByStatus
+  statusLabels={{ default: "Attachments" }}
+  emptyMessage="No files yet"
+  onRemove={handleRemove}
 />
 ```
 
 ### Props
 
-- `file`: Single file object used when `files` is not provided.
-- `files`: Array of file objects. When passed, the component renders a list of previews.
-- `groupByStatus`: Groups files by upload status when `files` is an array.
-- `showGroupLabels`: Displays section labels for grouped file statuses.
-- `statusOrder`: Ordered list of status groups used for grouping.
-- `statusLabels`: Optional custom labels for each status.
-- `showGroupCount`: Shows the number of files in each group.
-- `emptyMessage`: Message shown when a grouped list has no items.
-- `listClassName`: Extra class for the grouped list wrapper.
-- `className`: Additional class for the root item.
-- `showSize`: Displays the file size when available.
-- `showType`: Displays the detected file type.
-- `showDownload`: Shows the download action when a file has a URL.
-- `showRemove`: Shows the remove action when a callback is supplied.
-- `onPreview`: Custom preview handler.
-- `onDownload`: Custom download handler.
-- `onRemove`: Callback fired when the remove button is clicked.
-- `progress`: Upload progress percentage for `uploading` files.
-- `status`: Status for a single file item. Supported values are `uploading`, `error`, `success`, and `default`.
+- `file` (`FileItem`): The file to show. Used when `files` is not an array.
+- `files` (`FileItem[]`): List of files. When this is an array, `file` is ignored. Each item may include its own `status` and `progress`.
+- `status` (`"default" | "uploading" | "success" | "error"`, default `"default"`): State of a single `file`. In a list, each item's own `status` is used instead.
+- `progress` (`number`, default `0`): Upload progress from `0` to `100`, shown while `status` is `"uploading"`. Values outside the range are clamped.
+- `showSize` (`boolean`, default `true`): Shows the file size.
+- `showType` (`boolean`, default `true`): Shows the file type label.
+- `showDownload` (`boolean`, default `true`): Shows the download button. Only for `status="success"` and a `file.url`.
+- `showRemove` (`boolean`, default `true`): Shows the remove button. Only when `onRemove` is set and the status is `success`, `uploading` or `error`.
+- `onPreview` (`(file) => void`): Called when the preview (eye) button is clicked for an image. Without it, the image opens in a new tab.
+- `onDownload` (`(file) => void`): Replaces the default download, which opens `file.url` in a new tab.
+- `onRemove` (`(file) => void`): Called when the remove button is clicked.
+- `className` (`string`, default `""`): Extra classes added to each file row.
+- `groupByStatus` (`boolean`, default `false`): Lists only. Groups files under a heading per status.
+- `showGroupLabels` (`boolean`, default `true`): Shows the group headings when grouped.
+- `showGroupCount` (`boolean`, default `true`): Shows the number of files next to each heading.
+- `statusOrder` (`string[]`, default `["uploading", "error", "success", "default"]`): Order of the groups. Statuses not listed come last.
+- `statusLabels` (`Record<string, string>`): Group heading overrides. Defaults: `uploading` "Uploading", `error` "Failed", `success` "Completed", `default` "Files".
+- `emptyMessage` (`ReactNode`, default `null`): Shown when `files` is empty. Nothing is rendered when it is not set.
+- `listClassName` (`string`, default `""`): Extra classes added to the list wrapper.
+
+### FileItem
+
+- `name` (`string`): File name.
+- `type` (`string`): MIME type, for example `"image/png"`. It decides the file type; the name extension is used as a fallback.
+- `size` (`number`): Size in bytes, shown as `B`, `KB`, `MB`, `GB` or `TB`.
+- `url` (`string`): File address. Needed for image thumbnails and for the preview and download buttons.
+- `id` (`string | number`): Used as the list key. The name or index is used when it is missing.
+- `status` (`"default" | "uploading" | "success" | "error"`): Status of this file in a list.
+- `progress` (`number`): Upload progress for this file in a list.
+
+### File types
+
+The type is detected from `type` and the name, and picks the icon and color:
+
+- `image`: shows the image as a thumbnail when `url` is set.
+- `pdf`, `document` (Word), `spreadsheet` (Excel), `presentation` (PowerPoint).
+- `archive` (zip, rar, 7z), `audio`, `video`.
+- `file`: anything else.
 
 ## Behavior
 
-- Detects the file type by extension or MIME-like metadata.
-- Renders an image preview when the file is an image and has a valid URL.
-- Opens non-image files in a new tab when preview is requested.
-- Shows a download button only for successful file items with a URL.
-- Shows a progress bar when the file status is `uploading`.
-- Shows a failure label for `error` status items.
-- Displays a preview action for images, PDFs, and media files with accessible labels.
-- Uses semantic status labels and accessible button names for each action.
+- The preview button shows for images, PDFs, audio and video that have a `url`, except when `status="error"`. PDFs, audio and video open in a new tab.
+- `error` rows show "Upload failed" instead of the type and size.
+- Pass `status`, `progress` and the `show*` props to a list too: they apply to every row, but `status` and `progress` come from each item.
+- The component only displays files. It does not upload anything.
 
 ## Examples
 
-### Single file
+### Uploading
 
 ```jsx
-const file = {
-  name: "report.pdf",
-  url: "/files/report.pdf",
-  size: 214000,
-};
-
-<FilePreview file={file} />;
+<FilePreview file={{ name: "photo.png", type: "image/png", size: 1048576 }} status="uploading" progress={45} />
 ```
 
-### Upload states
+### Failed upload
 
 ```jsx
-<FilePreview
-  file={{
-    name: "avatar.png",
-    url: "/images/avatar.png",
-    size: 84500,
-  }}
-  status="success"
-/>
-
-<FilePreview
-  file={{
-    name: "invoice.pdf",
-    size: 123000,
-  }}
-  status="uploading"
-  progress={72}
-/>
-
-<FilePreview
-  file={{
-    name: "logo.svg",
-    size: 4600,
-  }}
-  status="error"
-/>
+<FilePreview file={{ name: "video.mp4", type: "video/mp4" }} status="error" onRemove={remove} />
 ```
 
-### Multiple files with grouped statuses
+### Grouped list
 
 ```jsx
-const files = [
-  {
-    name: "cover.jpg",
-    url: "/images/cover.jpg",
-    size: 420000,
-  },
-  {
-    name: "notes.pdf",
-    url: "/files/notes.pdf",
-    size: 160000,
-  },
-  {
-    name: "demo.mp4",
-    url: "/videos/demo.mp4",
-    size: 3890000,
-  },
-];
-
 <FilePreview
-  files={files}
   groupByStatus
-  showGroupLabels
-  statusLabels={{
-    success: "Completed",
-    uploading: "Uploading",
-    error: "Failed",
-    default: "Files",
-  }}
-  onRemove={(file) => console.log("Remove", file.name)}
-/>;
+  files={[
+    { id: 1, name: "a.pdf", type: "application/pdf", size: 1200, status: "success", url: "/a.pdf" },
+    { id: 2, name: "b.png", type: "image/png", status: "uploading", progress: 60 },
+  ]}
+/>
 ```
 
-## Notes
+## Accessibility
 
-- The component works with a single file or a file array.
-- It is designed for uploaded media and document previews in dashboard and content workflows.
-- When no custom handlers are passed, the component falls back to browser-based preview and download behavior.
+- Action buttons are labelled with the file name, for example "Download report.pdf".
+- Hover the file name to see the full name when it is cut off.

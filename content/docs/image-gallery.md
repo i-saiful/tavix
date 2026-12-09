@@ -1,10 +1,6 @@
-# Image Gallery
+A grid of images where each image opens in a full-screen preview.
 
-Use the `ImageGallery` component to display a responsive collection of image cards in either a standard grid or a masonry-style layout.
-
-## Import Image Gallery
-
-Import `ImageGallery` from Tavix:
+## Import ImageGallery
 
 ```jsx
 import { ImageGallery } from "tavix";
@@ -14,63 +10,46 @@ import { ImageGallery } from "tavix";
 
 ```jsx
 <ImageGallery
-  images={[]}
+  images={[
+    { id: "a", content: <img src="/photos/a.jpg" alt="A" /> },
+    { id: "b", content: <img src="/photos/b.jpg" alt="B" /> },
+  ]}
   columns={3}
   gap="md"
   layout="grid"
-  className
+  className="my-6"
 />
 ```
 
 ### Props
 
-- `images`: Array of image objects to render. Each item should include `content` and may include an `id` for stable keys.
-- `columns`: Number of columns in grid layouts. Defaults to `3`.
-- `gap`: Gap size token for the gallery spacing. Defaults to `md`.
-- `layout`: Layout mode. Supported values include `grid` and `masonry`.
-- `className`: Additional class names for the gallery root.
+- `images` (`Array<{ id?, content }>`, default `[]`): Items to show. `content` is a React node, usually an `<img>`. `id` is used as the key; the index is used when it is missing. Renders nothing when the list is empty.
+- `columns` (`1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12`, default `3`): Number of grid columns.
+- `gap` (`"sm" | "md" | "lg"`, default `"md"`): Space between images. `sm` is `gap-2`, `md` is `gap-4`, `lg` is `gap-6`. Any other value gives no gap.
+- `layout` (`"grid" | "masonry"`, default `"grid"`): `grid` uses equal cells. `masonry` makes some images span two columns (wide) or two rows (tall).
+- `className` (`string`, default `""`): Extra classes added to the gallery wrapper.
 
 ## Behavior
 
-- Renders each image through `ImagePreview` so every item can open in a full-screen dialog.
-- Supports both `grid` and `masonry` layouts.
-- Uses the image `id` when present, otherwise falls back to its array index.
-- Produces a varying masonry tile size by hashing the image key.
-- Returns `null` when the `images` array is empty.
+- Each image is an [ImagePreview](image-preview.md), so clicking opens the overlay.
+- In `masonry`, the size of each item (wide, tall or standard) is chosen from its `id`, so it stays the same between renders. Set stable `id` values.
+- The column count is fixed at every screen size. For responsive columns, pass `className="grid-cols-1 md:grid-cols-3"` and set `columns` to match your smallest screen.
 
 ## Examples
 
-### Standard grid
+### Masonry
 
 ```jsx
-const images = [
-  { id: "img-1", content: <img src="/images/one.jpg" alt="One" /> },
-  { id: "img-2", content: <img src="/images/two.jpg" alt="Two" /> },
-  { id: "img-3", content: <img src="/images/three.jpg" alt="Three" /> },
-  { id: "img-4", content: <img src="/images/four.jpg" alt="Four" /> },
-];
-
-<ImageGallery images={images} columns={3} gap="md" layout="grid" />;
+<ImageGallery images={photos} columns={4} gap="sm" layout="masonry" />
 ```
 
-### Masonry layout
+### Two columns, large gap
 
 ```jsx
-<ImageGallery
-  images={images}
-  columns={2}
-  gap="lg"
-  layout="masonry"
-/>
+<ImageGallery images={photos} columns={2} gap="lg" />
 ```
 
-### Empty state
+## Accessibility
 
-```jsx
-<ImageGallery images={[]} />;
-```
-
-## Notes
-
-- The gallery expects each item to render its own content, which makes it flexible for images, cards, or custom media blocks.
-- The component prefers composition over a fixed data model, so the caller can provide any valid image-like content.
+- Give every `<img>` in `content` an `alt` text.
+- Each trigger is a button labelled "Preview image".

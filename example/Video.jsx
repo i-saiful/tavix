@@ -1,4 +1,4 @@
-import { Video, VideoPlayer} from "tavix";
+import { Video } from "tavix";
 
 const video = {
   src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
@@ -6,11 +6,5 @@ const video = {
 };
 
 export default function VideoComponent() {
-  return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Video Component</h1>
-      <VideoPlayer {...video} />
-      <Video {...video} />
-    </section>
-  );
+  return <Video {...video} />;
 }

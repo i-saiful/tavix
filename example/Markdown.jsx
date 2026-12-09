@@ -1,12 +1,14 @@
 import { Markdown } from "tavix";
 
 export default function MarkdownComponent() {
-  const content =
-    "# Markdown Example\n\nThis is a **simple** Markdown example.";
+  const content = `
+# Hello Markdown
 
-  return (
-    <section className="flex flex-col gap-4">
-      <Markdown content={content} />
-    </section>
-  );
+This is **bold** and this is *italic*.
+
+1. Item one
+2. Item two
+`;
+
+  return <Markdown content={content} />;
 }

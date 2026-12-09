@@ -33,10 +33,5 @@ const images = imagesData.map((image) => ({
 }));
 
 export default function ImageGalleryComponent() {
-  return (
-    <section className="flex flex-col gap-4">
-      <h1 className="h1">Image Gallery Component</h1>
-      <ImageGallery images={images} columns={4} layout="masonry" gap="sm" />
-    </section>
-  );
+  return <ImageGallery images={images} columns={4} layout="masonry" gap="sm" />;
 }
