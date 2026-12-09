@@ -1,306 +1,428 @@
-# Layout and utility classes
+# CSS Utilities
 
-Reference for Tavix layout components and utility classes. Import `tavix/css` to enable styling. Class names below omit the leading `.` used in CSS selectors.
-
-## Breakpoints
-
-Responsive classes use a prefix in HTML/JSX and apply at the specified width **and above**:
-
-| Prefix | Minimum viewport width |
-| --- | --- |
-| `sm:` | 640px |
-| `md:` | 768px |
-| `lg:` | 1024px |
-
-Only the classes listed as responsive below have prefixed versions. There is no general-purpose responsive prefix for every class. For example, `md:flex` and `md:mt-4` exist, but `md:pt-4` does not. The `.container` and `.section` also change padding at 1280px, without an `xl:` utility prefix.
+Utility classes are short, single-purpose CSS classes. Add them to the `className` of any element instead of writing custom CSS.
 
 ```jsx
-<div className="flex flex-col md:flex-row gap-4 md:gap-8">
-  <div className="m-auto md:ml-auto">Content</div>
+<div className="flex items-center gap-4 p-4 rounded-lg shadow-md">
+  <p className="text-secondary font-medium">Hello</p>
 </div>
 ```
 
-## Layout
+## How to read the tables
 
-| Purpose | Classes | Effect |
+- **Class:** the class name. `{value}` is a placeholder, so `p-{value}` with the value `4` is the class `p-4`.
+- **Values:** what can replace `{value}`.
+- **CSS:** what the class does. Sizes and colors use the design tokens, so they follow the theme.
+
+## Responsive classes
+
+Most utilities have screen-size versions. Add a prefix to apply a class only from that screen width and up:
+
+- `sm:` from 640px
+- `md:` from 768px
+- `lg:` from 1024px
+
+```jsx
+<div className="flex-col md:flex-row p-4 lg:p-8">…</div>
+```
+
+This stacks the children on small screens, puts them in a row from 768px, and increases the padding from 1024px. Sections that support this say so below their table. Colors, Border, Focus Ring and Animation have no responsive versions.
+
+## Animation
+
+Ready-made animation classes. There is one: a continuous spin, useful for loading icons.
+
+```jsx
+<Icon name="loader-circle" className="spin" />
+```
+
+| Class | Values | CSS |
 | --- | --- | --- |
-| Display | `block`, `inline`, `inline-block`, `flex`, `inline-flex`, `grid`, `inline-grid`, `hidden` | Sets `display`. |
-| Flex direction | `flex-row`, `flex-row-reverse`, `flex-col`, `flex-col-reverse` | Sets `flex-direction`. |
-| Flex wrapping | `flex-wrap`, `flex-nowrap`, `flex-wrap-reverse` | Sets `flex-wrap`. |
-| Flex distribution | `justify-start`, `justify-center`, `justify-end`, `justify-between`, `justify-around`, `justify-evenly` | Sets `justify-content`. |
-| Flex alignment | `items-start`, `items-center`, `items-end`, `items-stretch`, `items-baseline` | Sets `align-items`. |
-| Self alignment | `self-auto`, `self-start`, `self-center`, `self-end`, `self-stretch`, `self-baseline` | Sets `align-self`. |
-| Flex sizing | `flex-0`, `flex-1`, `flex-auto`, `flex-none` | Sets the `flex` shorthand. |
-| Equal flex children | `flex-equal` | Applies `flex: 1 1 0%` to direct children. |
-| Grid columns | `grid-cols-1`, `grid-cols-2`, `grid-cols-3`, `grid-cols-4`, `grid-cols-5`, `grid-cols-6`, `grid-cols-12` | Sets equal-width grid columns. |
-| Position | `static`, `relative`, `absolute`, `fixed`, `sticky`, `top-0` | Sets `position` or `top: 0`. |
-| Overflow | `overflow-auto`, `overflow-hidden`, `overflow-visible`, `overflow-scroll`, `overflow-x-auto`, `overflow-y-auto`, `overflow-x-hidden`, `overflow-y-hidden` | Sets overflow on one or both axes. |
-| Object fit | `object-contain`, `object-cover`, `object-fill`, `object-none`, `object-scale-down` | Sets `object-fit`. |
-| Visibility | `visible`, `invisible` | Sets `visibility` (unlike `hidden`, which sets `display: none`). |
+| `spin` | – | `animation: spin 1s linear infinite` |
 
-### Width and height
+## Border
 
-| Classes | Effect |
-| --- | --- |
-| `w-auto`, `w-full`, `w-screen`, `w-fit`, `w-max`, `w-min` | Width: auto, 100%, 100vw, fit-content, max-content, min-content. |
-| `w-30`, `w-64` | Width: 7.5rem, 16rem. |
-| `h-auto`, `h-full`, `h-screen`, `h-fit`, `h-max`, `h-min` | Height: auto, 100%, 100vh, fit-content, max-content, min-content. |
-| `h-8`, `h-16`, `h-48`, `h-64`, `h-80`, `h-96` | Height: 2rem, 4rem, 12rem, 16rem, 20rem, 24rem. |
-| `w-<fraction>`, `h-<fraction>` | Percent width/height; available fractions: `1/2`, `1/3`, `2/3`, `1/4`, `2/4`, `3/4`, `1/5`, `2/5`, `3/5`, `4/5`. These are literal classes such as `w-1/2`. |
-| `min-w-0`, `min-w-full` | Minimum width: 0, 100%. |
-| `min-h-0`, `min-h-full`, `min-h-screen` | Minimum height: 0, 100%, 100vh. |
-
-### Maximum width and height
-
-Max-size classes limit an element's size without forcing it to fill that size. Every class in this table supports `sm:`, `md:`, and `lg:` prefixes.
-
-| Classes | Effect |
-| --- | --- |
-| `max-w-none`, `max-h-none` | Removes the maximum width/height limit. |
-| `max-w-full`, `max-h-full` | Maximum width/height: 100%. |
-| `max-w-screen`, `max-h-screen` | Maximum width: 100vw; maximum height: 100vh. |
-| `max-w-fit`, `max-h-fit` | Maximum width/height: fit-content. |
-| `max-w-max`, `max-h-max` | Maximum width/height: max-content. |
-| `max-w-min`, `max-h-min` | Maximum width/height: min-content. |
-| `max-w-<fraction>`, `max-h-<fraction>` | Percent maximum width/height; available fractions: `1/2`, `1/3`, `2/3`, `1/4`, `2/4`, `3/4`, `1/5`, `2/5`, `3/5`, `4/5`. |
-
-Fractions represent their percentage equivalents: `1/2` is 50%, `1/3` is 33.333333%, `2/3` is 66.666667%, quarters are 25%/50%/75%, and fifths are 20%/40%/60%/80%. Percentage height limits require a containing block with a definite height.
-
-There are no fixed numeric max-size classes such as `max-w-30`, `max-w-64`, `max-h-8`, `max-h-16`, `max-h-48`, `max-h-64`, `max-h-80`, or `max-h-96`, including responsive variants. The regular fixed-size `w-*` and `h-*` classes listed above remain available.
+Border width, style and color. Add a side letter (`t`, `r`, `b`, `l`) to put the border on one side only. Colors come from the theme, so they follow light and dark mode.
 
 ```jsx
-<div className="w-full max-w-full sm:max-w-3/4 md:max-w-1/2 lg:max-w-1/3">
-  Responsive width limit
-</div>
-<div className="max-h-screen md:max-h-none overflow-y-auto">
-  Scrollable content on smaller screens
-</div>
+<div className="border border-error rounded">…</div>
 ```
 
-Use fractions and breakpoint prefixes directly in JSX class names, without the backslash escapes used in CSS selectors.
+| Class | Values | CSS |
+| ---12 | ---20 | --- |
+| `border-{value}` | dashed, subtle, strong, focus, error, success, warning, info | `border: 1px solid var(--color-border-{value})` on all sides. `dashed` is a dashed border in the default color. `border` alone uses the default color. |
+| `border-t-{value}` | dashed, subtle, strong, focus, error, success, warning, info | `border-top: 1px solid var(--color-border-{value})` on the top side. `dashed` is a dashed border in the default color. `border-t` alone uses the default color. |
+| `border-r-{value}` | dashed, subtle, strong, focus, error, success, warning, info | `border-right: 1px solid var(--color-border-{value})` on the right side. `dashed` is a dashed border in the default color. `border-r` alone uses the default color. |
+| `border-b-{value}` | dashed, subtle, strong, focus, error, success, warning, info | `border-bottom: 1px solid var(--color-border-{value})` on the bottom side. `dashed` is a dashed border in the default color. `border-b` alone uses the default color. |
+| `border-l-{value}` | dashed, subtle, strong, focus, error, success, warning, info | `border-left: 1px solid var(--color-border-{value})` on the left side. `dashed` is a dashed border in the default color. `border-l` alone uses the default color. |
+| `error-border` | – | `border-color: var(--color-border-error)` when the element is not focused or disabled (also on hover) |
 
-### Layout helpers
+## Colors
 
-| Class / selector | Effect |
-| --- | --- |
-| `main` | Width 100%; padding `--space-6` by default, `--space-8` at `md`, `--space-10` at `lg`. |
-| `container` | Width 100%, max-width 1440px, centered horizontally; inline padding `--space-4` by default, `--space-8` at `md`, `--space-10` at `lg`, `--space-12` at 1280px. |
-| `section` | Width 100%, max-width 1440px, centered horizontally; padding on all sides `--space-4` by default, `--space-6` at `sm`, `--space-8` at `md`, `--space-10` at `lg`, `--space-12` at 1280px. |
-| `form` element | All `form` elements receive flex column layout, width 100%, and gap `--space-4`. This is an element rule, not a `.form` class. |
-
-### Main and Section components
-
-`Main` and `Section` are exported from `tavix`. They render native `<main>` and `<section>` elements with the `main` and `section` classes respectively. Both accept `children`, an optional `className` (added to the built-in class), and native element props such as `id`, `style`, and ARIA attributes.
+Text, background, icon and action colors from the theme tokens, so they follow light and dark mode.
 
 ```jsx
-import { Main, Section } from "tavix";
-import "tavix/css";
-
-<Main>
-  <Section className="custom-section" aria-labelledby="features-heading">
-    <h2 id="features-heading">Features</h2>
-    <p>Section content</p>
-  </Section>
-</Main>
+<p className="text-secondary bg-surface">…</p>
 ```
 
-Section layout styling now targets `.section`, not every `<section>` element. Replace existing sections with `<Section>` or add `className="section"` to retain the centered, responsive layout. Bare `<section>` elements no longer receive this styling.
+| Class | Values | CSS |
+| ---15 | ---20 | --- |
+| `text-{value}` | placeholder, secondary, body, heading, title, primary, disabled, inverse, link, success, warning, error, info | `color: var(--color-text-{value})` |
+| `bg-{value}` | canvas, surface, secondary, hover, selected, brand, success, warning, error, info | `background-color: var(--color-background-{value})` |
+| `bg-selected-subtle` | – | `background-color: var(--color-background-selected-subtle)` |
+| `hover:bg-hover` | – | `background-color: var(--color-background-hover)` on hover |
+| `icon-{value}` | primary, secondary, disabled, inverse, brand, success, warning, error, info | `color: var(--color-icon-{value})` |
+| `action-{value}` | primary, disabled | `color: var(--color-action-{value})` |
+| `action-primary-{value}` | hover, pressed | `color: var(--color-action-primary-{value})` |
 
-### Responsive layout classes
+## Cursor
 
-Each of `sm:`, `md:`, and `lg:` is available for **exactly** these layout classes:
+Changes the mouse cursor shown over an element.
 
-- Display: `block`, `inline`, `inline-block`, `flex`, `inline-flex`, `grid`, `inline-grid`, `hidden`.
-- Flex direction: `flex-row`, `flex-col` (not the reverse variants).
-- Distribution: `justify-start`, `justify-center`, `justify-end`, `justify-between`, `justify-around`, `justify-evenly`.
-- Alignment: `items-start`, `items-center`, `items-end`, `items-stretch`, `items-baseline`.
-- Flex sizing: `flex-0`, `flex-1`, `flex-auto`, `flex-none`, `flex-equal`.
-- Grid columns: `grid-cols-1`, `grid-cols-2`, `grid-cols-3`, `grid-cols-4`, `grid-cols-5`, `grid-cols-6`, `grid-cols-12`.
-- Width/height: `w-auto`, `w-full`, `w-fit`, `w-screen`, `h-auto`, `h-full`, `h-fit`, `h-screen`, and all the `w-<fraction>` and `h-<fraction>` classes listed above.
-- Maximum width/height: all the `max-w-*` and `max-h-*` keyword and fraction classes listed above.
-- Visibility: `visible`, `invisible`.
+```jsx
+<div className="cursor-pointer">…</div>
+```
 
-For example, `sm:grid-cols-2`, `md:w-1/2`, and `lg:hidden` exist; `sm:overflow-auto` and `lg:w-max` do not.
+| Class | Values | CSS |
+| --- | --- | --- |
+| `cursor-{value}` | auto, default, pointer, wait, text, move, help, none, grab, grabbing, crosshair | `cursor: {value}` |
+| `cursor-not-allowed` | – | `cursor: not-allowed` |
+| `cursor-zoom-{value}` | in, out | `cursor: zoom-{value}` |
 
-## Utilities
+Responsive: all 14 classes above also have `sm:`, `md:` and `lg:` versions.
 
-Spacing values use the CSS tokens `--space-0` through `--space-8` (0, 4, 8, 12, 16, 20, 24, and 32px). In the tables below, `N` means one of **`0`, `1`, `2`, `3`, `4`, `5`, `6`, `8`**; for example, `mt-N` represents `mt-0`, `mt-1`, ..., `mt-8` (not `mt-7`). `x` and `y` use logical inline/block axes; directional `l`, `r`, `t`, `b` use physical sides.
+## Display
 
-### Padding
+Controls how an element is displayed and whether it is visible.
 
-| Classes | CSS property |
-| --- | --- |
-| `p-N` | `padding` |
-| `pt-N`, `pr-N`, `pb-N`, `pl-N` | `padding-top`, `padding-right`, `padding-bottom`, `padding-left` |
-| `px-N`, `py-N` | `padding-inline`, `padding-block` |
+```jsx
+<div className="hidden md:block">…</div>
+```
 
-There are no responsive padding variants.
+| Class | Values | CSS |
+| --- | --- | --- |
+| `block` | – | `display: block` |
+| `inline-{value}` | block, flex, grid | `display: inline-{value}` (`inline` alone: `display: inline`) |
+| `flex` | – | `display: flex` |
+| `grid` | – | `display: grid` |
+| `hidden` | – | `display: none` |
+| `visible` | – | `visibility: visible` |
+| `invisible` | – | `visibility: hidden` |
 
-### Margin
+Responsive: all 10 classes above also have `sm:`, `md:` and `lg:` versions.
 
-| Classes | CSS property |
-| --- | --- |
-| `m-N`, `m-auto` | `margin` |
-| `mt-N`, `mr-N`, `mb-N`, `ml-N` | `margin-top`, `margin-right`, `margin-bottom`, `margin-left` |
-| `mt-auto`, `mr-auto`, `mb-auto`, `ml-auto` | Auto margin on the named physical side. |
-| `mx-N`, `my-N` | `margin-inline`, `margin-block` |
-| `mx-auto`, `my-auto` | `margin-inline: auto`, `margin-block: auto` |
+## Flexbox
 
-All margin classes in this table support `sm:`, `md:`, and `lg:` prefixes, including auto margins and every numbered value of `N` (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `8`). For example, `sm:mx-auto`, `md:mt-4`, and `lg:my-2` work.
+Flex direction, wrapping, alignment and sizing. Add the `flex` class first to turn an element into a flex container.
 
-### Spacing between children
+```jsx
+<div className="flex items-center justify-between gap-4">…</div>
+```
 
-| Classes | Effect |
-| --- | --- |
-| `gap-N` | Sets `gap`; `sm:gap-N`, `md:gap-N`, and `lg:gap-N` also exist for every supported `N`. |
-| `space-x-N`, `space-y-N` | Adds left or top margin to each child after the first, via `> * + *`. |
-| `-space-x-N`, `-space-y-N` | Same child selector with negative left or top margin; `-space-x-0` and `-space-y-0` remain zero. |
+| Class | Values | CSS |
+| --- | --- | --- |
+| `flex-{value}` | row, col | Sets `flex-direction` |
+| `flex-row-reverse` | – | `flex-direction: row-reverse` |
+| `flex-col-reverse` | – | `flex-direction: column-reverse` |
+| `flex-{value}` | wrap, nowrap | `flex-wrap: {value}` |
+| `flex-wrap-reverse` | – | `flex-wrap: wrap-reverse` |
+| `justify-{value}` | start, center, end, between, around, evenly | Sets `justify-content` |
+| `items-{value}` | start, center, end, stretch, baseline | Sets `align-items` |
+| `self-{value}` | auto, start, center, end, stretch, baseline | Sets `align-self` |
+| `flex-{value}` | 0, 1, auto, none | Sets `flex` |
+| `flex-equal` | – | `flex: 1 1 0%` on every direct child |
 
-The `space-*` classes have no responsive variants and use physical left/top margins.
+Responsive: all 29 classes above also have `sm:`, `md:` and `lg:` versions.
 
-### Colors and borders
+## Focus Ring
 
-| Classes | Effect |
-| --- | --- |
-| `text-placeholder`, `text-secondary`, `text-body`, `text-heading`, `text-title`, `text-primary`, `text-disabled`, `text-inverse`, `text-link`, `text-success`, `text-warning`, `text-error`, `text-info` | Semantic text color. All except `text-placeholder` use `!important`. |
-| `bg-canvas`, `bg-surface`, `bg-secondary`, `bg-hover`, `bg-selected`, `bg-selected-subtle`, `bg-brand`, `bg-success`, `bg-warning`, `bg-error`, `bg-info` | Semantic background color. |
-| `hover:bg-hover` | Hover-state background using `--color-background-hover`. |
-| `border`, `border-dashed`, `border-subtle`, `border-strong`, `border-focus`, `border-error`, `border-success`, `border-warning`, `border-info` | Full 1px border with the named style/color. |
-| `border-t`, `border-t-dashed`, `border-t-subtle`, `border-t-strong`, `border-t-focus`, `border-t-error`, `border-t-success`, `border-t-warning`, `border-t-info` | 1px top border with the named style/color. |
-| `border-r`, `border-r-dashed`, `border-r-subtle`, `border-r-strong`, `border-r-focus`, `border-r-error`, `border-r-success`, `border-r-warning`, `border-r-info` | 1px right border with the named style/color. |
-| `border-b`, `border-b-dashed`, `border-b-subtle`, `border-b-strong`, `border-b-focus`, `border-b-error`, `border-b-success`, `border-b-warning`, `border-b-info` | 1px bottom border with the named style/color. |
-| `border-l`, `border-l-dashed`, `border-l-subtle`, `border-l-strong`, `border-l-focus`, `border-l-error`, `border-l-success`, `border-l-warning`, `border-l-info` | 1px left border with the named style/color. |
-| `error-border` | Sets error border color on enabled, unfocused elements, including hover. Does not set border width/style by itself. |
-| `icon-primary`, `icon-secondary`, `icon-disabled`, `icon-inverse`, `icon-brand`, `icon-success`, `icon-warning`, `icon-error`, `icon-info` | Semantic icon color. |
-| `action-primary`, `action-primary-hover`, `action-primary-pressed`, `action-disabled` | Semantic action color (`!important`). These are color values, not automatic hover/pressed selectors. |
+A shared focus style for form controls: a colored border and a soft ring. It works on the element itself and on wrappers that contain a focused child.
 
-### Shape and visual effects
+```jsx
+<input className="focus-ring" />
+```
 
-| Classes | Effect |
-| --- | --- |
-| `rounded-none`, `rounded-xs`, `rounded-sm`, `rounded`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-full` | Border radius from Tavix radius tokens (`rounded` uses `--radius-md`). |
-| `rounded-left`, `rounded-right` | `--radius-md` on the corresponding physical corners; square opposite corners. |
-| `shadow-none`, `shadow-xs`, `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-xl` | Box shadow from Tavix shadow tokens. |
-| `focus-ring` | Focus/focus-within border color and ring shadow; removes the focus-visible outline. |
-| `rotate-0`, `rotate-45`, `rotate-90`, `rotate-180`, `rotate-270`, `rotate-360` | Sets `transform: rotate(...)` in degrees. |
-| `spin` | Continuous 1-second linear rotation animation. |
+| Class | Values | CSS |
+| --- | --- | --- |
+| `focus-ring:focus` | – | `border-color: var(--color-border-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-border-focus) 15%, transparent)` |
+| `focus-ring:focus-within` | – | `border-color: var(--color-border-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-border-focus) 15%, transparent)` |
+| `focus-ring:hover:focus` | – | `border-color: var(--color-border-focus)` |
+| `focus-ring:focus-visible` | – | `outline: none` |
 
-### Cursor
+## Grid
 
-`cursor-auto`, `cursor-default`, `cursor-pointer`, `cursor-wait`, `cursor-text`, `cursor-move`, `cursor-help`, `cursor-not-allowed`, `cursor-none`, `cursor-grab`, `cursor-grabbing`, `cursor-crosshair`, `cursor-zoom-in`, and `cursor-zoom-out` set the corresponding CSS cursor value.
+Grid columns, rows, spans and auto-flow. Add the `grid` class first to turn an element into a grid container.
 
-Only `cursor-pointer`, `cursor-default`, and `cursor-not-allowed` have `sm:`, `md:`, and `lg:` variants.
+```jsx
+<div className="grid grid-cols-3 gap-4">…</div>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `grid-cols-{value}` | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, none | Sets `grid-template-columns` |
+| `col-span-{value}` | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, full | Sets `grid-column` |
+| `col-auto` | – | `grid-column: auto` |
+| `grid-rows-{value}` | 1, 2, 3, 4, 5, 6, none | Sets `grid-template-rows` |
+| `row-span-{value}` | 1, 2, 3, 4, 5, 6, full | Sets `grid-row` |
+| `row-auto` | – | `grid-row: auto` |
+| `grid-flow-{value}` | row, col, dense | Sets `grid-auto-flow` |
+| `grid-flow-row-dense` | – | `grid-auto-flow: row dense` |
+| `grid-flow-col-dense` | – | `grid-auto-flow: column dense` |
+
+Responsive: all 47 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## List
+
+Removes the default list markers.
+
+```jsx
+<ul className="list-none">…</ul>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `list-none` | – | `list-style-type: none` |
+
+Responsive: this class also has `sm:`, `md:` and `lg:` versions.
+
+## Object Fit
+
+How an image or video fills its box and where it is positioned inside it.
+
+```jsx
+<img className="w-full h-full object-cover" src="…" alt="…" />
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `object-{value}` | contain, cover, fill, none | `object-fit: {value}` |
+| `object-scale-down` | – | `object-fit: scale-down` |
+| `object-{value}` | bottom, center, left, right, top | `object-position: {value}` |
+| `object-left-{value}` | bottom, top | `object-position: left {value}` |
+| `object-right-{value}` | bottom, top | `object-position: right {value}` |
+
+Responsive: all 14 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Overflow
+
+What happens to content that is larger than its box: clip it, scroll it or show it. Also controls scroll chaining.
+
+```jsx
+<div className="h-64 overflow-y-auto">…</div>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `overflow-{value}` | auto, hidden, visible, scroll, clip | `overflow: {value}` |
+| `overflow-x-{value}` | auto, hidden, visible, scroll, clip | `overflow-x: {value}` |
+| `overflow-y-{value}` | auto, hidden, visible, scroll, clip | `overflow-y: {value}` |
+| `overscroll-{value}` | auto, contain, none | `overscroll-behavior: {value}` |
+| `overscroll-x-{value}` | auto, contain, none | `overscroll-behavior-x: {value}` |
+| `overscroll-y-{value}` | auto, contain, none | `overscroll-behavior-y: {value}` |
+
+Responsive: all 24 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Position
+
+Positioning mode, offsets and stacking order (`z-index`).
+
+```jsx
+<div className="relative"><span className="absolute top-0 right-0">…</span></div>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `static` | – | `position: static` |
+| `relative` | – | `position: relative` |
+| `absolute` | – | `position: absolute` |
+| `fixed` | – | `position: fixed` |
+| `sticky` | – | `position: sticky` |
+| `inset-{value}` | 0, auto | `inset: {value}` |
+| `inset-x-{value}` | 0, auto | `left: {value}; right: {value}` |
+| `inset-y-{value}` | 0, auto | `top: {value}; bottom: {value}` |
+| `top-{value}` | 0, auto | `top: {value}` |
+| `right-{value}` | 0, auto | `right: {value}` |
+| `bottom-{value}` | 0, auto | `bottom: {value}` |
+| `left-{value}` | 0, auto | `left: {value}` |
+| `z-{value}` | 0, 10, 20, 30, 40, 50, auto | `z-index: {value}` |
+
+Responsive: all 26 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Radius
+
+Rounds corners. You can round all corners, one side or a single corner. Sizes come from the radius tokens.
+
+```jsx
+<div className="rounded-lg">…</div>
+```
+
+| Class | Values | CSS |
+| ---18 | ---15 | --- |
+| `rounded-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds all corners with `var(--radius-{value})`. `rounded` alone uses `md`. |
+| `rounded-top-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the top-left and top-right corners with `var(--radius-{value})`. `rounded-top` alone uses `md`. |
+| `rounded-right-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the top-right and bottom-right corners with `var(--radius-{value})`. `rounded-right` alone uses `md`. |
+| `rounded-bottom-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the bottom-left and bottom-right corners with `var(--radius-{value})`. `rounded-bottom` alone uses `md`. |
+| `rounded-left-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the top-left and bottom-left corners with `var(--radius-{value})`. `rounded-left` alone uses `md`. |
+| `rounded-top-left-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the top-left corner with `var(--radius-{value})`. `rounded-top-left` alone uses `md`. |
+| `rounded-top-right-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the top-right corner with `var(--radius-{value})`. `rounded-top-right` alone uses `md`. |
+| `rounded-bottom-left-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the bottom-left corner with `var(--radius-{value})`. `rounded-bottom-left` alone uses `md`. |
+| `rounded-bottom-right-{value}` | none, xs, sm, lg, xl, 2xl, full | Rounds the bottom-right corner with `var(--radius-{value})`. `rounded-bottom-right` alone uses `md`. |
+
+Responsive: all 72 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Resize
+
+Controls whether the user can drag to resize an element, such as a textarea.
+
+```jsx
+<textarea className="resize-y"></textarea>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `resize-{value}` | none, y, x | Sets `resize` (`resize` alone: `resize: both`) |
+
+Responsive: all 4 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Shadow
+
+Box shadows from the shadow tokens, from none to extra large.
+
+```jsx
+<div className="shadow-md">…</div>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `shadow-{value}` | none, xs, sm, md, lg, xl | `box-shadow: var(--shadow-{value})` |
+
+Responsive: all 6 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Sizing
+
+Width, height, and minimum and maximum sizes. Values are fixed sizes in rem (for example `w-64` is `16rem`), keywords (`auto`, `full`, `screen`, `fit`, `max`, `min`) or fractions of the parent (`1/2` is `50%`).
+
+```jsx
+<div className="w-full max-w-3/4 h-screen">…</div>
+```
+
+| Class | Values | CSS |
+| ---9 | --- | ---12 |
+| `w-{value}` | auto, full, screen, fit, max, min, 30, 64, 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, 2/5, 3/5, 4/5 | Sets `width` |
+| `h-{value}` | auto, full, screen, fit, max, min, 8, 16, 48, 64, 80, 96, 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, 2/5, 3/5, 4/5 | Sets `height` |
+| `min-w-{value}` | 0, full, screen, fit, max, min | Sets `min-width` |
+| `max-w-{value}` | none, full, screen, fit, max, min, 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, 2/5, 3/5, 4/5 | Sets `max-width` |
+| `min-h-{value}` | 0, full, screen, fit, max, min | Sets `min-height` |
+| `max-h-{value}` | none, full, screen, fit, max, min, 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, 2/5, 3/5, 4/5 | Sets `max-height` |
+
+Responsive: all 84 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Spacing
+
+Padding, margin, gap and space between children. Number values map to the spacing tokens (for example `4` is `var(--space-4)`), and margins also accept `auto`.
+
+```jsx
+<div className="flex gap-3 p-4 mb-2">…</div>
+```
+
+| Class | Values | CSS |
+| ---11 | ---22 | --- |
+| `p-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding: var(--space-{value})` |
+| `pt-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-top: var(--space-{value})` |
+| `pr-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-right: var(--space-{value})` |
+| `pb-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-bottom: var(--space-{value})` |
+| `pl-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-left: var(--space-{value})` |
+| `px-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-inline: var(--space-{value})` |
+| `py-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `padding-block: var(--space-{value})` |
+| `m-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin: var(--space-{value})` (`auto` gives `margin: auto`) |
+| `mt-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-top: var(--space-{value})` (`auto` gives `margin-top: auto`) |
+| `mr-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-right: var(--space-{value})` (`auto` gives `margin-right: auto`) |
+| `mb-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-bottom: var(--space-{value})` (`auto` gives `margin-bottom: auto`) |
+| `ml-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-left: var(--space-{value})` (`auto` gives `margin-left: auto`) |
+| `mx-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-inline: var(--space-{value})` (`auto` gives `margin-inline: auto`) |
+| `my-{value}` | auto, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-block: var(--space-{value})` (`auto` gives `margin-block: auto`) |
+| `gap-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `gap: var(--space-{value})` |
+| `gap-x-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `column-gap: var(--space-{value})` |
+| `gap-y-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `row-gap: var(--space-{value})` |
+| `space-x-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-left: var(--space-{value})` on every child after the first |
+| `-space-x-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-left: calc(var(--space-{value}) * -1)` on every child after the first (`0` gives `var(--space-0)`) |
+| `space-y-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-top: var(--space-{value})` on every child after the first |
+| `-space-y-{value}` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 | `margin-top: calc(var(--space-{value}) * -1)` on every child after the first (`0` gives `var(--space-0)`) |
+
+Responsive: all 280 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Text Overflow
+
+Cuts long text with an ellipsis (`…`) after a number of lines. Use `ellipsis` together with a `line-{n}` class. Without a line class it cuts after 6 lines.
+
+```jsx
+<p className="ellipsis line-2">Long text…</p>
+```
+
+| Class | Values | CSS |
+| ---10 | ---10 | --- |
+| `ellipsis` | – | `white-space: pre-wrap; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; line-clamp: var(--ellipsis-lines, 6); -webkit-line-clamp: var(--ellipsis-lines, 6); overflow-wrap: anywhere` |
+| `line-{value}` | 1, 2, 3, 4, 5 | `--ellipsis-lines: {value}` |
+
+Responsive: all 6 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Transform
+
+Rotates or scales an element.
+
+```jsx
+<div className="rotate-45 scale-110">…</div>
+```
+
+| Class | Values | CSS |
+| --- | --- | --- |
+| `rotate-{value}` | 0, 45, 90, 180, 270, 360 | Sets `transform` |
+| `-rotate-{value}` | 45, 90, 180, 270 | Sets `transform` |
+| `scale-{value}` | 0, 50, 75, 90, 95, 100, 105, 110, 125, 150 | Sets `transform` |
+| `transform-none` | – | `transform: none` |
+
+Responsive: all 21 classes above also have `sm:`, `md:` and `lg:` versions.
 
 ## Typography
 
-Font tokens are set on `:root` and consumed by the classes below. The default `body` font is `--ff-base` (Inter) at `--fw-regular`; there is no `.font-base` class for this — it's applied globally to the `body` element.
-
-### Type scale (display, heading, body, caption, label)
-
-Each of these classes sets `font-size`, `font-weight`, and `line-height` together from paired tokens; you don't need to combine them with separate font-size/weight classes.
-
-| Classes | Token group | Notes |
-| --- | --- | --- |
-| `display-xl`, `display-lg` | `--fs/fw/lh-display-xl`, `-lg` | Largest marketing/hero sizes; bold weight. |
-| `h1`, `h2`, `h3`, `h4`, `h5`, `h6` | `--fs/fw/lh-h1` through `-h6` | Also apply automatically to the matching `h1`–`h6` elements, not just the classes. |
-| `body-lg`, `body-md`, `body-sm` | `--fs/fw/lh-body-lg`, `-md`, `-sm` | Regular weight body text. |
-| `caption` | `--fs/fw/lh-caption` | Smallest regular-weight text. |
-| `label-lg`, `label-md`, `label-sm` | `--fs/fw/lh-label-lg`, `-md`, `-sm` | Medium weight, for form labels and UI text. |
-
-### Font family and weight
-
-#### Font family utilities
-
-| Classes | Font family | Notes |
-| --- | --- | --- |
-| `ff-inter` | `"Inter", sans-serif` | Default system font. |
-| `ff-merienda` | `"Merienda", cursive` | Playful, creative font. |
-| `ff-system` | System UI font stack | Native OS interface font (e.g., SF Pro Display, Segoe UI). |
-| `ff-sans` | `Arial, Helvetica, sans-serif` | Universal sans-serif fallback. |
-| `ff-serif` | `Georgia, "Times New Roman", serif` | Classic serif font. |
-| `ff-mono` | System monospace stack | Native UI monospace (e.g., SF Mono, Consolas, Menlo). |
-| `ff-monospace` | Browser generic `monospace` | Generic monospace fallback. |
-| `ff-cursive` | Browser generic `cursive` | Generic cursive style. |
-| `ff-fantasy` | Browser generic `fantasy` | Generic fantasy style. |
-
-#### Font weight utilities
-
-| Classes | Weight | Value |
-| --- | --- | --- |
-| `fw-regular` | Regular | 400 |
-| `fw-medium` | Medium | 500 |
-| `fw-semibold` | Semibold | 600 |
-| `fw-bold` | Bold | 700 |
-
-All four font weights are now available as utilities and can be combined with other classes:
-
-### Text alignment
-
-`text-left`, `text-center`, `text-right`, and `text-justify` set `text-align`. All four have `sm:`, `md:`, and `lg:` variants.
-
-### Whitespace and text overflow
-
-Use `.ellipsis` together with the `line-*` utilities to clamp multi-line text. `.ellipsis` enables overflow clipping and vertical line clamping, while `line-1` through `line-5` set the `--ellipsis-lines` value used by that rule. Responsive `sm:`, `md:`, and `lg:` variants are available for each `line-*` utility.
-
-| Classes | Effect |
-| --- | --- |
-| `ellipsis` | Applies multiline overflow clipping with `white-space: pre-wrap`, `display: -webkit-box`, `overflow: hidden`, vertical box orientation, and line clamping. |
-| `line-1`, `line-2`, `line-3`, `line-4`, `line-5` | Sets `--ellipsis-lines` to 1 through 5. |
-| `whitespace-normal`, `whitespace-nowrap`, `whitespace-pre`, `whitespace-pre-line`, `whitespace-pre-wrap`, `whitespace-break-spaces` | Sets the corresponding CSS `white-space` value. |
-
-All `whitespace-*` utilities and all `line-*` utilities have `sm:`, `md:`, and `lg:` variants.
-
-### Font size (standalone)
-
-These set only `font-size`, reusing the same size tokens as the type scale above, and can be combined with any `font-weight`/`line-height` you choose:
-
-| Classes | Font size token |
-| --- | --- |
-| `text-xs` | `--fs-caption` (12px) |
-| `text-sm` | `--fs-body-sm` (14px) |
-| `text-md` | `--fs-body-md` (16px) |
-| `text-lg` | `--fs-body-lg` (18px) |
-| `text-xl` | `--fs-h4` (20px) |
-| `text-2xl` | `--fs-h3` (24px) |
-| `text-3xl` | `--fs-h2` (32px) |
-| `text-4xl` | `--fs-h1` (40px) |
-| `text-5xl` | `--fs-display-lg` (48px) |
-| `text-6xl` | `--fs-display-xl` (64px) |
-
-These `text-*` size classes have no responsive variants; only `text-left`/`text-center`/`text-right`/`text-justify` (alignment) do.
-
-### Letter spacing
-
-| Classes | Effect |
-| --- | --- |
-| `letter-spacing-normal` | `letter-spacing: normal`. |
-| `letter-spacing-tight` | `-0.025em`. |
-| `letter-spacing-wide` | `0.025em`. |
-| `letter-spacing-wider` | `0.05em`. |
-| `letter-spacing-widest` | `0.1em`. |
-
-Only `letter-spacing-wide` has responsive variants (`sm:letter-spacing-wide`, `md:letter-spacing-wide`, `lg:letter-spacing-wide`); the other tracking classes do not.
+Font family, weight, size, alignment, letter spacing, text case and decoration.
 
 ```jsx
-<h2 className="h2 text-center md:text-left">
-  Section title
-</h2>
-<p className="body-md letter-spacing-wide">
-  Supporting copy.
-</p>
+<h1 className="text-2xl font-bold uppercase">Title</h1>
 ```
 
-## Combining utilities
+| Class | Values | CSS |
+| ---15 | --- | --- |
+| `font-{value}` | inter, merienda, system, sans, serif, mono, monospace, cursive, fantasy | Sets `font-family` |
+| `font-fira-code` | – | `font-family: var(--font-fira-code)` |
+| `font-{value}` | regular, medium, semibold, bold | `font-weight: var(--font-{value})` |
+| `text-{value}` | left, center, right, justify | `text-align: {value}` |
+| `text-{value}` | xs, sm, md, lg, xl, 2xl, 3xl, 4xl, 5xl, 6xl | Sets `font-size` |
+| `letter-spacing-{value}` | normal, tight, wide, wider, widest | `letter-spacing: var(--tracking-{value})` |
+| `uppercase` | – | `text-transform: uppercase` |
+| `lowercase` | – | `text-transform: lowercase` |
+| `capitalize` | – | `text-transform: capitalize` |
+| `normal-case` | – | `text-transform: none` |
+| `italic` | – | `font-style: italic` |
+| `not-italic` | – | `font-style: normal` |
+| `underline` | – | `text-decoration-line: underline` |
+| `line-through` | – | `text-decoration-line: line-through` |
+| `no-underline` | – | `text-decoration-line: none` |
+
+Responsive: all 42 classes above also have `sm:`, `md:` and `lg:` versions.
+
+## Whitespace
+
+How spaces and line breaks inside text are handled.
 
 ```jsx
-<div className="container">
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <article className="p-4 rounded bg-surface border">Card</article>
-  </div>
-  <div className="flex flex-col md:flex-row gap-2 mt-4">
-    <button className="md:ml-auto">Continue</button>
-  </div>
-</div>
+<span className="whitespace-nowrap">No wrapping</span>
 ```
 
-Responsive classes are mobile-first: unprefixed styles apply at all sizes until overridden by a matching prefixed class. When combining shorthand and side-specific margins or padding, normal CSS cascade order still applies; class attribute order does not control which rule wins.
+| Class | Values | CSS |
+| --- | --- | --- |
+| `whitespace-{value}` | normal, nowrap, pre | `white-space: {value}` |
+| `whitespace-pre-{value}` | line, wrap | `white-space: pre-{value}` |
+| `whitespace-break-spaces` | – | `white-space: break-spaces` |
+
+Responsive: all 6 classes above also have `sm:`, `md:` and `lg:` versions.
