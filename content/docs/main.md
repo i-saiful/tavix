@@ -1,10 +1,8 @@
 # Main
 
-A layout component for the primary content area of a page. It renders a semantic `<main>` landmark with full width and responsive padding.
+The main content area of a page, rendered as a `<main>` element.
 
 ## Import Main
-
-Import `Main` from Tavix:
 
 ```jsx
 import { Main } from "tavix";
@@ -13,83 +11,34 @@ import { Main } from "tavix";
 ## Component API
 
 ```jsx
-<Main className="" {...props}>
-  Content
+<Main className="flex flex-col gap-6">
+  <h1>Dashboard</h1>
 </Main>
 ```
 
 ### Props
 
-- `children`: Primary page content rendered inside the main landmark.
-- `className`: Additional classes applied to the main element. Defaults to `""`.
-- `...props`: Additional DOM props forwarded to the root `<main>`, such as `id`, `aria-labelledby`, and `data-*` attributes.
+- `children` (`ReactNode`): Page content.
+- `className` (`string`, default `""`): Extra classes added after the base classes.
+- `...props`: Any other native `<main>` attribute, such as `id`, `style`, `role`.
 
 ## Behavior
 
-- Renders a semantic `<main>` element.
-- Applies full-width layout styling.
-- Applies responsive padding for page content.
-- Preserves the children passed to the component.
-- Forwards additional DOM props to the root element.
-- Does not provide navigation, interaction, or page-level state behavior.
+- Renders a full-width `<main>` with responsive padding: `p-6` by default, `p-8` from `md`, `p-10` from `lg`.
+- It has no max width and does not center its content. Use [Section](section.md) inside it for that.
 
 ## Examples
 
-### Basic page content
+### With sections
 
 ```jsx
 <Main>
-  <h1>Dashboard</h1>
-  <Grid className="gap-4">
-    <Card>Summary</Card>
-    <Card>Activity</Card>
-  </Grid>
-</Main>
-```
-
-### Labeled main content
-
-```jsx
-<Main aria-labelledby="page-title">
-  <h1 id="page-title">Account settings</h1>
-  <p>Manage your profile and preferences.</p>
-</Main>
-```
-
-### Main with custom classes
-
-```jsx
-<Main className="docs-content" data-page="documentation">
-  <h1>Component documentation</h1>
-  <p>Explore the available Tavix components.</p>
-</Main>
-```
-
-### Main with layout components
-
-```jsx
-<Main>
-  <h1>Dashboard</h1>
-  <Grid className="gap-4 md:grid-cols-2">
-    <Card>Summary</Card>
-    <Card>Activity</Card>
-  </Grid>
+  <Section>
+    <h1>Welcome</h1>
+  </Section>
 </Main>
 ```
 
 ## Accessibility
 
-- Main renders the semantic `<main>` landmark for primary page content.
-- Use one primary `Main` landmark per page.
-- Use `aria-labelledby` when a visible heading identifies the page content.
-- Use `aria-label` when there is no visible heading.
-- Keep navigation, complementary content, and repeated site chrome outside the main landmark.
-- Provide a clear heading hierarchy inside the main content.
-
-## Notes
-
-- Main renders a semantic `<main>` element with full width and responsive padding.
-- The component does not manage page state or navigation.
-- Use `className` for custom layout and spacing utilities.
-- Additional DOM props are forwarded to the root element.
-- Avoid nesting one `Main` component inside another.
+`<main>` is a landmark. Use only one per page.

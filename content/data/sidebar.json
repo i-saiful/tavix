@@ -292,6 +292,14 @@
       "component": "Main"
     },
     {
+      "id": "section",
+      "title": "Section",
+      "icon": "file",
+      "type": "link",
+      "url": "/section",
+      "file": "section.md"
+    },
+    {
       "id": "navbar",
       "title": "Navbar",
       "icon": "file",

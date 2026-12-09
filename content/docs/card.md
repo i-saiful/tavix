@@ -1,10 +1,6 @@
-# Card
-
-A bordered surface container for grouping related content, summaries, and actions.
+A bordered surface for grouping related content.
 
 ## Import Card
-
-Import `Card` from Tavix:
 
 ```jsx
 import { Card } from "tavix";
@@ -13,92 +9,42 @@ import { Card } from "tavix";
 ## Component API
 
 ```jsx
-<Card
-  className=""
-  {...props}
->
-  Content
+<Card className="flex flex-col gap-3">
+  <h3>Title</h3>
+  <p>Card content</p>
 </Card>
 ```
 
 ### Props
 
-- `children`: Content rendered inside the card.
-- `className`: Additional classes applied to the card. Defaults to `""`.
-- `...props`: Additional DOM props forwarded to the root `<div>`, such as `id`, `aria-labelledby`, and `data-*` attributes.
+- `children` (`ReactNode`): Content inside the card.
+- `className` (`string`, default `""`): Extra classes added after the base classes.
+- `...props`: Any other native `<div>` attribute, such as `id`, `style`, `onClick`, `role`, `aria-label`.
 
 ## Behavior
 
-- Renders a `<div>` container for grouped content.
-- Applies a surface background, border, radius, shadow, full width, and responsive padding.
-- Preserves the content and DOM props passed through `children` and `...props`.
-- Does not provide a semantic role by default.
-- Does not provide built-in keyboard, click, selection, or focus behavior.
+- Renders a `<div>` that is full width, with a surface background, border, large radius and a small shadow.
+- Padding is responsive: `p-4` by default, `p-5` from `md`, `p-6` from `lg`.
+- The card has no header or footer slots. Lay out the inside yourself.
 
 ## Examples
 
-### Basic card
+### Card grid
 
 ```jsx
-<Card aria-labelledby="feature-title">
-  <h2 id="feature-title">Feature title</h2>
-  <p>Card content.</p>
-</Card>
-```
-
-### Card with actions
-
-```jsx
-<Card aria-labelledby="account-title">
-  <h2 id="account-title">Account settings</h2>
-  <p>Manage your profile and notification preferences.</p>
-  <div className="card-actions">
-    <Button className="btn-sm btn-primary">Edit settings</Button>
-  </div>
-</Card>
-```
-
-### Card with custom styling
-
-```jsx
-<Card className="profile-card" data-section="profile">
-  <Avatar size="lg">JD</Avatar>
-  <h2>Jane Doe</h2>
-  <p>Product designer</p>
-</Card>
-```
-
-### Card collection
-
-```jsx
-<Grid columns={3} gap={4}>
-  <Card>
-    <h2>Revenue</h2>
-    <p>$12,450</p>
-  </Card>
-  <Card>
-    <h2>Orders</h2>
-    <p>248</p>
-  </Card>
-  <Card>
-    <h2>Customers</h2>
-    <p>1,204</p>
-  </Card>
+<Grid>
+  <Card>One</Card>
+  <Card>Two</Card>
+  <Card>Three</Card>
 </Grid>
+```
+
+### Clickable card
+
+```jsx
+<Card role="button" tabIndex={0} onClick={open}>Open details</Card>
 ```
 
 ## Accessibility
 
-- Add a heading and connect it with `aria-labelledby` when the card represents a distinct section.
-- Use `aria-label` when there is no visible heading.
-- Preserve accessible names for buttons, links, and form controls inside the card.
-- Do not rely on the card’s border, shadow, or background alone to communicate meaning.
-- The card itself is not interactive; use a Button or link for actions.
-
-## Notes
-
-- Card renders a semantic `<div>` without a built-in landmark role.
-- Use one clear subject or purpose per card.
-- Avoid nesting cards inside other cards.
-- Use `className` for custom layout or visual styles.
-- Additional DOM props are forwarded to the root element.
+A plain `<div>` has no role. If the card is interactive, add a role, `tabIndex` and keyboard handling.
