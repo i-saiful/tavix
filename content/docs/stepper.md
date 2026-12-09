@@ -1,10 +1,6 @@
-# Stepper
-
-Use the `Stepper` component to show a progression through sequential steps, such as onboarding flows, checkout, or multi-step forms.
+A horizontal progress indicator for multi-step flows.
 
 ## Import Stepper
-
-Import `Stepper` from Tavix:
 
 ```jsx
 import { Stepper } from "tavix";
@@ -14,61 +10,59 @@ import { Stepper } from "tavix";
 
 ```jsx
 <Stepper
-  steps={[]}
-  currentStep={0}
-  className
-  onStepClick
-  ...props
+  steps={[
+    { label: "Account", description: "Create your account" },
+    { label: "Profile", description: "Tell us about you" },
+    { label: "Done", disabled: true },
+  ]}
+  currentStep={1}
+  onStepClick={(index, step) => setCurrentStep(index)}
+  className="my-6"
 />
 ```
 
 ### Props
 
-- `steps`: Array of step objects. Each step may include `id`, `label`, `description`, and `disabled`.
-- `currentStep`: Index of the current active step.
-- `className`: Additional class names for the stepper wrapper.
-- `onStepClick`: Callback fired when a clickable step is selected.
-- `...props`: Additional props passed to the root wrapper.
+- `steps` (`Step[]`, default `[]`): The steps, in order.
+- `currentStep` (`number`, default `0`): Zero-based index of the current step. Earlier steps are completed and later steps are upcoming.
+- `onStepClick` (`(index: number, step: Step) => void`): Called when a step is clicked. Without it, steps are not clickable.
+- `className` (`string`): Extra classes added to the wrapper.
+- `...props`: Any other native `<div>` attribute, such as `id` or `aria-label`.
+
+### Step
+
+- `label` (`string`): Step title. Defaults to `Step-1`, `Step-2` and so on.
+- `description` (`string`): Small text below the label.
+- `disabled` (`boolean`): Makes this step not clickable.
+- `id` (`string | number`): Used as the key. The index is used when it is missing.
 
 ## Behavior
 
-- Renders each step as a horizontal sequence with completed, current, and upcoming states.
-- Shows completed steps using a check indicator and current steps using a selected indicator.
-- Marks upcoming steps with a neutral indicator.
-- Uses `aria-current="step"` when the current step is active.
-- Disables step clicks when a step is marked as disabled or when no callback is provided.
-- Allows custom step descriptions to be shown beneath each label.
+- Each step shows one of three states: completed (check icon), current (filled radio icon) or upcoming (empty circle). The line between steps is filled up to the current step.
+- The stepper does not change `currentStep` itself. Update it in `onStepClick` or from your own Next and Back buttons.
+- Clicking is allowed on every step, including future ones, unless the step is `disabled`. Limit it in your handler if steps must be done in order.
+- Steps share the width equally. Labels and descriptions stay on one line.
+- It shows progress only and does not render step content.
 
 ## Examples
 
-### Basic stepper
+### Next and Back
 
 ```jsx
-<Stepper
-  steps={[
-    { label: "Account" },
-    { label: "Profile" },
-    { label: "Review" },
-  ]}
-  currentStep={1}
-/>
+const [step, setStep] = useState(0);
+
+<Stepper steps={steps} currentStep={step} />
+<Button onClick={() => setStep(step - 1)} disabled={step === 0}>Back</Button>
+<Button onClick={() => setStep(step + 1)} disabled={step === steps.length - 1}>Next</Button>
 ```
 
-### With descriptions and custom step behavior
+### Clickable
 
 ```jsx
-<Stepper
-  steps={[
-    { label: "Shipping", description: "Add address" },
-    { label: "Payment", description: "Confirm billing" },
-    { label: "Done", description: "Finish order" },
-  ]}
-  currentStep={2}
-  onStepClick={(index, step) => console.log(index, step.label)}
-/>
+<Stepper steps={steps} currentStep={step} onStepClick={(index) => setStep(index)} />
 ```
 
-## Notes
+## Accessibility
 
-- This component is ideal for linear step-based experiences.
-- If the consuming app needs non-linear navigation, a different pattern may be more appropriate.
+- The current step button has `aria-current="step"`.
+- Step buttons are disabled when they are not clickable.

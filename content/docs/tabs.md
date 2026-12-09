@@ -1,10 +1,6 @@
-# Tabs
-
-Use the `Tabs` component to switch between related content panels in a controlled or uncontrolled way.
+A tab list that shows one content panel at a time.
 
 ## Import Tabs
-
-Import `Tabs` from Tavix:
 
 ```jsx
 import { Tabs } from "tavix";
@@ -14,85 +10,72 @@ import { Tabs } from "tavix";
 
 ```jsx
 <Tabs
-  items={[]}
-  value
-  defaultValue
-  onChange
+  items={[
+    { value: "overview", label: "Overview", content: <p>Overview</p> },
+    { value: "activity", label: "Activity", badge: 3, content: () => <p>Activity</p> },
+    { value: "settings", label: "Settings", icon: <Icon name="settings" />, disabled: true },
+  ]}
+  value={tab}
+  onChange={setTab}
   variant="line"
   size="md"
   orientation="horizontal"
   fullWidth={false}
   activation="automatic"
-  className
+  className="my-4"
 />
 ```
 
 ### Props
 
-- `items`: Array of tab items. Each item should include a unique `value`, `label`, and may include `content`, `icon`, `badge`, and `disabled`.
-- `value`: Controlled active tab value.
-- `defaultValue`: Default value used for uncontrolled mode.
-- `onChange`: Callback fired when a tab is selected.
-- `variant`: Visual variant of the tabs. Defaults to `line`.
-- `size`: Tabs size variant. Defaults to `md`.
-- `orientation`: Orientation of the tab list. Supported values include `horizontal` and `vertical`.
-- `fullWidth`: Expands tab buttons to fill the available width.
-- `activation`: Keyboard activation mode. Supports `automatic` and `manual`.
-- `className`: Additional class names for the root tabs wrapper.
+- `items` (`TabItem[]`, default `[]`): The tabs and their content.
+- `value` (`string`): Active tab for controlled use. Match it to an item `value`.
+- `defaultValue` (`string`): Initial tab for uncontrolled use. The first enabled tab is used when it is missing.
+- `onChange` (`(value: string) => void`): Called with the item `value` when a tab is chosen.
+- `variant` (`"line" | "pill"`, default `"line"`): `line` shows an underline under the active tab. `pill` shows a filled rounded tab.
+- `size` (`"sm" | "md" | "lg"`, default `"md"`): Tab size.
+- `orientation` (`"horizontal" | "vertical"`, default `"horizontal"`): `horizontal` puts the tabs in a row above the panel. `vertical` stacks them in a column. It also sets which arrow keys move between tabs.
+- `fullWidth` (`boolean`, default `false`): Makes the tabs fill the available width.
+- `activation` (`"automatic" | "manual"`, default `"automatic"`): `automatic` selects a tab as soon as it gets focus from the arrow keys. `manual` only moves focus, and Enter or Space selects.
+- `className` (`string`, default `""`): Extra classes added to the wrapper.
+
+### TabItem
+
+- `value` (`string`): Unique id of the tab. Required.
+- `label` (`ReactNode`): Tab text.
+- `content` (`ReactNode | () => ReactNode`): Panel content. A function is called only when the tab is active.
+- `icon` (`ReactNode`): Element shown before the label, for example an `<Icon />`.
+- `badge` (`string | number`): Small count or text shown after the label. `0` is shown too.
+- `disabled` (`boolean`): Disables the tab. It is skipped by keyboard navigation.
 
 ## Behavior
 
-- Supports both controlled and uncontrolled usage.
-- Keeps the current panel in sync with the selected tab value.
-- Renders tab list semantics with `role="tablist"` and `role="tab"`.
-- Connects each tab to its corresponding panel through `aria-controls` and `aria-labelledby`.
-- Uses arrow keys, `Home`, and `End` for keyboard navigation.
-- Allows `Enter` or `Space` for manual activation mode.
-- Supports tab badges and optional icons.
+- Works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
+- Only the active panel is rendered. Inactive panels are removed from the page.
+- Arrow keys move between enabled tabs and wrap around. Left and Right are used for `horizontal`, Up and Down for `vertical`. Home and End jump to the first and last enabled tab.
+- When the tabs do not fit, the list scrolls sideways.
 
 ## Examples
 
-### Basic tabs
+### Pill variant
 
 ```jsx
-<Tabs
-  items={[
-    { value: "overview", label: "Overview", content: <div>Overview content</div> },
-    { value: "activity", label: "Activity", content: <div>Activity content</div> },
-    { value: "settings", label: "Settings", content: <div>Settings content</div> },
-  ]}
-  defaultValue="overview"
-/>
+<Tabs items={items} variant="pill" size="sm" />
 ```
 
-### Controlled tabs
+### Vertical
 
 ```jsx
-const [activeTab, setActiveTab] = useState("overview");
-
-<Tabs
-  value={activeTab}
-  onChange={setActiveTab}
-  items={[
-    { value: "overview", label: "Overview", content: <div>Overview</div> },
-    { value: "analytics", label: "Analytics", content: <div>Analytics</div> },
-  ]}
-/>
+<Tabs items={items} orientation="vertical" />
 ```
 
-### Vertical tabs
+### Manual activation
 
 ```jsx
-<Tabs
-  orientation="vertical"
-  items={[
-    { value: "profile", label: "Profile", content: <div>Profile</div> },
-    { value: "security", label: "Security", content: <div>Security</div> },
-  ]}
-/>
+<Tabs items={items} activation="manual" />
 ```
 
-## Notes
+## Accessibility
 
-- The tab panel content can be passed directly or created by a function, which keeps the API flexible.
-- This component is best for switching between related views without leaving the current screen.
+- Uses `role="tablist"`, `role="tab"` and `role="tabpanel"` with `aria-selected`, `aria-controls` and `aria-labelledby`.
+- Only the active tab is in the tab order. Use the arrow keys to move between tabs.

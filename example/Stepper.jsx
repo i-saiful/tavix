@@ -1,6 +1,6 @@
 "use client";
 
-import { Stepper} from "tavix";
+import { Stepper } from "tavix";
 
 const steps = [
   {
@@ -23,18 +23,12 @@ const steps = [
 
 export default function StepperComponent() {
   return (
-   <section className="flex flex-col gap-4">
-      <h1 className="h1">Stepper Components</h1>
-
-      <Stepper steps={steps} currentStep={1} />
-
-      <Stepper
-        steps={steps}
-        currentStep={2}
-        onStepClick={(index, step) => {
-          console.log(index, step);
-        }}
-      />
-    </section>
+    <Stepper
+      steps={steps}
+      currentStep={2}
+      onStepClick={(index, step) => {
+        console.log(index, step);
+      }}
+    />
   );
 }

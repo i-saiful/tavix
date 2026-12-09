@@ -1,10 +1,6 @@
-# Pagination
-
-Use the `Pagination` component to navigate through large sets of data with page buttons, page-size controls, and a direct page jump field.
+Page navigation with first, previous, next and last buttons, numbered pages, and optional rows-per-page and go-to-page controls.
 
 ## Import Pagination
-
-Import `Pagination` from Tavix:
 
 ```jsx
 import { Pagination } from "tavix";
@@ -14,70 +10,75 @@ import { Pagination } from "tavix";
 
 ```jsx
 <Pagination
-  currentPage={1}
-  totalPages={10}
+  currentPage={page}
+  totalPages={20}
+  onPageChange={setPage}
   siblingCount={1}
-  pageSize={10}
-  pageSizeOptions={[10, 20, 50]}
-  showPageSize={true}
-  showGoTo={true}
-  onPageChange
-  onPageSizeChange
-  className
+  pageSize={pageSize}
+  pageSizeOptions={[10, 20, 50, 100]}
+  onPageSizeChange={setPageSize}
+  showPageSize
+  pageSizeLabel="Rows"
+  showPageSizeLabel
+  showGoToPage
+  goToPageLabel="Page"
+  size="md"
+  className="mt-4"
 />
 ```
 
 ### Props
 
-- `currentPage`: The active page number.
-- `totalPages`: Total number of pages available.
-- `siblingCount`: Number of neighboring pages shown around the current page.
-- `pageSize`: Current page-size value.
-- `pageSizeOptions`: Allowed page-size choices for the dropdown.
-- `showPageSize`: Shows the page-size selector when `true`.
-- `showGoTo`: Shows the quick go-to-page input when `true`.
-- `onPageChange`: Callback fired when the page changes.
-- `onPageSizeChange`: Callback fired when the page-size value changes.
-- `className`: Additional class names for the pagination wrapper.
+- `currentPage` (`number`, default `1`): The active page, starting at 1. Values outside the range are clamped.
+- `totalPages` (`number`, default `1`): Total number of pages. The minimum is 1.
+- `onPageChange` (`(page: number) => void`): Called with the new page number. It is not called for the current page or an invalid page.
+- `siblingCount` (`number`, default `1`): How many page numbers to show on each side of the current page before collapsing into `…`.
+- `pageSize` (`number`, default `10`): Current rows per page, shown in the dropdown.
+- `pageSizeOptions` (`number[]`, default `[10, 20, 50, 100]`): Choices in the rows-per-page dropdown.
+- `onPageSizeChange` (`(size: number) => void`): Called when a rows-per-page option is picked.
+- `showPageSize` (`boolean`, default `false`): Shows the rows-per-page dropdown.
+- `pageSizeLabel` (`string`, default `"Rows"`): Label next to the dropdown.
+- `showPageSizeLabel` (`boolean`, default `true`): Shows or hides that label.
+- `showGoToPage` (`boolean`, default `false`): Shows a number input for jumping to a page.
+- `goToPageLabel` (`string`, default `"Page"`): Label next to the go-to-page input.
+- `size` (`"sm" | "md" | "lg"`, default `"md"`): Size of the buttons.
+- `className` (`string`, default `""`): Extra classes added to the `<nav>`.
 
 ## Behavior
 
-- Renders a compact, accessible pagination control with buttons and ellipses.
-- Provides previous and next button actions.
-- Handles page ranges with ellipsis for large page counts.
-- Supports a page-size dropdown with a listbox role and selected state.
-- Includes a number input to jump to a specific page.
-- Validates invalid page numbers and resets them to the current value.
-- Uses `aria-label`, `aria-current`, and `aria-selected` on interactive elements.
+- The component is controlled. It does not change the page itself, so update `currentPage` in `onPageChange`.
+- Same for `pageSize`: update it in `onPageSizeChange`. Changing the size does not reset the page, so do that in your handler.
+- First and previous are disabled on page 1. Next and last are disabled on the last page.
+- With few pages (up to `siblingCount * 2 + 5`) every page number is shown. Otherwise the first and last pages are always shown, with `…` for hidden pages.
+- The go-to-page input applies on Enter or on blur. Escape cancels. Invalid numbers are reset.
+- The rows-per-page and go-to-page controls are hidden on screens smaller than `lg`.
 
 ## Examples
 
-### Basic pagination
+### Basic
 
 ```jsx
-<Pagination
-  currentPage={4}
-  totalPages={12}
-  onPageChange={(page) => console.log("Page", page)}
-/>
+const [page, setPage] = useState(1);
+
+<Pagination currentPage={page} totalPages={10} onPageChange={setPage} />
 ```
 
-### With page size and jump controls
+### With rows per page
 
 ```jsx
 <Pagination
-  currentPage={2}
-  totalPages={25}
-  pageSize={10}
-  pageSizeOptions={[10, 20, 50]}
-  showPageSize
-  showGoTo
+  currentPage={page}
+  totalPages={Math.ceil(total / pageSize)}
   onPageChange={setPage}
-  onPageSizeChange={(size) => console.log("Page size", size)}
+  pageSize={pageSize}
+  onPageSizeChange={(size) => {
+    setPageSize(size);
+    setPage(1);
+  }}
+  showPageSize
 />
 ```
 
-## Notes
+## Accessibility
 
-- Pagination is commonly used with tabular data or search results.
-- The component is controlled from the parent, so the consuming application manages the active page state.
+The `<nav>` is labelled "Pagination". Buttons have labels such as "Go to page 3", and the current page has `aria-current="page"`.

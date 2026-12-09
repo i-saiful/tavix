@@ -1,10 +1,6 @@
-# Breadcrumb
-
-Use the `Breadcrumb` component to show a user’s location in a navigation hierarchy and make multi-level pages easier to understand.
+A trail of links showing where the current page sits in the site.
 
 ## Import Breadcrumb
-
-Import `Breadcrumb` from Tavix:
 
 ```jsx
 import { Breadcrumb } from "tavix";
@@ -14,60 +10,55 @@ import { Breadcrumb } from "tavix";
 
 ```jsx
 <Breadcrumb
-  items={[]}
-  separator
+  items={[
+    { label: "Home", href: "/" },
+    { label: "Docs", href: "/docs" },
+    { label: "Breadcrumb" },
+  ]}
+  separator="/"
   LinkComponent="a"
   border={false}
-  className
+  className="my-4"
 />
 ```
 
 ### Props
 
-- `items`: Array of breadcrumb items. Each item should include a `label` and may include `href`, `id`, and other link props.
-- `separator`: Custom separator content shown between breadcrumb items.
-- `LinkComponent`: Component or tag used for non-current breadcrumb links. Defaults to `"a"`.
-- `border`: Adds a border styling to the breadcrumb container.
-- `className`: Additional class names for the breadcrumb root.
+- `items` (`BreadcrumbItem[]`, default `[]`): The trail, in order. Nothing is rendered when the list is empty.
+- `separator` (`ReactNode`): Content between items. Defaults to a right chevron icon.
+- `LinkComponent` (`ElementType`, default `"a"`): Component used for links, for example the `Link` from your router. It receives `href` and the extra item props.
+- `border` (`boolean`, default `false`): Adds a border style to the breadcrumb.
+- `className` (`string`, default `""`): Extra classes added to the `<nav>`.
+
+### BreadcrumbItem
+
+- `label` (`ReactNode`): Text or element shown for the item. A string is also used as the `title` tooltip.
+- `href` (`string`): Link address. Without it the item is plain text.
+- `id` (`string | number`): Used as the key. `href` or the index is used when it is missing.
+- Any other field is passed to `LinkComponent`, such as `onClick`, `target` or `rel`.
 
 ## Behavior
 
-- Renders a semantic `nav` element with an accessible label.
-- Uses an ordered list for the breadcrumb trail.
-- Marks the current page with `aria-current="page"`.
-- Renders the last item as the current page and does not link it.
-- Falls back to a chevron separator when no custom `separator` is provided.
-- Accepts either string labels or custom content objects from the `items` array.
+- The last item is the current page. It is shown in bold, is never a link, and has `aria-current="page"`.
+- An item without `href` is shown as plain text.
+- Long labels are cut off on one line.
 
 ## Examples
 
-### Basic breadcrumb
+### Custom separator
 
 ```jsx
-<Breadcrumb
-  items={[
-    { label: "Home", href: "/" },
-    { label: "Products", href: "/products" },
-    { label: "Laptops" },
-  ]}
-/>
+<Breadcrumb items={items} separator="›" />
 ```
 
-### Custom separator and border
+### Router link
 
 ```jsx
-<Breadcrumb
-  items={[
-    { label: "Dashboard", href: "/dashboard" },
-    { label: "Reports", href: "/reports" },
-    { label: "Monthly" },
-  ]}
-  separator="/"
-  border
-/>
+import Link from "next/link";
+
+<Breadcrumb items={items} LinkComponent={Link} />
 ```
 
-## Notes
+## Accessibility
 
-- Breadcrumb items are best used for deep navigation where context matters.
-- The `items` array is intentionally lightweight and can be composed with existing router link components.
+The `<nav>` is labelled "Breadcrumb" and the items are in an ordered list.
