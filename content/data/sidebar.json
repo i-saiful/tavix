@@ -585,20 +585,20 @@
       "type": "link",
       "children": [
         {
-          "id": "usetoast",
-          "title": "useToast",
-          "icon": "file",
-          "type": "link",
-          "url": "/hook/usetoast",
-          "file": "usetoast.md"
-        },
-        {
           "id": "usemount",
           "title": "useMount",
           "icon": "file",
           "type": "link",
           "url": "/hook/usemount",
           "file": "usemount.md"
+        },
+        {
+          "id": "usedebounce",
+          "title": "useDebounce",
+          "icon": "file",
+          "type": "link",
+          "url": "/hook/usedebounce",
+          "file": "usedebounce.md"
         }
       ]
     }
