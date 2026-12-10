@@ -1,8 +1,10 @@
 # Sidebar
 
-Use the Sidebar component to build a navigation rail or side menu with grouped links, nested sections, and a footer area.
+The Sidebar component gives your app a side navigation menu. It supports a brand header, links, nested sections that expand and collapse, and a footer for extra links or actions. This example also remembers the user's last selection between visits.
 
 ## Source Structure
+
+The example needs two files: the sidebar component itself and a small helper that stores the selection in the browser.
 
 ```folder
 src/
@@ -12,6 +14,8 @@ src/
 ```
 
 ## `persistence.js`
+
+This helper loads and saves which menu item is active and which section is expanded, using `JSON` stored in local storage under the `sidebar` key. If nothing is saved, or the saved value is invalid, it returns an empty selection so the sidebar starts with nothing selected. The snippet uses `getLocalStorage` and `setLocalStorage` helpers that you define yourself, for example as safe wrappers around `window.localStorage`.
 
 ```js
 const SIDEBAR_SELECTION_KEY = "sidebar";
@@ -39,6 +43,8 @@ export function saveSidebarSelection(selection) {
 ```
 
 ## `Sidebar.jsx`
+
+This component defines the menu data and renders `Sidebar` with it. The `items` object holds the brand, the main menu (links, with `children` for nested items) and the footer (a help link and a sign-out action). The saved selection is passed in through `activeId` and `expandedId`, and `onSelectionChange` saves every change. Items with `type: "action"` call `onAction` instead of navigating.
 
 ```jsx
 import { useState } from "react";
@@ -109,6 +115,8 @@ export default function AppSidebar() {
 ```
 
 ### Sidebar Layout
+
+Place the sidebar next to your page content in a flex container. The wrapper fills the screen height, and the content area scrolls on its own so the sidebar stays in view.
 
 ```jsx
 <main className="flex bg-surface h-screen overflow-hidden">

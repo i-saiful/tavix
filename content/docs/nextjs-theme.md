@@ -1,6 +1,10 @@
 # Theme Toggle: Server and Client Components
 
+Add a light and dark theme toggle to a Next.js App Router project. This page shows a cookie-based setup that renders the saved theme on the server, then two browser-only alternatives that use local storage.
+
 ## Folder Structure
+
+The cookie-based example splits the code into a server action, the layout and page, a client toggle component, and a small shared theme helper.
 
 ```folder
 project
@@ -17,6 +21,8 @@ project
 ```
 
 ## Server And Client
+
+Understanding which files run on the server and which run in the browser explains how the theme is read, shown and saved.
 
 In the Next.js App Router, components are **Server Components by default**. In this example, `app/layout.js` and `app/page.js` run on the server. They can read the theme cookie and send its value to another component.
 
@@ -40,7 +46,11 @@ return <ThemeToggle initialTheme={initialTheme} />;
 
 ## Theme Files ( `Dynamic` - server-rendered on demand)
 
+These files store the theme in a cookie, so the server can render the correct theme on the first response. The page is rendered on demand for each request.
+
 ### `utils/theme.js`
+
+Shared constants and a validation helper that both the server action and the client component use.
 
 ```js
 export const THEME_COOKIE = "theme";
@@ -56,6 +66,8 @@ export function isTheme(value) {
 ```
 
 ### `actions/theme-actions.js`
+
+Server-side functions that save the theme to a cookie and read it back.
 
 ```js
 "use server";
@@ -90,6 +102,8 @@ export async function initialTheme() {
 
 ### `app/layout.js`
 
+The root layout, which applies the saved theme to the page before it is sent to the browser.
+
 ```js
 import "tavix/css";
 import "./globals.css";
@@ -117,6 +131,8 @@ The layout reads the cookie on the server and sets `data-theme` on the root HTML
 
 ### `app/page.js`
 
+The home page, which reads the theme on the server and hands it to the toggle component.
+
 ```js
 import ThemeToggle from "@/components/ThemeToggle";
 import { initialTheme } from "@/actions/theme-actions";
@@ -130,6 +146,8 @@ export default async function Home() {
 The page passes the resolved theme string to the client component. The component does not receive or call `initialTheme`.
 
 ### `components/ThemeToggle.jsx`
+
+The client component that shows the current theme and contains the button that switches it.
 
 ```jsx
 "use client";
@@ -147,7 +165,7 @@ export default function ThemeToggle({ initialTheme }) {
     const nextTheme = theme === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT;
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
-    void saveTheme(nextTheme);
+    saveTheme(nextTheme);
   }
 
   return (
@@ -170,7 +188,11 @@ On click, this component updates its state and the page immediately, then asks t
 
 ## Theme Files ( prerendered as `static HTML` - uses generateStaticParams)
 
+Use this approach when the site is exported as static HTML. No server runs at request time, so the theme is stored in local storage and applied in the browser by a small script.
+
 ### Folder Structure
+
+The static setup adds a script in `public/`, a helper in `utils/`, and an export setting in `next.config.mjs`.
 
 ```folder
 project
@@ -186,18 +208,24 @@ project
 ```
 
 ### next.config.mjs
+
+Setting `output: "export"` tells Next.js to build the site as static HTML files.
+
 ```js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
   reactCompiler: true,
-  output: "export",
++  output: "export",
 };
 
 export default nextConfig;
 ```
 
 ### persistence.js
+
+A helper that flips the theme on the `<html>` element and saves the new choice to local storage.
+
 ```js
 const THEME_KEY = "theme";
 
@@ -215,6 +243,9 @@ export function toggleTheme() {
 ```
 
 ### theme-init.js
+
+A small script that restores the saved theme as soon as the page loads. It falls back to light if nothing is saved or storage is unavailable.
+
 ```js
 try {
   document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
@@ -224,6 +255,9 @@ try {
 ```
 
 ### globals.css
+
+Styles that show either the "Light" or the "Dark" label, depending on the `data-theme` value on the `<html>` element.
+
 ```css
 .theme-dark {
 	display: none;
@@ -239,6 +273,9 @@ html[data-theme="dark"] .theme-dark {
 ```
 
 ### layout.js
+
+The root layout sets a default light theme and loads `theme-init.js` to apply the saved theme in the browser.
+
 ```js
 import "tavix/css";
 import "./globals.css";
@@ -264,6 +301,8 @@ export default async function RootLayout({ children }) {
 
 ### page.js  
 
+The home page shows the active theme label and a button that calls `toggleTheme`.
+
 ```js
 "use client";
 
@@ -287,7 +326,11 @@ export default function Home() {
 
 ## Another Approce
 
+A simpler browser-only option that keeps the theme in React state and local storage, without a separate init script or server cookie. This version defaults to dark when nothing is saved.
+
 ### persistence.js
+
+Helpers that read the saved theme, apply it to the `<html>` element, and save a new choice. Storage errors are caught so the page keeps working.
 
 ```js
 const THEME_KEY = "theme";
@@ -324,6 +367,9 @@ export function saveTheme(theme) {
 ```
 
 ### page.js 
+
+A client page that loads the saved theme after mount with `useMount`, shows it, and switches it when the button is clicked.
+
 ```js
 "use client";
 

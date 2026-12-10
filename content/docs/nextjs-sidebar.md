@@ -1,8 +1,10 @@
 # Next.js Client Component Sidebar Using Localhost
 
-Use the `Sidebar` component to build a navigation rail or side menu with grouped links, nested sections, and a footer area.
+Add the `Sidebar` component to a Next.js App Router project as a Client Component. The sidebar shows a brand header, links, expandable nested sections and a footer. The selected and expanded items are saved in the browser's local storage, so the sidebar restores them on the next visit.
 
 ## Source Structure
+
+This version uses three files: the root layout, the sidebar component, and a helper that reads and writes local storage.
 
 ```folder
 project/
@@ -15,6 +17,8 @@ project/
 ```
 
 ## `layout.jsx`
+
+The root layout places the sidebar beside the page content. The wrapper fills the screen height, and the content area scrolls on its own so the sidebar stays in view.
 
 ```jsx
 import "tavix/css";
@@ -41,6 +45,8 @@ export default function RootLayout({ children }) {
 ```
 
 ## `Sidebar.jsx`
+
+This Client Component defines the menu data and renders `Sidebar` with it. It uses the Next.js `Link` for navigation and starts with an empty selection. After mount, `useMount` loads the saved selection from local storage, and every change is saved again through `onSelectionChange`. Loading after mount avoids a mismatch between server and browser output. Items with `type: "action"` call `onAction` instead of navigating.
 
 ```jsx
 "use client";
@@ -120,6 +126,8 @@ export default function AppSidebar() {
 
 ## `persistence.js`
 
+This helper loads and saves the active item and the expanded section as `JSON` in local storage under the `sidebar` key. If nothing is saved, or the saved value is invalid, it returns an empty selection. The snippet uses `getLocalStorage` and `setLocalStorage` helpers that you define yourself, for example as safe wrappers around `window.localStorage`.
+
 ```jsx
 const SIDEBAR_KEY = "sidebar";
 
@@ -147,7 +155,11 @@ export function saveSidebar(selection) {
 
 # Next.js Sidebar as a Server Component Using Cookies
 
+In this version, the selection is stored in a cookie instead of local storage. The layout runs on the server, reads the cookie, and passes the saved selection to the sidebar, so the first page the browser receives already shows the correct active and expanded items.
+
 ## Source Structure
+
+This version adds a server actions file and a shared helper for validating and parsing the cookie value.
 
 ```folder
 project/
@@ -161,6 +173,8 @@ project/
 ```
 
 ## `layout.jsx`
+
+The root layout is an async Server Component. It reads the saved selection from the cookie with `getSelection` and passes it to the sidebar as `initialSelection`.
 
 ```jsx
 import "tavix/css";
@@ -193,6 +207,8 @@ export default async function RootLayout({ children }) {
 
 ## `sidebar-actions.jsx`
 
+Server Actions that read and write the sidebar cookie. `getSelection` returns the saved selection, or a default one if the cookie is missing or invalid. `saveSelection` checks the value first, then stores it in a cookie that lasts one year.
+
 ```js
 "use server";
 
@@ -221,6 +237,8 @@ export async function saveSelection(selection) {
 ```
 
 ## `Sidebar.jsx`
+
+This Client Component starts from the `initialSelection` it receives from the layout, so it needs no extra loading step. When the selection changes, it updates its state right away and then calls the `saveSelection` Server Action to store the new value in the cookie.
 
 ```jsx
 "use client";
@@ -294,6 +312,8 @@ export default function AppSidebar({ initialSelection }) {
 ```
 
 ## sidebar.js
+
+Shared constants and helpers used by both the layout and the server actions. It defines the cookie name and a default empty selection, checks that a value has the right shape, and safely parses the cookie text, falling back to the default when it is empty or invalid.
 
 ```js
 export const SIDEBAR_COOKIE = "sidebar";

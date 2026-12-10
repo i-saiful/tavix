@@ -1,17 +1,21 @@
 # Theme Toggle
 
-This React app lets you switch between light and dark themes. The selected theme is saved in browser local storage and restored when the app loads again.
+Add light and dark theme switching to a React app with a single button. The visitor's choice is saved in the browser, so the same theme is applied the next time the app opens.
 
 ## How It Works
 
-- The app reads the saved theme when it initializes. If there is no saved dark theme, it starts in light mode.
-- Select **Theme Change** to switch between light and dark.
-- The active theme is set on the main element with the `data-theme` attribute, which the app's styles use to apply theme colors.
-- The choice is stored under the `theme` local-storage key. If browser storage is unavailable, the app continues to work for the current page, but the choice may not persist after reload.
+- On startup, the app checks local storage for a saved theme. Dark mode is used only if `dark` was saved; in every other case the app starts in light mode.
+- Clicking the **Theme Change** button flips the theme between light and dark and updates the label on the page.
+- The current theme is written to the `data-theme` attribute on the root `<html>` element. Your CSS can target this attribute to change colors for each theme.
+- The theme is saved under the `theme` key in local storage. If storage is blocked or unavailable, the toggle still works while the page is open, but the choice will not be remembered after a reload.
 
 ## Code Example
 
+The example below uses one helper file for reading and saving the theme, and one component that toggles it.
+
 ### Source Structure
+
+The project needs only one extra file, `utils/persistence.js`, next to your existing React entry files.
 
 ```folder
 src/
@@ -23,6 +27,8 @@ src/
 ```
 
 ### persistence.js
+
+This helper reads the saved theme from local storage, applies it to the `<html>` element, and saves a new choice. Storage errors are caught, so the app keeps working when storage is unavailable.
 
 ```js
 export const THEME_KEY = "theme";
@@ -62,6 +68,9 @@ export function saveTheme(theme) {
 ```
 
 ### App.jsx
+
+The component loads the initial theme, shows the active theme name, and switches it when the button is clicked. Lines marked with `+` are the theme-related additions.
+
 ```jsx
 import { useState } from "react";
 import { Button } from "tavix";
