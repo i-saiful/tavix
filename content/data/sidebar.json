@@ -82,7 +82,7 @@
       "icon": "file",
       "type": "link",
       "url": "/css-utils",
-      "file": "css-utils.md"
+      "custom": true
     },
     {
       "id": "icon",

@@ -53,6 +53,21 @@ export default function IconGallery() {
   const totalCells = Math.max(Math.ceil(filtered.length / columns) * columns, minCells);
   const fillerCount = totalCells - filtered.length;
 
+  // Round only the four outer corners of the whole grid.
+  function cellStyle(index) {
+    const radius = "var(--radius-sm)";
+    const last = totalCells - 1;
+    return {
+      border: LINE,
+      margin: "0 -1px -1px 0",
+      overflow: "hidden",
+      borderTopLeftRadius: index === 0 ? radius : 0,
+      borderTopRightRadius: index === columns - 1 ? radius : 0,
+      borderBottomLeftRadius: index === last - columns + 1 ? radius : 0,
+      borderBottomRightRadius: index === last ? radius : 0,
+    };
+  }
+
   async function copyName(name) {
     try {
       await navigator.clipboard.writeText(`<Icon name="${name}" />`);
@@ -85,21 +100,21 @@ export default function IconGallery() {
           paddingRight: 1,
           paddingBottom: 1,
         }}>
-        {filtered.map(({ icon: name }) => (
-          <li key={name} style={{ border: LINE, margin: "0 -1px -1px 0" }}>
+        {filtered.map(({ icon: name }, index) => (
+          <li key={name} style={cellStyle(index)}>
             <button
               type="button"
               title={name}
               aria-label={`Copy <Icon name="${name}" />`}
               onClick={() => copyName(name)}
-              className="flex items-center justify-center w-full h-full bg-surface cursor-pointer"
+              className="flex items-center justify-center w-full h-full bg-surface cursor-pointer text-title"
               style={{ border: 0 }}>
               <Icon name={copied === name ? "check" : name} width={48} height={48} />
             </button>
           </li>
         ))}
         {Array.from({ length: fillerCount }, (_, i) => (
-          <li key={`empty-${i}`} aria-hidden="true" style={{ border: LINE, margin: "0 -1px -1px 0" }} />
+          <li key={`empty-${i}`} aria-hidden="true" style={cellStyle(filtered.length + i)} />
         ))}
       </ul>
 

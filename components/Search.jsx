@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Autocomplete } from "tavix";
 import sidebar from "@/content/data/sidebar.json";
 
@@ -15,9 +15,11 @@ function collectPages(items, parent = "") {
 }
 
 const pages = collectPages(sidebar.menu);
+const PAGES_WITH_OWN_SEARCH = ["/css-utils"];
 
 export default function Search() {
   const router = useRouter();
+  const pathname = usePathname();
   const [value, setValue] = useState("");
   const [resetKey, setResetKey] = useState(0);
 
@@ -30,6 +32,11 @@ export default function Search() {
       return;
     }
     setValue(nextValue);
+  }
+
+  // These pages have their own search box, so the global one is not shown.
+  if (PAGES_WITH_OWN_SEARCH.includes(pathname)) {
+    return null;
   }
 
   return (
