@@ -1,3 +1,4 @@
 export {default as Sidebar} from "./Sidebar";
 export {default as Loading} from "./Loading";
 export {default as ExampleTabs} from "./ExampleTabs";
+export {default as Search} from "./Search";

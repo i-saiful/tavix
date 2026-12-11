@@ -1,6 +1,6 @@
 import "tavix/css";
 import "./globals.css";
-import { Sidebar } from "@/components";
+import { Sidebar, Search } from "@/components";
 
 export const metadata = {
   title: {
@@ -48,7 +48,10 @@ export default function RootLayout({ children }) {
       <body>
         <main className="flex bg-surface h-screen overflow-hidden">
           <Sidebar />
-          <div className="flex-1 overflow-y-auto">{children}</div>
+          <div className="flex-1 overflow-y-auto">
+            <Search />
+            {children}
+          </div>
         </main>
       </body>
     </html>
