@@ -346,3 +346,71 @@ export function parseSelection(value) {
   }
 }
 ```
+## Sidebar With Theme Toggle
+
+The sidebar can also switch between light and dark themes. Set `enableTheme` to show the toggle, pass `isDarkMode` to tell it which theme is active, and handle clicks with `onThemeToggle`. This example uses the cookie-based theme setup from the [Next.js Theme](/docs/nextjs-theme) guide, which provides `THEMES`, `saveTheme` and `initialTheme`.
+
+The layout reads the saved theme on the server and passes it to the sidebar as a plain string.
+
+```jsx
+import "tavix/css";
+import "./globals.css";
+import Sidebar from "@/components/Sidebar";
+import { initialTheme } from "@/actions/theme-actions";
+
+export default async function RootLayout({ children }) {
+  const theme = await initialTheme();
+
+  return (
+    <html lang="en" data-theme={theme}>
+      <body>
+        <main className="flex bg-surface h-screen overflow-hidden">
++          <Sidebar initialTheme={theme} />
+          <div className="flex-1 overflow-y-auto">{children}</div>
+        </main>
+      </body>
+    </html>
+  );
+}
+```
+
+The sidebar keeps the theme in state. On click, it updates the state and the page immediately, then asks the server action to save the cookie.
+
+```jsx
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Sidebar } from "tavix";
+import { THEMES } from "@/utils/theme";
+import { saveTheme } from "@/actions/theme-actions";
+
+const items = {
+  brand: { name: "MyApp", url: "/" },
+  menu: [
+    { id: "dashboard", title: "Dashboard", icon: "house", type: "link", url: "/dashboard" },
+    { id: "settings", title: "Settings", icon: "settings", type: "link", url: "/settings" },
+  ],
+};
+
+export default function AppSidebar({ initialTheme }) {
+  const [theme, setTheme] = useState(initialTheme);
+
+  function toggleTheme() {
+    const nextTheme = theme === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT;
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    saveTheme(nextTheme);
+  }
+
+  return (
+    <Sidebar
+      navItems={items}
+      Link={Link}
++      onThemeToggle={toggleTheme}
++      enableTheme={true}
++      isDarkMode={theme === THEMES.DARK}
+    />
+  );
+}
+```

@@ -124,3 +124,42 @@ Place the sidebar next to your page content in a flex container. The wrapper fil
   <div className="flex-1 overflow-y-auto">{children}</div>
 </main>
 ```
+
+
+## Sidebar With Theme Toggle
+
+The sidebar can also switch between light and dark themes. Set `enableTheme` to show the toggle, pass `isDarkMode` to tell it which theme is active, and handle clicks with `onThemeToggle`. The theme state and `THEMES` come from the helper described in the [React Theme](/docs/react-theme) guide.
+
+```jsx
+import { useState } from "react";
+import { Sidebar } from "tavix";
+import { initTheme, saveTheme, THEMES } from "./utils/persistence.js";
+
+const items = {
+  brand: { name: "MyApp", url: "/" },
+  menu: [
+    { id: "dashboard", title: "Dashboard", icon: "house", type: "link", url: "/dashboard" },
+    { id: "settings", title: "Settings", icon: "settings", type: "link", url: "/settings" },
+  ],
+};
+
+export default function AppSidebar() {
+  const [theme, setTheme] = useState(initTheme());
+
+  function toggleTheme() {
+    const nextTheme = theme === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT;
+    setTheme(nextTheme);
+    saveTheme(nextTheme);
+  }
+
+  return (
+    <Sidebar
+      navItems={items}
+      Link="a"
+      onThemeToggle={toggleTheme}
+      enableTheme={true}
+      isDarkMode={theme === THEMES.DARK}
+    />
+  );
+}
+```
