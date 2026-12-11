@@ -1,474 +1,474 @@
 [
   {
     "icon": "house",
-    "tag": "house"
+    "tag": "house, home, homepage, main, dashboard, building"
   },
   {
     "icon": "grid-3x3",
-    "tag": "grid 3x3"
+    "tag": "grid 3x3, table, layout, cells, squares, apps, tiles"
   },
   {
     "icon": "menu",
-    "tag": "menu, house"
+    "tag": "menu, hamburger, navigation, nav, list, lines, bars"
   },
   {
     "icon": "search",
-    "tag": "search, house"
+    "tag": "search, find, magnifier, magnifying, glass, lookup, zoom, query"
   },
   {
     "icon": "globe",
-    "tag": "globe, house"
+    "tag": "globe, world, earth, internet, web, language, international, planet"
   },
   {
     "icon": "map-pin",
-    "tag": "map pin"
+    "tag": "map pin, location, place, marker, address, pointer, gps"
   },
   {
     "icon": "arrow-left",
-    "tag": "arrow left, house"
+    "tag": "arrow left, back, previous, prev, west"
   },
   {
     "icon": "arrow-right",
-    "tag": "arrow right"
+    "tag": "arrow right, forward, next, east"
   },
   {
     "icon": "arrow-up",
-    "tag": "arrow up"
+    "tag": "arrow up, top, north, upward, increase"
   },
   {
     "icon": "arrow-down",
-    "tag": "arrow down"
+    "tag": "arrow down, bottom, south, downward, decrease"
   },
   {
     "icon": "arrow-up-az",
-    "tag": "arrow up az"
+    "tag": "arrow up az, sort, ascending, alphabetical, order"
   },
   {
     "icon": "arrow-down-az",
-    "tag": "arrow down az"
+    "tag": "arrow down az, sort, descending, alphabetical, order"
   },
   {
     "icon": "arrow-down-narrow-wide",
-    "tag": "arrow down narrow wide"
+    "tag": "arrow down narrow wide, sort, ascending, order, small, large"
   },
   {
     "icon": "double-arrow-right",
-    "tag": "double arrow right"
+    "tag": "double arrow right, forward, skip, next, last, chevrons"
   },
   {
     "icon": "double-arrow-left",
-    "tag": "double arrow left"
+    "tag": "double arrow left, back, skip, previous, first, chevrons"
   },
   {
     "icon": "arrow-right-alt",
-    "tag": "arrow right alt"
+    "tag": "arrow right alt, forward, next, long, continue"
   },
   {
     "icon": "arrow-drop-down",
-    "tag": "arrow drop down"
+    "tag": "arrow drop down, dropdown, caret, select, triangle, expand"
   },
   {
     "icon": "chevron-left",
-    "tag": "chevron left"
+    "tag": "chevron left, back, previous, caret, angle"
   },
   {
     "icon": "chevron-right",
-    "tag": "chevron right"
+    "tag": "chevron right, forward, next, caret, angle"
   },
   {
     "icon": "chevron-up",
-    "tag": "chevron up"
+    "tag": "chevron up, collapse, caret, angle, expand, less"
   },
   {
     "icon": "chevron-down",
-    "tag": "chevron down"
+    "tag": "chevron down, expand, caret, angle, dropdown, more"
   },
   {
     "icon": "chevrons-right",
-    "tag": "chevrons right"
+    "tag": "chevrons right, forward, skip, next, fast, double"
   },
   {
     "icon": "circle-chevron-up",
-    "tag": "circle chevron up"
+    "tag": "circle chevron up, collapse, expand, caret, round"
   },
   {
     "icon": "circle-chevron-down",
-    "tag": "circle chevron down"
+    "tag": "circle chevron down, expand, dropdown, caret, round"
   },
   {
     "icon": "plus",
-    "tag": "plus"
+    "tag": "plus, add, new, create, increase"
   },
   {
     "icon": "trash",
-    "tag": "trash"
+    "tag": "trash, delete, remove, bin, garbage, discard"
   },
   {
     "icon": "download",
-    "tag": "download"
+    "tag": "download, save, get, import, arrow, down"
   },
   {
     "icon": "upload",
-    "tag": "upload"
+    "tag": "upload, send, export, publish, arrow, up"
   },
   {
     "icon": "cloud-upload",
-    "tag": "cloud upload"
+    "tag": "cloud upload, backup, sync, storage"
   },
   {
     "icon": "cloud-upload-filled",
-    "tag": "cloud upload filled"
+    "tag": "cloud upload filled, backup, sync, storage, solid"
   },
   {
     "icon": "cloud-upload-outline",
-    "tag": "cloud upload outline"
+    "tag": "cloud upload outline, backup, sync, storage, line"
   },
   {
     "icon": "send",
-    "tag": "send"
+    "tag": "send, submit, message, email, paper, plane"
   },
   {
     "icon": "send-horizontal",
-    "tag": "send horizontal"
+    "tag": "send horizontal, submit, message, chat, paper, plane"
   },
   {
     "icon": "check",
-    "tag": "check"
+    "tag": "check, tick, done, success, ok, confirm, correct, yes"
   },
   {
     "icon": "x",
-    "tag": "x"
+    "tag": "x, close, cancel, remove, delete, cross, dismiss, clear"
   },
   {
     "icon": "checkbox-blank",
-    "tag": "checkbox blank"
+    "tag": "checkbox blank, empty, unchecked, box, square, form"
   },
   {
     "icon": "checkbox",
-    "tag": "checkbox"
+    "tag": "checkbox, checked, tick, box, form, select"
   },
   {
     "icon": "checkbox-minus",
-    "tag": "checkbox minus"
+    "tag": "checkbox minus, indeterminate, partial, box, dash"
   },
   {
     "icon": "checkbox-filled",
-    "tag": "checkbox filled"
+    "tag": "checkbox filled, checked, solid, box, selected"
   },
   {
     "icon": "radio-unchecked",
-    "tag": "radio unchecked"
+    "tag": "radio unchecked, button, option, empty, off"
   },
   {
     "icon": "radio-checked",
-    "tag": "radio checked"
+    "tag": "radio checked, button, option, selected, on"
   },
   {
     "icon": "circle",
-    "tag": "circle"
+    "tag": "circle, round, dot, shape, ring"
   },
   {
     "icon": "square-pen",
-    "tag": "square pen"
+    "tag": "square pen, edit, write, modify, update, compose"
   },
   {
     "icon": "copy",
-    "tag": "copy"
+    "tag": "copy, duplicate, clipboard, clone, documents"
   },
   {
     "icon": "copy-check",
-    "tag": "copy check"
+    "tag": "copy check, copied, clipboard, duplicated, success"
   },
   {
     "icon": "paperclip",
-    "tag": "paperclip"
+    "tag": "paperclip, attach, attachment, file, clip"
   },
   {
     "icon": "file",
-    "tag": "file"
+    "tag": "file, document, page, paper"
   },
   {
     "icon": "file-text",
-    "tag": "file text"
+    "tag": "file text, document, page, paper, report"
   },
   {
     "icon": "save",
-    "tag": "save"
+    "tag": "save, disk, floppy, store"
   },
   {
     "icon": "printer",
-    "tag": "printer"
+    "tag": "printer, print, paper, output"
   },
   {
     "icon": "bookmark",
-    "tag": "bookmark"
+    "tag": "bookmark, save, favorite, tag, mark, read, later"
   },
   {
     "icon": "folder",
-    "tag": "folder"
+    "tag": "folder, directory, files, closed"
   },
   {
     "icon": "folder-open",
-    "tag": "folder open"
+    "tag": "folder open, directory, files, browse"
   },
   {
     "icon": "user",
-    "tag": "user"
+    "tag": "user, person, profile, account, people, avatar"
   },
   {
     "icon": "user-shield",
-    "tag": "user shield"
+    "tag": "user shield, admin, security, person, protected, role"
   },
   {
     "icon": "log-out",
-    "tag": "log out"
+    "tag": "log out, logout, sign, exit, leave"
   },
   {
     "icon": "bell",
-    "tag": "bell"
+    "tag": "bell, notification, alert, alarm, reminder"
   },
   {
     "icon": "mail",
-    "tag": "mail"
+    "tag": "mail, email, envelope, message, inbox, letter"
   },
   {
     "icon": "phone",
-    "tag": "phone"
+    "tag": "phone, call, telephone, mobile, contact"
   },
   {
     "icon": "phone-call",
-    "tag": "phone call"
+    "tag": "phone call, calling, telephone, ringing, contact"
   },
   {
     "icon": "message-circle-more",
-    "tag": "message circle more"
+    "tag": "message circle more, chat, comment, bubble, conversation, talk"
   },
   {
     "icon": "lock",
-    "tag": "lock"
+    "tag": "lock, secure, security, private, password, closed"
   },
   {
     "icon": "lock-open",
-    "tag": "lock open"
+    "tag": "lock open, unlock, unlocked, security, public"
   },
   {
     "icon": "eye",
-    "tag": "eye"
+    "tag": "eye, view, show, visible, watch, preview"
   },
   {
     "icon": "eye-off",
-    "tag": "eye off"
+    "tag": "eye off, hide, hidden, invisible, password"
   },
   {
     "icon": "shield-check",
-    "tag": "shield check"
+    "tag": "shield check, security, safe, protected, verified, secure"
   },
   {
     "icon": "circle-check",
-    "tag": "circle check"
+    "tag": "circle check, success, done, complete, ok, tick, round"
   },
   {
     "icon": "circle-check-big",
-    "tag": "circle check big"
+    "tag": "circle check big, success, done, complete, ok, tick, round, large"
   },
   {
     "icon": "circle-x",
-    "tag": "circle x"
+    "tag": "circle x, error, close, cancel, fail, wrong, round"
   },
   {
     "icon": "circle-alert",
-    "tag": "circle alert"
+    "tag": "circle alert, warning, error, exclamation, attention, danger"
   },
   {
     "icon": "circle-question-mark",
-    "tag": "circle question mark"
+    "tag": "circle question mark, help, support, unknown, faq"
   },
   {
     "icon": "triangle-alert",
-    "tag": "triangle alert"
+    "tag": "triangle alert, warning, caution, exclamation, danger, attention"
   },
   {
     "icon": "loader-circle",
-    "tag": "loader circle"
+    "tag": "loader circle, loading, spinner, progress, wait, busy"
   },
   {
     "icon": "info-circle",
-    "tag": "info circle"
+    "tag": "info circle, information, help, about, details"
   },
   {
     "icon": "task-alt",
-    "tag": "task alt"
+    "tag": "task alt, done, complete, check, todo"
   },
   {
     "icon": "check-circle",
-    "tag": "check circle"
+    "tag": "check circle, success, done, complete, ok, tick, round"
   },
   {
     "icon": "funnel",
-    "tag": "funnel"
+    "tag": "funnel, filter, sort, refine"
   },
   {
     "icon": "funnel-x",
-    "tag": "funnel x"
+    "tag": "funnel x, filter, clear, remove, reset"
   },
   {
     "icon": "funnel-plus",
-    "tag": "funnel plus"
+    "tag": "funnel plus, filter, add"
   },
   {
     "icon": "sliders-horizontal",
-    "tag": "sliders horizontal"
+    "tag": "sliders horizontal, settings, adjust, controls, filter, preferences"
   },
   {
     "icon": "list-sort-ascending",
-    "tag": "list sort ascending"
+    "tag": "list sort ascending, order, low, high"
   },
   {
     "icon": "list-sort-descending",
-    "tag": "list sort descending"
+    "tag": "list sort descending, order, high, low"
   },
   {
     "icon": "refresh-ccw",
-    "tag": "refresh ccw"
+    "tag": "refresh ccw, reload, sync, update, reset"
   },
   {
     "icon": "rotate-ccw",
-    "tag": "rotate ccw"
+    "tag": "rotate ccw, undo, counterclockwise, reset, restore"
   },
   {
     "icon": "rotate-cw",
-    "tag": "rotate cw"
+    "tag": "rotate cw, redo, clockwise, refresh"
   },
   {
     "icon": "share-2",
-    "tag": "share 2"
+    "tag": "share 2, social, send, network, connect"
   },
   {
     "icon": "link",
-    "tag": "link"
+    "tag": "link, url, chain, hyperlink, connect"
   },
   {
     "icon": "link-2",
-    "tag": "link 2"
+    "tag": "link 2, url, chain, hyperlink, connect"
   },
   {
     "icon": "unlink",
-    "tag": "unlink"
+    "tag": "unlink, url, chain, broken, disconnect, remove"
   },
   {
     "icon": "link-2-off",
-    "tag": "link 2 off"
+    "tag": "link 2 off, url, chain, broken, disconnect, remove"
   },
   {
     "icon": "map-pin-house",
-    "tag": "map pin house"
+    "tag": "map pin house, home, address, location, place"
   },
   {
     "icon": "map-pin-check-inside",
-    "tag": "map pin check inside"
+    "tag": "map pin check inside, location, verified, checked, place"
   },
   {
     "icon": "calendar",
-    "tag": "calendar"
+    "tag": "calendar, date, schedule, day, event"
   },
   {
     "icon": "calendar-days",
-    "tag": "calendar days"
+    "tag": "calendar days, date, schedule, month, events, agenda"
   },
   {
     "icon": "clock",
-    "tag": "clock"
+    "tag": "clock, time, watch, hour, schedule"
   },
   {
     "icon": "image",
-    "tag": "image"
+    "tag": "image, picture, photo, gallery, media"
   },
   {
     "icon": "tv-minimal",
-    "tag": "tv minimal"
+    "tag": "tv minimal, television, screen, monitor, display, video"
   },
   {
     "icon": "tv-minimal-play",
-    "tag": "tv minimal play"
+    "tag": "tv minimal play, television, video, watch, media, stream"
   },
   {
     "icon": "play",
-    "tag": "play"
+    "tag": "play, start, video, audio, media, resume"
   },
   {
     "icon": "pause",
-    "tag": "pause"
+    "tag": "pause, stop, wait, media, hold"
   },
   {
     "icon": "volume-2",
-    "tag": "volume 2"
+    "tag": "volume 2, sound, audio, speaker, loud, music"
   },
   {
     "icon": "volume-x",
-    "tag": "volume x"
+    "tag": "volume x, mute, silent, sound, off, audio"
   },
   {
     "icon": "fast-forward",
-    "tag": "fast forward"
+    "tag": "fast forward, skip, speed, media"
   },
   {
     "icon": "rewind",
-    "tag": "rewind"
+    "tag": "rewind, back, skip, media, backward"
   },
   {
     "icon": "expand",
-    "tag": "expand"
+    "tag": "expand, fullscreen, maximize, enlarge, bigger"
   },
   {
     "icon": "minimize",
-    "tag": "minimize"
+    "tag": "minimize, shrink, reduce, smaller"
   },
   {
     "icon": "minimize-2",
-    "tag": "minimize 2"
+    "tag": "minimize 2, shrink, reduce, smaller, exit, fullscreen"
   },
   {
     "icon": "ellipsis",
-    "tag": "ellipsis"
+    "tag": "ellipsis, more, dots, menu, options, horizontal"
   },
   {
     "icon": "ellipsis-vertical",
-    "tag": "ellipsis vertical"
+    "tag": "ellipsis vertical, more, dots, menu, options, kebab"
   },
   {
     "icon": "heart",
-    "tag": "heart"
+    "tag": "heart, like, love, favorite, wishlist"
   },
   {
     "icon": "star",
-    "tag": "star"
+    "tag": "star, favorite, rating, review, bookmark"
   },
   {
     "icon": "tag",
-    "tag": "tag"
+    "tag": "tag, label, price, category, badge"
   },
   {
     "icon": "tags",
-    "tag": "tags"
+    "tag": "tags, labels, categories, badges"
   },
   {
     "icon": "droplet",
-    "tag": "droplet"
+    "tag": "droplet, water, drop, liquid, color"
   },
   {
     "icon": "wallet-minimal",
-    "tag": "wallet minimal"
+    "tag": "wallet minimal, money, payment, finance, purse"
   },
   {
     "icon": "settings",
-    "tag": "settings"
+    "tag": "settings, gear, cog, preferences, options, configuration"
   },
   {
     "icon": "sun",
-    "tag": "sun"
+    "tag": "sun, light, day, theme, bright, mode"
   },
   {
     "icon": "moon",
-    "tag": "moon"
+    "tag": "moon, dark, night, theme, mode"
   }
 ]

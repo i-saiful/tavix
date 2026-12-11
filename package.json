@@ -13,7 +13,7 @@
     "next": "16.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "tavix": "1.2.5"
+    "tavix": "1.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
