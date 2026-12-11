@@ -85,6 +85,14 @@
       "file": "css-utils.md"
     },
     {
+      "id": "icon",
+      "title": "Icon",
+      "icon": "file",
+      "type": "link",
+      "url": "/icon",
+      "custom": true
+    },
+    {
       "id": "accordion",
       "title": "Accordion",
       "icon": "file",

@@ -1,0 +1,5 @@
+/* Icon page: once the icon search is focused, hide the intro and the global search. */
+body[data-icon-search="active"] .global-search,
+body[data-icon-search="active"] .icon-intro {
+  display: none;
+}

@@ -33,7 +33,7 @@ export default function Search() {
   }
 
   return (
-    <div className="px-4 pt-4">
+    <div className="global-search px-4 pt-4">
       <Autocomplete
         key={resetKey}
         options={pages}

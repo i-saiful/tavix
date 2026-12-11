@@ -1,0 +1,474 @@
+[
+  {
+    "icon": "house",
+    "tag": "house"
+  },
+  {
+    "icon": "grid-3x3",
+    "tag": "grid 3x3"
+  },
+  {
+    "icon": "menu",
+    "tag": "menu, house"
+  },
+  {
+    "icon": "search",
+    "tag": "search, house"
+  },
+  {
+    "icon": "globe",
+    "tag": "globe, house"
+  },
+  {
+    "icon": "map-pin",
+    "tag": "map pin"
+  },
+  {
+    "icon": "arrow-left",
+    "tag": "arrow left, house"
+  },
+  {
+    "icon": "arrow-right",
+    "tag": "arrow right"
+  },
+  {
+    "icon": "arrow-up",
+    "tag": "arrow up"
+  },
+  {
+    "icon": "arrow-down",
+    "tag": "arrow down"
+  },
+  {
+    "icon": "arrow-up-az",
+    "tag": "arrow up az"
+  },
+  {
+    "icon": "arrow-down-az",
+    "tag": "arrow down az"
+  },
+  {
+    "icon": "arrow-down-narrow-wide",
+    "tag": "arrow down narrow wide"
+  },
+  {
+    "icon": "double-arrow-right",
+    "tag": "double arrow right"
+  },
+  {
+    "icon": "double-arrow-left",
+    "tag": "double arrow left"
+  },
+  {
+    "icon": "arrow-right-alt",
+    "tag": "arrow right alt"
+  },
+  {
+    "icon": "arrow-drop-down",
+    "tag": "arrow drop down"
+  },
+  {
+    "icon": "chevron-left",
+    "tag": "chevron left"
+  },
+  {
+    "icon": "chevron-right",
+    "tag": "chevron right"
+  },
+  {
+    "icon": "chevron-up",
+    "tag": "chevron up"
+  },
+  {
+    "icon": "chevron-down",
+    "tag": "chevron down"
+  },
+  {
+    "icon": "chevrons-right",
+    "tag": "chevrons right"
+  },
+  {
+    "icon": "circle-chevron-up",
+    "tag": "circle chevron up"
+  },
+  {
+    "icon": "circle-chevron-down",
+    "tag": "circle chevron down"
+  },
+  {
+    "icon": "plus",
+    "tag": "plus"
+  },
+  {
+    "icon": "trash",
+    "tag": "trash"
+  },
+  {
+    "icon": "download",
+    "tag": "download"
+  },
+  {
+    "icon": "upload",
+    "tag": "upload"
+  },
+  {
+    "icon": "cloud-upload",
+    "tag": "cloud upload"
+  },
+  {
+    "icon": "cloud-upload-filled",
+    "tag": "cloud upload filled"
+  },
+  {
+    "icon": "cloud-upload-outline",
+    "tag": "cloud upload outline"
+  },
+  {
+    "icon": "send",
+    "tag": "send"
+  },
+  {
+    "icon": "send-horizontal",
+    "tag": "send horizontal"
+  },
+  {
+    "icon": "check",
+    "tag": "check"
+  },
+  {
+    "icon": "x",
+    "tag": "x"
+  },
+  {
+    "icon": "checkbox-blank",
+    "tag": "checkbox blank"
+  },
+  {
+    "icon": "checkbox",
+    "tag": "checkbox"
+  },
+  {
+    "icon": "checkbox-minus",
+    "tag": "checkbox minus"
+  },
+  {
+    "icon": "checkbox-filled",
+    "tag": "checkbox filled"
+  },
+  {
+    "icon": "radio-unchecked",
+    "tag": "radio unchecked"
+  },
+  {
+    "icon": "radio-checked",
+    "tag": "radio checked"
+  },
+  {
+    "icon": "circle",
+    "tag": "circle"
+  },
+  {
+    "icon": "square-pen",
+    "tag": "square pen"
+  },
+  {
+    "icon": "copy",
+    "tag": "copy"
+  },
+  {
+    "icon": "copy-check",
+    "tag": "copy check"
+  },
+  {
+    "icon": "paperclip",
+    "tag": "paperclip"
+  },
+  {
+    "icon": "file",
+    "tag": "file"
+  },
+  {
+    "icon": "file-text",
+    "tag": "file text"
+  },
+  {
+    "icon": "save",
+    "tag": "save"
+  },
+  {
+    "icon": "printer",
+    "tag": "printer"
+  },
+  {
+    "icon": "bookmark",
+    "tag": "bookmark"
+  },
+  {
+    "icon": "folder",
+    "tag": "folder"
+  },
+  {
+    "icon": "folder-open",
+    "tag": "folder open"
+  },
+  {
+    "icon": "user",
+    "tag": "user"
+  },
+  {
+    "icon": "user-shield",
+    "tag": "user shield"
+  },
+  {
+    "icon": "log-out",
+    "tag": "log out"
+  },
+  {
+    "icon": "bell",
+    "tag": "bell"
+  },
+  {
+    "icon": "mail",
+    "tag": "mail"
+  },
+  {
+    "icon": "phone",
+    "tag": "phone"
+  },
+  {
+    "icon": "phone-call",
+    "tag": "phone call"
+  },
+  {
+    "icon": "message-circle-more",
+    "tag": "message circle more"
+  },
+  {
+    "icon": "lock",
+    "tag": "lock"
+  },
+  {
+    "icon": "lock-open",
+    "tag": "lock open"
+  },
+  {
+    "icon": "eye",
+    "tag": "eye"
+  },
+  {
+    "icon": "eye-off",
+    "tag": "eye off"
+  },
+  {
+    "icon": "shield-check",
+    "tag": "shield check"
+  },
+  {
+    "icon": "circle-check",
+    "tag": "circle check"
+  },
+  {
+    "icon": "circle-check-big",
+    "tag": "circle check big"
+  },
+  {
+    "icon": "circle-x",
+    "tag": "circle x"
+  },
+  {
+    "icon": "circle-alert",
+    "tag": "circle alert"
+  },
+  {
+    "icon": "circle-question-mark",
+    "tag": "circle question mark"
+  },
+  {
+    "icon": "triangle-alert",
+    "tag": "triangle alert"
+  },
+  {
+    "icon": "loader-circle",
+    "tag": "loader circle"
+  },
+  {
+    "icon": "info-circle",
+    "tag": "info circle"
+  },
+  {
+    "icon": "task-alt",
+    "tag": "task alt"
+  },
+  {
+    "icon": "check-circle",
+    "tag": "check circle"
+  },
+  {
+    "icon": "funnel",
+    "tag": "funnel"
+  },
+  {
+    "icon": "funnel-x",
+    "tag": "funnel x"
+  },
+  {
+    "icon": "funnel-plus",
+    "tag": "funnel plus"
+  },
+  {
+    "icon": "sliders-horizontal",
+    "tag": "sliders horizontal"
+  },
+  {
+    "icon": "list-sort-ascending",
+    "tag": "list sort ascending"
+  },
+  {
+    "icon": "list-sort-descending",
+    "tag": "list sort descending"
+  },
+  {
+    "icon": "refresh-ccw",
+    "tag": "refresh ccw"
+  },
+  {
+    "icon": "rotate-ccw",
+    "tag": "rotate ccw"
+  },
+  {
+    "icon": "rotate-cw",
+    "tag": "rotate cw"
+  },
+  {
+    "icon": "share-2",
+    "tag": "share 2"
+  },
+  {
+    "icon": "link",
+    "tag": "link"
+  },
+  {
+    "icon": "link-2",
+    "tag": "link 2"
+  },
+  {
+    "icon": "unlink",
+    "tag": "unlink"
+  },
+  {
+    "icon": "link-2-off",
+    "tag": "link 2 off"
+  },
+  {
+    "icon": "map-pin-house",
+    "tag": "map pin house"
+  },
+  {
+    "icon": "map-pin-check-inside",
+    "tag": "map pin check inside"
+  },
+  {
+    "icon": "calendar",
+    "tag": "calendar"
+  },
+  {
+    "icon": "calendar-days",
+    "tag": "calendar days"
+  },
+  {
+    "icon": "clock",
+    "tag": "clock"
+  },
+  {
+    "icon": "image",
+    "tag": "image"
+  },
+  {
+    "icon": "tv-minimal",
+    "tag": "tv minimal"
+  },
+  {
+    "icon": "tv-minimal-play",
+    "tag": "tv minimal play"
+  },
+  {
+    "icon": "play",
+    "tag": "play"
+  },
+  {
+    "icon": "pause",
+    "tag": "pause"
+  },
+  {
+    "icon": "volume-2",
+    "tag": "volume 2"
+  },
+  {
+    "icon": "volume-x",
+    "tag": "volume x"
+  },
+  {
+    "icon": "fast-forward",
+    "tag": "fast forward"
+  },
+  {
+    "icon": "rewind",
+    "tag": "rewind"
+  },
+  {
+    "icon": "expand",
+    "tag": "expand"
+  },
+  {
+    "icon": "minimize",
+    "tag": "minimize"
+  },
+  {
+    "icon": "minimize-2",
+    "tag": "minimize 2"
+  },
+  {
+    "icon": "ellipsis",
+    "tag": "ellipsis"
+  },
+  {
+    "icon": "ellipsis-vertical",
+    "tag": "ellipsis vertical"
+  },
+  {
+    "icon": "heart",
+    "tag": "heart"
+  },
+  {
+    "icon": "star",
+    "tag": "star"
+  },
+  {
+    "icon": "tag",
+    "tag": "tag"
+  },
+  {
+    "icon": "tags",
+    "tag": "tags"
+  },
+  {
+    "icon": "droplet",
+    "tag": "droplet"
+  },
+  {
+    "icon": "wallet-minimal",
+    "tag": "wallet minimal"
+  },
+  {
+    "icon": "settings",
+    "tag": "settings"
+  },
+  {
+    "icon": "sun",
+    "tag": "sun"
+  },
+  {
+    "icon": "moon",
+    "tag": "moon"
+  }
+]

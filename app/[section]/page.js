@@ -5,7 +5,7 @@ import sidebar from "@/content/data/sidebar.json";
 import { readDoc } from "@/utils/read-doc";
 import { ExampleTabs, Loading } from "@/components";
 
-const pages = sidebar.menu.filter((item) => !item.children);
+const pages = sidebar.menu.filter((item) => !item.children && !item.custom);
 
 function getPage(section) {
   return pages.find((page) => page.url === `/${section}`);
